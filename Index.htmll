@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WEB AHMET | Dijital Dünyan</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
+body{font-family:Arial,sans-serif;background:#080b18;color:white}
+nav{position:sticky;top:0;background:#080b18ee;padding:20px 7%;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{font-size:25px;font-weight:900}.logo span{color:#00e5ff}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:14px}
+.hero{min-height:85vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;background:radial-gradient(circle,#123568,#080b18 70%)}
+.hero h1{font-size:clamp(50px,10vw,100px);background:linear-gradient(90deg,#fff,#00e5ff);background-clip:text;color:transparent}
+.hero p{color:#b5c5df;max-width:600px;line-height:1.8;margin:25px}
+.btn{display:inline-block;padding:15px 25px;background:linear-gradient(90deg,#2878ff,#00d5ff);color:white;text-decoration:none;border-radius:12px;font-weight:bold}
+section{padding:85px 8%}
+h2{text-align:center;font-size:36px;margin-bottom:35px}
+h2 span{color:#00e5ff}
+.about{text-align:center;max-width:800px;margin:auto;color:#b5c5df;line-height:2}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.card{background:#111b32;border:1px solid #263b60;padding:30px;border-radius:18px;transition:.3s}
+.card:hover{transform:translateY(-8px);border-color:#00e5ff}
+.card h3{margin:15px 0;color:#00e5ff}
+.card p{color:#b5c5df;line-height:1.7}
+.icon{font-size:35px}
+.contact{text-align:center;background:#111b32;border-radius:20px;padding:40px}
+.contact p{color:#b5c5df;margin:20px;line-height:1.8}
+footer{text-align:center;padding:30px;color:#8291aa;border-top:1px solid #263b60}
+.music{position:fixed;bottom:20px;right:20px;padding:13px 18px;border:1px solid #00e5ff;background:#111b32;color:white;border-radius:30px;cursor:pointer;z-index:20}
+@media(max-width:600px){nav{padding:15px 4%}nav a{margin-left:7px;font-size:11px}.logo{font-size:19px}section{padding:65px 6%}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">WEB<span>AHMET.</span></div>
+<div>
+<a href="#anasayfa">Ana Sayfa</a>
+<a href="#hakkimda">Hakkımda</a>
+<a href="#hizmetler">Hizmetler</a>
+<a href="#projeler">Projeler</a>
+<a href="#iletisim">İletişim</a>
+</div>
+</nav>
+
+<header class="hero" id="anasayfa">
+<p>YENİ NESİL DİJİTAL DENEYİM</p>
+<h1>WEB AHMET</h1>
+<p>Hayalindeki web sitesini modern tasarım, teknoloji ve yaratıcılıkla gerçeğe dönüştürüyorum.</p>
+<a class="btn" href="#hizmetler">Hizmetlerimi Keşfet</a>
+</header>
+
+<section id="hakkimda">
+<h2>Hakkım<span>da</span></h2>
+<div class="about">
+<p>WebAhmet'e hoş geldin! Dijital dünyada modern, şık ve kullanışlı web deneyimleri oluşturmayı hedefliyorum. Teknolojiyi yaratıcılıkla birleştirerek fikirleri dijital projelere dönüştürüyorum.</p>
+</div>
+</section>
+
+<section id="hizmetler">
+<h2>Hizmet<span>lerim</span></h2>
+<div class="cards">
+<div class="card"><div class="icon">💻</div><h3>Web Tasarım</h3><p>Modern, hızlı ve mobil uyumlu internet siteleri.</p></div>
+<div class="card"><div class="icon">🚀</div><h3>İşletme Siteleri</h3><p>Markanı dijital dünyada profesyonel şekilde tanıt.</p></div>
+<div class="card"><div class="icon">🎨</div><h3>Özel Tasarım</h3><p>Farklı fikirler için özgün ve yaratıcı tasarımlar.</p></div>
+<div class="card"><div class="icon">⚡</div><h3>Dijital Çözümler</h3><p>Projelerine uygun teknolojik çözümler.</p></div>
+</div>
+</section>
+
+<section id="projeler">
+<h2>Proje<span>lerim</span></h2>
+<div class="cards">
+<div class="card"><div class="icon">🌐</div><h3>Web Projesi</h3><p>Yeni projelerim çok yakında burada olacak.</p></div>
+<div class="card"><div class="icon">📱</div><h3>Mobil Tasarım</h3><p>Mobil cihazlara özel dijital deneyimler.</p></div>
+<div class="card"><div class="icon">✨</div><h3>Yaratıcı Fikirler</h3><p>Hayata geçirilecek yeni dijital fikirler.</p></div>
+</div>
+</section>
+
+<section id="iletisim">
+<h2>İleti<span>şim</span></h2>
+<div class="contact">
+<h3>Bir projen mi var?</h3>
+<p>Birlikte harika şeyler yapabiliriz. Benimle iletişime geç!</p>
+<a class="btn" href="mailto:iletisim@webahmet.com">E-posta Gönder</a>
+</div>
+</section>
+
+<footer>© 2026 WEB AHMET. Tüm hakları saklıdır.</footer>
+
+<button class="music" onclick="toggleMusic()" id="musicButton">🎵 Müziği Aç</button>
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+<script>
+function toggleMusic(){
+const music=document.getElementById("music");
+const button=document.getElementById("musicButton");
+if(music.paused){
+music.play().then(()=>button.textContent="🔇 Müziği Kapat").catch(()=>alert("Müzik başlatılamadı. Tekrar deneyebilirsin."));
+}else{
+music.pause();
+button.textContent="🎵 Müziği Aç";
+}
+}
+</script>
+</body>
+</html>
