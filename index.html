@@ -15,8 +15,8 @@ button{font:inherit}
 nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:17px 7%;background:#080d1cf2;border-bottom:1px solid #ffffff12;backdrop-filter:blur(14px)}
 .logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--cyan)}
 .navlinks{display:flex;gap:22px}.navlinks a{font-size:14px;color:#d9e5f8}.navlinks a:hover{color:var(--cyan)}
-.navlinks a[href="store.html"]{background:linear-gradient(100deg,var(--blue),#00cfe8);color:#fff;padding:8px 17px;border-radius:10px;font-weight:800;box-shadow:0 5px 18px #00cfe833}
-.navlinks a[href="store.html"]:hover{color:#fff;filter:brightness(1.12)}
+.navlinks a[href="index.html?sayfa=magaza"]{background:linear-gradient(100deg,var(--blue),#00cfe8);color:#fff;padding:8px 17px;border-radius:10px;font-weight:800;box-shadow:0 5px 18px #00cfe833}
+.navlinks a[href="index.html?sayfa=magaza"]:hover{color:#fff;filter:brightness(1.12)}
 .hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:90px 20px;background:radial-gradient(ellipse at 50% 30%,#153d70 0%,#0c1931 42%,var(--bg) 76%);position:relative;overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #00e5ff25;border-radius:50%;animation:pulse 6s infinite;pointer-events:none}
 .hero:after{width:390px;height:390px;animation-delay:1.5s}
@@ -70,12 +70,32 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
  .cartbox,.contactbox,.trackbox{padding:20px}
 }
 </style>
+<style id="storeRouteStyles">
+:root{--bg:#080d1c;--panel:#111b32;--line:#263b60;--cyan:#00e5ff;--muted:#a9b8d1}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font-family:Arial,sans-serif;padding-bottom:78px}
+header{position:sticky;top:0;z-index:5;background:#080d1cf2;border-bottom:1px solid #ffffff18;padding:15px 5%;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:23px;font-weight:900;text-decoration:none;color:#fff}.logo span{color:var(--cyan)}
+header a:last-child{color:var(--cyan);text-decoration:none}
+main{max-width:1100px;margin:auto;padding:30px 5%}.intro{text-align:center;padding:20px 0 28px}.intro h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}.intro h1 span{color:var(--cyan)}.intro p{color:var(--muted);margin:0}
+.filters{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:15px 0 25px}.filters a{padding:8px 14px;border:1px solid var(--line);border-radius:30px;color:#dce9fa;text-decoration:none;font-size:13px}
+.products{display:grid;grid-template-columns:repeat( auto-fit,minmax(155px,1fr));gap:14px}
+.product{background:linear-gradient(145deg,#14223d,#0e192d);border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0;display:flex;flex-direction:column}
+.thumb{height:116px;display:grid;place-items:center;font-size:49px;background:radial-gradient(circle at 50% 40%,#1c5274,#14233f 65%,#101a2e)}
+.info{padding:13px;display:flex;flex-direction:column;flex:1}.info h2{font-size:16px;margin:0 0 5px}.desc{font-size:12px;color:var(--muted);min-height:34px}
+.price{font-size:22px;font-weight:900;margin:10px 0 2px}.sub{font-size:11px;color:var(--muted)}
+.actions{display:grid;gap:7px;margin-top:12px}.actions button{border:0;border-radius:9px;padding:10px 8px;font-weight:800;font-size:12px;cursor:pointer}.monthly{background:linear-gradient(100deg,#347cff,#00cfe8);color:white}.once{background:#1d3150;border:1px solid #3a5b82!important;color:#e5f7ff}
+.note{color:var(--muted);font-size:12px;text-align:center;margin:20px auto 0;max-width:700px}
+.cart{margin:32px auto 0;max-width:750px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.cart h2{margin:0 0 10px;font-size:20px}.cartrow{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #ffffff18;font-size:13px}.cartrow button{background:#304563;color:#fff;border:0;border-radius:7px;padding:5px 8px}.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:15px 0}.checkout{width:100%;padding:13px;border:0;border-radius:10px;background:linear-gradient(100deg,#347cff,#00cfe8);color:white;font-weight:900}
+.empty{text-align:center;color:var(--muted);padding:14px}
+.bottom{position:fixed;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#0b1427f5;border-top:1px solid #2b4267;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:8}.bottom a{text-align:center;text-decoration:none;color:#d5e3f7;font-size:11px}.bottom b{display:block;font-size:19px;font-weight:500}
+@media(min-width:800px){.products{grid-template-columns:repeat(4,1fr)}.thumb{height:145px}.info{padding:16px}}
+</style>
 </head>
 <body>
 <nav>
 <a class="logo" href="#anasayfa">WEB<span>AHMET.</span></a>
 <div class="navlinks">
-<a href="#anasayfa">Ana Sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#hizmetler">Hizmetler</a><a href="store.html">Mağaza</a><a href="#sepet">Sepet <span id="navCount">0</span></a><a href="#iletisim">İletişim</a>
+<a href="#anasayfa">Ana Sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#hizmetler">Hizmetler</a><a href="index.html?sayfa=magaza">Mağaza</a><a href="#sepet">Sepet <span id="navCount">0</span></a><a href="#iletisim">İletişim</a>
 </div>
 </nav>
 <header class="hero" id="anasayfa">
@@ -83,7 +103,7 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
 <div class="eyebrow">YENİ NESİL DİJİTAL DENEYİM</div>
 <h1>WEB AHMET</h1>
 <p>Fikirlerini dijital dünyaya taşı. Modern tasarım, güçlü teknoloji ve sana özel web çözümleriyle markanı bir adım öne çıkar.</p>
-<a class="btn" href="store.html">Mağazaya Git <span>→</span></a>
+<a class="btn" href="index.html?sayfa=magaza">Mağazaya Git <span>→</span></a>
 </div>
 </header>
 <section id="hakkimda">
@@ -101,7 +121,7 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
 </section>
 <section id="magaza">
 <div class="section-head"><h2>WebAhmet <span>Mağaza</span></h2><p>Paketleri ayrı mağaza sayfasında incele, aylık veya tek seferlik ödeme seçeneğini belirle.</p></div>
-<div class="contactbox"><div style="font-size:48px">🛍️</div><h3>Dijital paketlerini keşfet</h3><p>Küçük ürün kartları, paket detayları ve sepet tek bir mağaza sayfasında.</p><a class="btn" href="store.html">Mağazaya Git →</a></div>
+<div class="contactbox"><div style="font-size:48px">🛍️</div><h3>Dijital paketlerini keşfet</h3><p>Küçük ürün kartları, paket detayları ve sepet tek bir mağaza sayfasında.</p><a class="btn" href="index.html?sayfa=magaza">Mağazaya Git →</a></div>
 </section>
 <section id="sepet">
 <div class="section-head"><h2>Sepet<span>im</span></h2><p>Seçtiğin paketleri buradan kontrol edebilirsin.</p></div>
@@ -121,7 +141,7 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
 <div class="contactbox"><h3>WebAhmet ile iletişime geç</h3><p>Soruların ve proje taleplerin için Instagram üzerinden mesaj gönderebilirsin.</p><a class="btn" href="https://ig.me/m/webahmett" target="_blank" rel="noopener">Instagram'dan Mesaj Gönder ↗</a><br><a class="social" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">◎ @webahmett</a></div>
 </section>
 <footer>© 2026 WEB AHMET. Tüm hakları saklıdır.</footer>
-<div class="mobile-nav"><a href="#anasayfa"><b>⌂</b>Ana Sayfa</a><a href="store.html"><b>▦</b>Mağaza</a><a href="#sepet"><b>🛒</b>Sepet <span id="mobileCount">0</span></a></div>
+<div class="mobile-nav"><a href="#anasayfa"><b>⌂</b>Ana Sayfa</a><a href="index.html?sayfa=magaza"><b>▦</b>Mağaza</a><a href="#sepet"><b>🛒</b>Sepet <span id="mobileCount">0</span></a></div>
 <button class="music" id="musicButton" onclick="toggleMusic()">🎵 Müziği Aç</button>
 <audio id="music" loop><source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg"></audio>
 <script>
@@ -149,6 +169,14 @@ function toggleMusic(){
  if(music.paused){music.play().then(()=>button.textContent='🔇 Müziği Kapat').catch(()=>alert('Müzik başlatılamadı. Tekrar deneyebilirsin.'));}
  else{music.pause();button.textContent='🎵 Müziği Aç';}
 }
+</script>
+
+<script>
+(function(){
+ if(new URLSearchParams(location.search).get('sayfa')!=='magaza') return;
+ document.title='Mağaza | WEB AHMET';
+ document.body.innerHTML="\n<header><a class=\"logo\" href=\"index.html\">WEB<span>AHMET.</span></a><a href=\"index.html\">← Ana Sayfa</a></header>\n<main><div class=\"intro\"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>\n<div class=\"filters\"><a href=\"#urunler\">Tüm Paketler</a><a href=\"#sepet\">Sepetim 🛒</a></div>\n<div class=\"products\" id=\"urunler\">\n<article class=\"product\"><div class=\"thumb\">🌱</div><div class=\"info\"><h2>Ücretsiz</h2><div class=\"desc\">Web dünyasına ilk adım.</div><div class=\"price\">0 TL</div><div class=\"sub\">Aylık ödeme</div><div class=\"actions\"><button class=\"monthly\" onclick=\"add('Ücretsiz',0,'Aylık')\">Aylık seç</button><button class=\"once\" onclick=\"add('Ücretsiz',0,'Tek seferlik')\">Tek seferlik seç</button></div></div></article>\n<article class=\"product\"><div class=\"thumb\">✨</div><div class=\"info\"><h2>Başlangıç</h2><div class=\"desc\">Kişisel projeler için ideal.</div><div class=\"price\">199 TL</div><div class=\"sub\">Aylık ödeme</div><div class=\"actions\"><button class=\"monthly\" onclick=\"add('Başlangıç',199,'Aylık')\">Aylık seç</button><button class=\"once\" onclick=\"add('Başlangıç',0,'Tek seferlik')\">Tek seferlik fiyat sor</button></div></div></article>\n<article class=\"product\"><div class=\"thumb\">🚀</div><div class=\"info\"><h2>Standart</h2><div class=\"desc\">Özel tasarım ve çoklu sayfa.</div><div class=\"price\">499 TL</div><div class=\"sub\">Aylık ödeme</div><div class=\"actions\"><button class=\"monthly\" onclick=\"add('Standart',499,'Aylık')\">Aylık seç</button><button class=\"once\" onclick=\"add('Standart',0,'Tek seferlik')\">Tek seferlik fiyat sor</button></div></div></article>\n<article class=\"product\"><div class=\"thumb\">💎</div><div class=\"info\"><h2>Kapsamlı</h2><div class=\"desc\">Gelişmiş tasarım ve özellikler.</div><div class=\"price\">799 TL</div><div class=\"sub\">Aylık ödeme</div><div class=\"actions\"><button class=\"monthly\" onclick=\"add('Kapsamlı',799,'Aylık')\">Aylık seç</button><button class=\"once\" onclick=\"add('Kapsamlı',0,'Tek seferlik')\">Tek seferlik fiyat sor</button></div></div></article>\n<article class=\"product\"><div class=\"thumb\">👑</div><div class=\"info\"><h2>Profesyonel</h2><div class=\"desc\">Premium görünüm ve öncelikli destek.</div><div class=\"price\">999 TL</div><div class=\"sub\">Aylık ödeme</div><div class=\"actions\"><button class=\"monthly\" onclick=\"add('Profesyonel',999,'Aylık')\">Aylık seç</button><button class=\"once\" onclick=\"add('Profesyonel',0,'Tek seferlik')\">Tek seferlik fiyat sor</button></div></div></article>\n</div>\n<p class=\"note\">Tek seferlik ödeme seçeneğinde toplam tutar projeye göre Instagram üzerinden netleştirilir. Aylık fiyatlar mevcut paket fiyatlarıdır.</p>\n<div class=\"cart\" id=\"sepet\"><h2>Sepetim</h2><div id=\"items\"><div class=\"empty\">Henüz paket seçmedin.</div></div><div class=\"total\"><span>Aylık toplam</span><span id=\"sum\">0 TL</span></div><button class=\"checkout\" onclick=\"checkout()\">Instagram'dan Sipariş Ver ↗</button></div>\n</main>\n<nav class=\"bottom\"><a href=\"index.html\"><b>⌂</b>Ana Sayfa</a><a href=\"#urunler\"><b>▦</b>Mağaza</a><a href=\"#sepet\"><b>🛒</b>Sepet</a></nav>\n<script>\nlet cart=[];\nfunction add(name,price,type){cart.push({name,price,type});render();document.getElementById('sepet').scrollIntoView({behavior:'smooth'});}\nfunction removeItem(i){cart.splice(i,1);render();}\nfunction render(){const el=document.getElementById('items');if(!cart.length){el.innerHTML='<div class=\"empty\">Henüz paket seçmedin.</div>';document.getElementById('sum').textContent='0 TL';return;}el.innerHTML=cart.map((x,i)=>'<div class=\"cartrow\"><span><b>'+x.name+'</b> · '+x.type+(x.price?' · '+x.price+' TL':' · fiyat sor')+'</span><button onclick=\"removeItem('+i+')\">Kaldır</button></div>').join('');const sum=cart.filter(x=>x.type==='Aylık').reduce((a,x)=>a+x.price,0);document.getElementById('sum').textContent=sum.toLocaleString('tr-TR')+' TL/ay';}\nfunction checkout(){if(!cart.length){alert('Önce bir paket seç.');return;}const lines=cart.map(x=>'• '+x.name+' — '+x.type+(x.price?' — '+x.price+' TL':' — fiyat teklifi istiyorum')).join('\\n');const msg='Merhaba WebAhmet! Şu paketler için sipariş/teklif almak istiyorum:\\n'+lines;window.open('https://ig.me/m/webahmett?text='+encodeURIComponent(msg),'_blank','noopener');}\n</script>";
+})();
 </script>
 </body>
 </html>
