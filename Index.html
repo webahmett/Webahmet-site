@@ -4,50 +4,73 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="WebAhmet - Modern ve profesyonel web tasarım hizmetleri.">
+<meta name="description" content="WebAhmet ile modern, mobil uyumlu web siteleri, bakım ve dijital çözümler.">
 <title>WEB AHMET | Dijital Dünyan</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;scroll-behavior:smooth}
 body{font-family:Arial,sans-serif;background:#080b18;color:white}
-nav{position:sticky;top:0;background:#080b18ee;backdrop-filter:blur(12px);padding:18px 6%;display:flex;justify-content:space-between;align-items:center;z-index:10;flex-wrap:wrap;gap:15px}
-.logo{font-size:25px;font-weight:900}.logo span{color:#00e5ff}
-nav a{color:white;text-decoration:none;margin:7px;font-size:14px}
+nav{position:sticky;top:0;background:#080b18ee;padding:18px 7%;display:flex;justify-content:space-between;align-items:center;z-index:10;backdrop-filter:blur(12px);border-bottom:1px solid #1c2c49}
+.logo{font-size:25px;font-weight:900;white-space:nowrap}
+.logo span{color:#00e5ff}
+nav .links{display:flex;gap:17px;flex-wrap:wrap;justify-content:flex-end}
+nav a{color:white;text-decoration:none;font-size:13px}
 nav a:hover{color:#00e5ff}
-.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:40px 20px;background:radial-gradient(circle,#123568,#080b18 70%)}
-.hero h1{font-size:clamp(50px,10vw,100px);background:linear-gradient(90deg,#fff,#00e5ff);background-clip:text;color:transparent}
-.hero p{color:#b5c5df;max-width:650px;line-height:1.8;margin:20px}
-.btn{display:inline-block;padding:14px 23px;background:linear-gradient(90deg,#2878ff,#00d5ff);color:white;text-decoration:none;border-radius:12px;font-weight:bold;transition:.3s}
-.btn:hover{transform:translateY(-4px)}
-section{padding:80px 7%}
-h2{text-align:center;font-size:36px;margin-bottom:35px}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:50px 20px;background:radial-gradient(circle,#123568,#080b18 70%)}
+.eyebrow{color:#00e5ff;font-size:12px;font-weight:bold;letter-spacing:3px}
+.hero h1{font-size:clamp(48px,10vw,96px);background:linear-gradient(90deg,#fff,#00e5ff);background-clip:text;color:transparent;margin:15px 0}
+.hero p{color:#b5c5df;max-width:650px;line-height:1.8;margin:12px 0 25px}
+.btn{display:inline-block;padding:14px 23px;background:linear-gradient(90deg,#2878ff,#00d5ff);color:white;text-decoration:none;border-radius:12px;font-weight:bold;border:0;cursor:pointer}
+section{padding:82px 8%}
+h2{text-align:center;font-size:34px;margin-bottom:16px}
 h2 span{color:#00e5ff}
+.section-intro{text-align:center;color:#9fb0cb;line-height:1.8;max-width:760px;margin:0 auto 35px}
 .about{text-align:center;max-width:800px;margin:auto;color:#b5c5df;line-height:2}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.card{background:#111b32;border:1px solid #263b60;padding:27px;border-radius:18px;transition:.3s}
-.card:hover{transform:translateY(-7px);border-color:#00e5ff}
-.card h3{color:#00e5ff;margin:15px 0}
-.card p{color:#b5c5df;line-height:1.7}
-.icon{font-size:35px}
-.price-card{display:flex;flex-direction:column}
-.price{font-size:34px;font-weight:900;margin:12px 0}
-.price small{font-size:14px;color:#b5c5df;font-weight:normal}
-.features{list-style:none;color:#b5c5df;margin:15px 0 25px;flex:1}
-.features li{padding:7px 0}
-.features li:before{content:"✓ ";color:#00e5ff;font-weight:bold}
-.price-card .btn{align-self:flex-start}
-.featured{border:2px solid #00e5ff;box-shadow:0 0 25px #00e5ff22}
-.tag{background:#00e5ff;color:#07101e;padding:5px 10px;border-radius:20px;font-size:11px;font-weight:bold;align-self:flex-start}
-.ad-info{background:#10233b;border:1px solid #285078;border-radius:15px;padding:22px;text-align:center;color:#b5c5df;max-width:850px;margin:30px auto 0}
-.ad-info strong{color:#00e5ff}
-.contact{text-align:center;background:#111b32;border:1px solid #263b60;border-radius:20px;padding:40px;max-width:850px;margin:auto}
-.contact p{color:#b5c5df;margin:20px;line-height:1.8}
-.instagram{display:inline-block;color:#00e5ff;text-decoration:none;font-weight:bold;margin-top:20px}
-footer{text-align:center;padding:30px;color:#8291aa;border-top:1px solid #263b60}
-.music{position:fixed;bottom:18px;right:18px;padding:13px 17px;border:1px solid #00e5ff;background:#111b32;color:white;border-radius:30px;cursor:pointer;z-index:20}
-@media(max-width:600px){
-nav{justify-content:center}
-nav a{font-size:12px;margin:5px}
-section{padding:60px 5%}
+.card,.price-card,.service-card{background:#111b32;border:1px solid #263b60;padding:26px;border-radius:18px;transition:.25s}
+.card:hover,.price-card:hover,.service-card:hover{transform:translateY(-5px);border-color:#00e5ff}
+.card h3,.service-card h3{margin:13px 0;color:#00e5ff}
+.card p,.service-card p{color:#b5c5df;line-height:1.7;font-size:14px}
+.icon{font-size:32px}
+#fiyatlar{background:linear-gradient(180deg,#080b18,#0c1427,#080b18)}
+.pay-toggle{display:flex;justify-content:center;gap:8px;margin:25px auto 32px;flex-wrap:wrap}
+.pay-toggle button{padding:11px 20px;border:1px solid #315078;background:#111b32;color:#dceaff;border-radius:30px;cursor:pointer;font-weight:bold}
+.pay-toggle button.active{background:#00cfe8;color:#06101d;border-color:#00e5ff}
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
+.price-card{display:flex;flex-direction:column;min-height:310px}
+.price-card.featured{border-color:#00e5ff;box-shadow:0 0 25px #00e5ff18}
+.price-card h3{color:#00e5ff;font-size:20px}
+.price{font-size:30px;font-weight:900;margin:15px 0 5px}
+.price small{font-size:12px;color:#9fb0cb;font-weight:normal}
+.price-card p{color:#b5c5df;font-size:13px;line-height:1.7}
+.price-card ul{padding-left:18px;margin:16px 0 22px;color:#d5e0f2;font-size:13px;line-height:1.9;flex:1}
+.price-card .btn{font-size:13px;text-align:center}
+.note{color:#9fb0cb;text-align:center;font-size:12px;line-height:1.8;margin:22px auto 0;max-width:850px}
+.service-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.service-card h3{font-size:18px}
+.service-card .service-price{color:#00e5ff;font-size:22px;font-weight:900;margin:12px 0}
+.service-card ul{padding-left:18px;color:#c4d1e5;font-size:13px;line-height:1.9;margin-top:12px}
+.table-wrap{overflow-x:auto;border:1px solid #263b60;border-radius:14px;margin-top:20px}
+table{width:100%;border-collapse:collapse;min-width:520px;background:#111b32}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid #263b60;font-size:13px}
+th{color:#00e5ff;background:#14233e}
+td{color:#d5e0f2}
+tr:last-child td{border-bottom:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:15px}
+.step{padding:22px;background:#111b32;border:1px solid #263b60;border-radius:16px}
+.step b{color:#00e5ff;display:block;margin-bottom:8px}
+.step p{color:#b5c5df;font-size:13px;line-height:1.7}
+.contact{text-align:center;background:#111b32;border:1px solid #263b60;border-radius:20px;padding:38px}
+.contact p{color:#b5c5df;margin:18px auto;line-height:1.8;max-width:620px}
+.contact-links{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer{text-align:center;padding:30px;color:#8291aa;border-top:1px solid #263b60;line-height:2}
+footer a{color:#00e5ff;text-decoration:none}
+.music{position:fixed;bottom:18px;right:18px;padding:12px 16px;border:1px solid #00e5ff;background:#111b32;color:white;border-radius:30px;cursor:pointer;z-index:20}
+@media(max-width:700px){
+nav{padding:14px 4%;align-items:flex-start;gap:12px;flex-direction:column}
+nav .links{justify-content:flex-start;gap:12px}
+nav a{font-size:12px}
+section{padding:65px 5%}
+.hero{min-height:72vh}
 h2{font-size:29px}
 }
 </style>
@@ -56,129 +79,211 @@ h2{font-size:29px}
 
 <nav>
 <div class="logo">WEB<span>AHMET.</span></div>
-<div>
+<div class="links">
 <a href="#anasayfa">Ana Sayfa</a>
 <a href="#hakkimda">Hakkımda</a>
 <a href="#hizmetler">Hizmetler</a>
-<a href="#paketler">Paketler</a>
-<a href="#projeler">Projeler</a>
+<a href="#fiyatlar">Fiyatlar</a>
+<a href="#bakim">Bakım</a>
 <a href="#iletisim">İletişim</a>
 </div>
 </nav>
 
 <header class="hero" id="anasayfa">
-<p>YENİ NESİL DİJİTAL DENEYİM</p>
+<div class="eyebrow">YENİ NESİL DİJİTAL DENEYİM</div>
 <h1>WEB AHMET</h1>
-<p>Hayalindeki web sitesini modern tasarım, teknoloji ve yaratıcılıkla gerçeğe dönüştürüyorum.</p>
-<a class="btn" href="#paketler">Paketleri Keşfet</a>
+<p>Fikrini dijital dünyaya taşı. Modern, mobil uyumlu ve ihtiyacına göre tasarlanmış web sitelerini birlikte hayata geçirelim.</p>
+<a class="btn" href="#fiyatlar">Paketleri İncele</a>
 </header>
 
 <section id="hakkimda">
 <h2>Hakkım<span>da</span></h2>
 <div class="about">
-<p>WebAhmet'e hoş geldin! Dijital dünyada modern, şık ve kullanışlı web deneyimleri oluşturuyorum. Teknolojiyi yaratıcılıkla birleştirerek fikirleri profesyonel internet sitelerine dönüştürüyorum.</p>
+<p>WebAhmet; işletmeler, restoranlar, girişimler ve kişisel markalar için modern web siteleri tasarlamaya odaklanır. Amacımız yalnızca güzel görünen değil, ziyaretçinin kolayca kullanabildiği, telefonda düzgün çalışan ve markanı doğru anlatan web deneyimleri oluşturmaktır.</p>
 </div>
 </section>
 
 <section id="hizmetler">
-<h2>Hizmet<span>lerim</span></h2>
+<h2>Hizmet<span>lerimiz</span></h2>
+<p class="section-intro">İhtiyacına uygun web sitesi tasarımı, içerik düzenlemesi ve yayın sonrası destek.</p>
 <div class="cards">
-<div class="card"><div class="icon">💻</div><h3>Web Tasarım</h3><p>Modern, hızlı ve mobil uyumlu internet siteleri.</p></div>
-<div class="card"><div class="icon">🚀</div><h3>İşletme Siteleri</h3><p>İşletmeni dijital dünyada profesyonel şekilde tanıt.</p></div>
-<div class="card"><div class="icon">🎨</div><h3>Özel Tasarım</h3><p>Özgün ve yaratıcı tasarım çözümleri.</p></div>
-<div class="card"><div class="icon">⚡</div><h3>Dijital Çözümler</h3><p>Projelerine uygun teknolojik çözümler.</p></div>
+<div class="card"><div class="icon">💻</div><h3>Web Tasarım</h3><p>Modern görünümlü, hızlı ve mobil uyumlu tanıtım ve işletme siteleri.</p></div>
+<div class="card"><div class="icon">🍽️</div><h3>Restoran ve Menü Siteleri</h3><p>Menü, ürün, fotoğraf, iletişim ve konum bilgilerini sergileyen işletme siteleri.</p></div>
+<div class="card"><div class="icon">🛍️</div><h3>Ürün ve Katalog</h3><p>Ürünlerini fotoğraf ve açıklamalarıyla tanıtabileceğin katalog sayfaları.</p></div>
+<div class="card"><div class="icon">🛠️</div><h3>Bakım ve Güncelleme</h3><p>Yayınlanan sitenin içeriklerini güncel tutmak için isteğe bağlı destek.</p></div>
 </div>
 </section>
 
-<section id="paketler">
-<h2>Web Tasarım <span>Paketleri</span></h2>
-<div class="cards">
+<section id="fiyatlar">
+<h2>Web Sitesi <span>Paketleri</span></h2>
+<p class="section-intro">İhtiyacına uygun paketi seç. Aylık ödeme veya aynı tutarda tek seferlik ödeme seçeneklerinden birini tercih et.</p>
 
-<div class="card price-card">
-<div class="tag">ÜCRETSİZ</div>
+<div class="pay-toggle">
+<button type="button" class="active" data-mode="monthly" onclick="setPayment('monthly')">Aylık ödeme</button>
+<button type="button" data-mode="once" onclick="setPayment('once')">Tek seferlik ödeme</button>
+</div>
+
+<div class="price-grid">
+<article class="price-card">
 <h3>Ücretsiz</h3>
-<div class="price">0 TL <small>/ ay</small></div>
-<p>Dijital dünyaya ilk adımını at.</p>
-<ul class="features">
+<div class="price">0 TL <small class="period">/ ay</small></div>
+<p>Temel bir çevrimiçi tanıtım sayfası oluşturmak isteyenlere.</p>
+<ul>
 <li>Temel tanıtım sitesi</li>
-<li>Mobil uyumlu tasarım</li>
+<li>Mobil uyumlu görünüm</li>
 <li>Temel iletişim alanı</li>
-<li>WebAhmet reklam alanı</li>
+<li>WebAhmet tanıtım alanı bulunur</li>
 </ul>
 <a class="btn" href="#iletisim">Paketi Seç</a>
-</div>
+</article>
 
-<div class="card price-card">
+<article class="price-card">
 <h3>Başlangıç</h3>
-<div class="price">199 TL <small>/ ay</small></div>
-<p>Kişisel ve küçük projeler için.</p>
-<ul class="features">
-<li>Kişisel web sitesi</li>
-<li>Mobil uyumlu tasarım</li>
-<li>İletişim alanı</li>
-<li>Reklamsız kullanım</li>
+<div class="price">199 TL <small class="period">/ ay</small></div>
+<p>Kişisel marka ve küçük işletmeler için.</p>
+<ul>
+<li>Özgün başlangıç tasarımı</li>
+<li>Mobil uyumlu sayfa</li>
+<li>İletişim bağlantıları</li>
+<li>WebAhmet reklamı gösterilmez</li>
 </ul>
 <a class="btn" href="#iletisim">Paketi Seç</a>
-</div>
+</article>
 
-<div class="card price-card">
+<article class="price-card featured">
 <h3>Standart</h3>
-<div class="price">499 TL <small>/ ay</small></div>
-<p>Daha kapsamlı web deneyimi.</p>
-<ul class="features">
-<li>Özel tasarım</li>
-<li>Çoklu sayfa</li>
-<li>Instagram bağlantısı</li>
-<li>Temel SEO düzenlemesi</li>
-<li>Reklamsız kullanım</li>
+<div class="price">499 TL <small class="period">/ ay</small></div>
+<p>Daha fazla içerik ve işletme tanıtımı isteyenlere.</p>
+<ul>
+<li>Özel görsel düzen</li>
+<li>Birden fazla içerik bölümü</li>
+<li>Sosyal medya bağlantıları</li>
+<li>Temel SEO düzeni</li>
+<li>WebAhmet reklamı gösterilmez</li>
 </ul>
 <a class="btn" href="#iletisim">Paketi Seç</a>
-</div>
+</article>
 
-<div class="card price-card featured">
-<div class="tag">POPÜLER</div>
+<article class="price-card">
 <h3>Kapsamlı</h3>
-<div class="price">799 TL <small>/ ay</small></div>
-<p>Gelişmiş ve zengin özellikler.</p>
-<ul class="features">
+<div class="price">799 TL <small class="period">/ ay</small></div>
+<p>İçerik ve işlev bakımından daha zengin web sitesi isteyenlere.</p>
+<ul>
 <li>Gelişmiş özel tasarım</li>
-<li>Çoklu sayfa ve içerikler</li>
-<li>Gelişmiş animasyonlar</li>
-<li>SEO iyileştirmeleri</li>
-<li>Reklamsız kullanım</li>
+<li>Çoklu sayfa ve içerik alanları</li>
+<li>Animasyon ve etkileşimler</li>
+<li>SEO ve mobil kontroller</li>
+<li>WebAhmet reklamı gösterilmez</li>
 </ul>
 <a class="btn" href="#iletisim">Paketi Seç</a>
-</div>
+</article>
 
-<div class="card price-card">
-<div class="tag">PREMIUM</div>
+<article class="price-card">
 <h3>Profesyonel</h3>
-<div class="price">999 TL <small>/ ay</small></div>
-<p>En üst düzey özel web sitesi.</p>
-<ul class="features">
+<div class="price">999 TL <small class="period">/ ay</small></div>
+<p>Markasına özel kapsamlı dijital deneyim isteyenlere.</p>
+<ul>
 <li>Premium özel tasarım</li>
-<li>İhtiyaca özel özellikler</li>
-<li>Gelişmiş SEO</li>
-<li>Öncelikli destek</li>
-<li>Reklamsız kullanım</li>
+<li>İhtiyaca göre özel bölümler</li>
+<li>Gelişmiş sayfa ve içerik kurgusu</li>
+<li>Öncelikli proje iletişimi</li>
+<li>WebAhmet reklamı gösterilmez</li>
 </ul>
 <a class="btn" href="#iletisim">Paketi Seç</a>
+</article>
 </div>
 
-</div>
-
-<div class="ad-info">
-<strong>Ücretsiz paket reklam sistemi:</strong>
-Ücretsiz paketle hazırlanan müşteri sitelerinde WebAhmet sponsorlu reklam alanı bulunur. Bu reklam alanı tasarımla uyumlu ve rahatsız etmeyecek şekilde gösterilir. Ücretli paketlerde reklam bulunmaz.
-</div>
+<p class="note" id="paymentNote">Aylık seçenekte belirtilen tutar her ay ödenir. Tek seferlik seçenekte aynı tutar bir kez ödenir ve site teslim edilir. Sonraki bakım, içerik güncellemesi, alan adı ve ücretli üçüncü taraf hizmetleri ayrıca ücretlendirilebilir. Ücretsiz pakette WebAhmet tanıtım alanı yer alır.</p>
 </section>
 
-<section id="projeler">
-<h2>Proje<span>lerim</span></h2>
-<div class="cards">
-<div class="card"><div class="icon">🌐</div><h3>Web Projeleri</h3><p>İşletmelere özel web sitesi çözümleri.</p></div>
-<div class="card"><div class="icon">📱</div><h3>Mobil Tasarım</h3><p>Her ekrana uyumlu modern deneyimler.</p></div>
-<div class="card"><div class="icon">✨</div><h3>Yaratıcı Fikirler</h3><p>Yeni nesil dijital projeler.</p></div>
+<section id="bakim">
+<h2>Bakım ve <span>Destek</span></h2>
+<p class="section-intro">Siten yayına girdikten sonra da güncel kalmasına yardımcı olalım. Aylık bakım paketleri isteğe bağlıdır.</p>
+
+<div class="service-grid">
+<article class="service-card">
+<h3>Mini Bakım</h3>
+<div class="service-price">99 TL <small>/ ay</small></div>
+<p>Temel bilgileri güncel tutmak isteyen küçük siteler için.</p>
+<ul>
+<li>Ayda 2 küçük metin veya iletişim bilgisi düzenlemesi</li>
+<li>Telefon, adres ve bağlantı güncellemesi</li>
+<li>Temel bağlantı kontrolü</li>
+</ul>
+</article>
+
+<article class="service-card">
+<h3>Başlangıç Bakım</h3>
+<div class="service-price">199 TL <small>/ ay</small></div>
+<p>Düzenli küçük görsel ve içerik değişiklikleri için.</p>
+<ul>
+<li>Ayda 5 fotoğraf ekleme veya değiştirme</li>
+<li>Ayda 3 küçük metin düzenlemesi</li>
+<li>İletişim ve sosyal medya bilgisi güncellemesi</li>
+<li>Temel sayfa ve bağlantı kontrolü</li>
+</ul>
+</article>
+
+<article class="service-card">
+<h3>Standart Bakım</h3>
+<div class="service-price">349 TL <small>/ ay</small></div>
+<p>Ürün veya menü içeriği sık değişen işletmeler için.</p>
+<ul>
+<li>Ayda 10 fotoğraf ekleme veya değiştirme</li>
+<li>Ayda 10 ürün veya menü kalemi ekleme/güncelleme</li>
+<li>İçerik ve iletişim güncellemeleri</li>
+<li>Temel mobil görünüm ve bağlantı kontrolü</li>
+</ul>
+</article>
+
+<article class="service-card">
+<h3>Profesyonel Bakım</h3>
+<div class="service-price">599 TL <small>/ ay</small></div>
+<p>Daha sık içerik güncellemesi gereken işletmeler için.</p>
+<ul>
+<li>Ayda 20 fotoğraf ekleme veya değiştirme</li>
+<li>Ayda 20 ürün veya menü kalemi ekleme/güncelleme</li>
+<li>Kampanya ve duyuru alanı güncellemesi</li>
+<li>Metin ve iletişim düzenlemeleri</li>
+<li>Aylık temel teknik ve mobil kontrol</li>
+</ul>
+</article>
+</div>
+
+<p class="note">Bakım paketlerindeki adetler aylık toplam işlem sınırıdır; kullanılmayan haklar sonraki aya devretmez. Yeni sayfa, baştan tasarım, özel yazılım, çevrimiçi ödeme/e-ticaret entegrasyonu ve kapsam dışı büyük değişiklikler ayrıca fiyatlandırılır. Alan adı ve üçüncü taraf servis ücretleri bakım ücretine dahil değildir.</p>
+</section>
+
+<section id="ek-hizmetler">
+<h2>Tek Seferlik <span>Ek Hizmetler</span></h2>
+<p class="section-intro">Aylık bakım almak istemiyorsan, ihtiyaç duyduğun küçük güncellemeleri tek tek de talep edebilirsin.</p>
+
+<div class="table-wrap">
+<table>
+<thead><tr><th>Ek hizmet</th><th>Kapsam</th><th>Ücret</th></tr></thead>
+<tbody>
+<tr><td>5 fotoğraf ekleme/değiştirme</td><td>Mevcut sayfaya 5 görsel yerleştirme</td><td>29 TL</td></tr>
+<tr><td>10 fotoğraf ekleme/değiştirme</td><td>Mevcut sayfaya 10 görsel yerleştirme</td><td>49 TL</td></tr>
+<tr><td>5 ürün ekleme</td><td>Ürün adı, kısa açıklama ve müşteri fotoğrafı</td><td>39 TL</td></tr>
+<tr><td>10 ürün ekleme</td><td>Ürün adı, kısa açıklama ve müşteri fotoğrafı</td><td>69 TL</td></tr>
+<tr><td>Menü/fiyat listesi güncelleme</td><td>Mevcut menüde metin ve fiyat değişikliği</td><td>39 TL</td></tr>
+<tr><td>İletişim bilgisi değiştirme</td><td>Telefon, adres veya sosyal bağlantı</td><td>19 TL</td></tr>
+<tr><td>Küçük yazı düzenlemesi</td><td>Mevcut kısa metinde düzeltme</td><td>19 TL</td></tr>
+<tr><td>Banner/görsel alanı ekleme</td><td>Mevcut tasarıma tek görsel alanı</td><td>49 TL</td></tr>
+</tbody>
+</table>
+</div>
+
+<p class="note">Fiyatlar standart ve mevcut site yapısına uygun işlemler içindir. İçeriklerin ve görsellerin müşteri tarafından sağlanması beklenir. Kapsam büyürse başlamadan önce ayrıca fiyat verilir.</p>
+</section>
+
+<section id="nasil-calisir">
+<h2>Nasıl <span>Çalışıyoruz?</span></h2>
+<p class="section-intro">Talebini alır, kapsamı netleştirir ve gerekli erişim/onay sağlandıktan sonra düzenlemeyi yaparız.</p>
+<div class="steps">
+<div class="step"><b>01 · Talebini ilet</b><p>İstediğin siteyi, değişikliği veya ek hizmeti bize anlat.</p></div>
+<div class="step"><b>02 · Kapsamı netleştirelim</b><p>İşin pakete dahil olup olmadığını, teslim süresini ve varsa ek ücreti onaylayalım.</p></div>
+<div class="step"><b>03 · Tasarlayalım ve uygulayalım</b><p>WebAhmet ekibi siteyi hazırlar veya mevcut site üzerinde düzenleme yapar. Gerekli hesap ve yayınlama erişimi müşteri tarafından sağlanır.</p></div>
+<div class="step"><b>04 · Kontrol ve teslim</b><p>Sonucu birlikte kontrol eder, onaylanan çalışmayı yayınlarız.</p></div>
 </div>
 </section>
 
@@ -186,17 +291,17 @@ h2{font-size:29px}
 <h2>İleti<span>şim</span></h2>
 <div class="contact">
 <h3>Bir projen mi var?</h3>
-<p>Senin için nasıl bir web sitesi hazırlayabiliriz? Birlikte konuşalım!</p>
-<a class="btn" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">Instagram'dan Ulaş</a>
-<br>
-<a class="instagram" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">📸 @webahmett</a>
+<p>İşletmen, restoranın veya kişisel markan için web sitesi mi istiyorsun? Paket seçimi, bakım veya ek hizmetler için bize ulaş.</p>
+<div class="contact-links">
+<a class="btn" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">Instagram @webahmett</a>
+<a class="btn" href="mailto:iletisim@webahmet.com">E-posta Gönder</a>
+</div>
 </div>
 </section>
 
 <footer>
-© 2026 WEB AHMET. Tüm hakları saklıdır.
-<br><br>
-<a class="instagram" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">Instagram @webahmett</a>
+© 2026 WEB AHMET. Tüm hakları saklıdır.<br>
+<a href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">@webahmett</a>
 </footer>
 
 <button class="music" onclick="toggleMusic()" id="musicButton">🎵 Müziği Aç</button>
@@ -205,14 +310,31 @@ h2{font-size:29px}
 </audio>
 
 <script>
+function setPayment(mode){
+document.querySelectorAll('.pay-toggle button').forEach(b=>{
+b.classList.toggle('active',b.dataset.mode===mode);
+});
+document.querySelectorAll('.price-card .period').forEach(el=>{
+el.textContent=mode==='monthly'?'/ ay':'/ tek sefer';
+});
+const note=document.getElementById('paymentNote');
+note.textContent=mode==='monthly'
+?'Aylık seçenekte belirtilen tutar her ay ödenir. Hizmetin devamı ve barındırma koşulları müşteriyle kararlaştırılır. Bakım ayrıca seçilir.'
+:'Tek seferlik seçenekte paket tutarı bir kez ödenir ve üzerinde anlaşılan site teslim edilir. Sonraki bakım, içerik güncellemesi, alan adı ve ücretli üçüncü taraf hizmetleri bu bedele dahil değildir.';
+}
+
 function toggleMusic(){
-const music=document.getElementById("music");
-const button=document.getElementById("musicButton");
+const music=document.getElementById('music');
+const button=document.getElementById('musicButton');
 if(music.paused){
-music.play().then(()=>button.textContent="🔇 Müziği Kapat").catch(()=>alert("Müzik başlatılamadı."));
+music.play().then(()=>{
+button.textContent='🔇 Müziği Kapat';
+}).catch(()=>{
+alert('Müzik başlatılamadı. Tekrar deneyebilirsin.');
+});
 }else{
 music.pause();
-button.textContent="🎵 Müziği Aç";
+button.textContent='🎵 Müziği Aç';
 }
 }
 </script>
