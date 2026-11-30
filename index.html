@@ -186,7 +186,14 @@ function checkout(){
 }
 function toggleMusic(){
  const music=document.getElementById('music'),button=document.getElementById('musicButton');
- if(music.paused){music.play().then(()=>button.textContent='🔇 Müziği Kapat').catch(()=>alert('Müzik başlatılamadı. Tekrar deneyebilirsin.'));}
+ if(music.paused){
+  const startPlayback=()=>{
+   if(music.currentTime===0) music.currentTime=12;
+   music.play().then(()=>button.textContent='🔇 Müziği Kapat').catch(()=>alert('Müzik başlatılamadı. Tekrar deneyebilirsin.'));
+  };
+  if(music.readyState>=1) startPlayback();
+  else music.addEventListener('loadedmetadata',startPlayback,{once:true});
+ }
  else{music.pause();button.textContent='🎵 Müziği Aç';}
 }
 </script>
