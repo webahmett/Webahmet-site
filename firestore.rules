@@ -41,5 +41,10 @@ service cloud.firestore {
     match /projects/{document=**} {
       allow read, write: if isAdmin();
     }
+    // Only a site's public active/suspended flag is stored in this collection.
+    match /siteAccess/{siteId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
   }
 }
