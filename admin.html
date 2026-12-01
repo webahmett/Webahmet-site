@@ -15,7 +15,7 @@
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import{getAuth,GoogleAuthProvider,signInWithPopup,onAuthStateChanged,signOut}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 import{getFirestore,collection,addDoc,onSnapshot,query,orderBy,serverTimestamp,doc,updateDoc,setDoc}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"BURAYA_API_KEY",authDomain:"BURAYA_PROJECT_ID.firebaseapp.com",projectId:"BURAYA_PROJECT_ID",appId:"BURAYA_APP_ID"};
+const firebaseConfig={apiKey:"AIzaSyCI4Y_v_300fCpMYhabfQ-2e1AcCr_ljKU",authDomain:"webahmet-465fb.firebaseapp.com",projectId:"webahmet-465fb",storageBucket:"webahmet-465fb.firebasestorage.app",messagingSenderId:"772384418121",appId:"1:772384418121:web:025ae22744d54ff26c9298",measurementId:"G-87XQE8WLQ8"};
 const configured=!Object.values(firebaseConfig).some(v=>String(v).includes("BURAYA"));
 const $=id=>document.getElementById(id);let auth,db,orders=[],customers=[],projects=[],unsub=[];
 function toast(m){$("toast").textContent=m;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),3200)}
