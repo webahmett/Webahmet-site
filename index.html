@@ -269,7 +269,7 @@ if(form)form.addEventListener("submit",async e=>{
  const data=new FormData(form),itemsText=selectedCart.map(x=>x.name+" ("+x.type+")").join(", "),total=selectedCart.reduce((sum,x)=>sum+x.price,0),types=[...new Set(selectedCart.map(x=>x.type))];
  button.disabled=true;button.textContent="Gönderiliyor...";
  try{
-  const ref=await addDoc(collection(db,"orders"),{name:String(data.get("name")||"").trim(),contact:String(data.get("contact")||"").trim(),email:String(data.get("email")||"").trim(),package:itemsText,billingType:types.length===1?types[0]:"Karışık",price:total,request:String(data.get("request")||"").trim()+"\\nSeçilen paketler: "+itemsText,createdAt:serverTimestamp()});
+  const ref=await addDoc(collection(db,"orders"),{name:String(data.get("name")||"").trim(),contact:String(data.get("contact")||"").trim(),email:String(data.get("email")||"").trim(),package:itemsText,billingType:types.length===1?types[0]:"Karışık",price:total,request:String(data.get("request")||"").trim()+"\nSeçilen paketler: "+itemsText,createdAt:serverTimestamp()});
   notice.textContent="Siparişin alındı! Sipariş numaran: "+ref.id.slice(0,8).toUpperCase()+". WebAhmet seninle iletişime geçecek.";
   form.reset();selectedCart=[];document.getElementById("items").innerHTML='<div class="empty">Henüz paket seçmedin.</div>';document.getElementById("sum").textContent="0 TL";
  }catch(err){console.error(err);notice.textContent="Sipariş gönderilemedi. Sistem bağlantısını kontrol edip tekrar dene.";}
