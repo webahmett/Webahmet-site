@@ -1,50 +1,28 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    function isAdmin() {
-      return request.auth != null && request.auth.uid == "ADMIN_UID_BURAYA";
-    }
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.uid == "ADMIN_UID_BURAYA"; }
     function validPublicOrder() {
-      return request.resource.data.keys().hasAll([
-        "name", "contact", "email", "package", "billingType", "price", "request", "createdAt"
-      ])
-      && request.resource.data.keys().hasOnly([
-        "name", "contact", "email", "package", "billingType", "price", "request", "createdAt"
-      ])
-      && request.resource.data.name is string
-      && request.resource.data.name.size() >= 2
-      && request.resource.data.name.size() <= 90
-      && request.resource.data.contact is string
-      && request.resource.data.contact.size() >= 7
-      && request.resource.data.contact.size() <= 30
-      && request.resource.data.email is string
-      && request.resource.data.email.size() <= 120
-      && request.resource.data.package is string
-      && request.resource.data.package.size() >= 2
-      && request.resource.data.package.size() <= 300
+      return request.resource.data.keys().hasAll(["name", "contact", "email", "package", "billingType", "price", "request", "createdAt"])
+      && request.resource.data.keys().hasOnly(["name", "contact", "email", "package", "billingType", "price", "request", "createdAt", "customerId"])
+      && request.resource.data.name is string && request.resource.data.name.size() >= 2 && request.resource.data.name.size() <= 90
+      && request.resource.data.contact is string && request.resource.data.contact.size() >= 7 && request.resource.data.contact.size() <= 30
+      && request.resource.data.email is string && request.resource.data.email.size() <= 120
+      && request.resource.data.package is string && request.resource.data.package.size() >= 2 && request.resource.data.package.size() <= 300
       && request.resource.data.billingType in ["Aylık", "Tek seferlik", "Karışık"]
-      && request.resource.data.price is number
-      && request.resource.data.price >= 0
-      && request.resource.data.price <= 1000000
-      && request.resource.data.request is string
-      && request.resource.data.request.size() >= 5
-      && request.resource.data.request.size() <= 4500
-      && request.resource.data.createdAt == request.time;
+      && request.resource.data.price is number && request.resource.data.price >= 0 && request.resource.data.price <= 1000000
+      && request.resource.data.request is string && request.resource.data.request.size() >= 5 && request.resource.data.request.size() <= 4500
+      && request.resource.data.createdAt == request.time
+      && (!("customerId" in request.resource.data) || (signedIn() && request.resource.data.customerId == request.auth.uid));
     }
     match /orders/{orderId} {
-      allow create: if validPublicOrder();
-      allow read, update, delete: if isAdmin();
+      allow create: if isAdmin() || validPublicOrder();
+      allow read: if isAdmin() || (signedIn() && resource.data.customerId == request.auth.uid);
+      allow update, delete: if isAdmin();
     }
-    match /customers/{document=**} {
-      allow read, write: if isAdmin();
-    }
-    match /projects/{document=**} {
-      allow read, write: if isAdmin();
-    }
-    // Only a site's public active/suspended flag is stored in this collection.
-    match /siteAccess/{siteId} {
-      allow read: if true;
-      allow write: if isAdmin();
-    }
+    match /customers/{document=**} { allow read, write: if isAdmin(); }
+    match /projects/{document=**} { allow read, write: if isAdmin(); }
+    match /siteAccess/{siteId} { allow read: if true; allow write: if isAdmin(); }
   }
 }
