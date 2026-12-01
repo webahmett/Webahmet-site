@@ -24,7 +24,7 @@ Panel adresi: https://webahmett.github.io/Webahmet-site/admin.html
 
 ## 4. Web sitesinden sipariş alma\n- Mağaza sayfasında müşteri paket seçip adını, telefonunu ve proje isteğini gönderir. Sipariş Firestore'daki orders koleksiyonuna kaydedilir.\n- Firestore kuralları herkese yalnızca doğrulanan alanlarla yeni sipariş oluşturma izni verir; müşteri siparişleri okuyamaz veya değiştiremez. Siparişleri yalnızca yönetici görebilir.\n- Siparişler, yönetim panelindeki Siparişler bölümünde görünür. Müşteri listesi siparişlerden otomatik oluşturulur.\n- Ödeme, web sitesi tesliminden sonra havale/EFT ile alınır. Havale geldiğinde panelde ödeme durumunu 'Ödendi' yap.\n\n## 5. Güvenlik ve kullanım
 - Müşterilerin Google hesabı gerekmez; yalnızca yönetici kendi hesabıyla giriş yapar.
-- Firestore verileri yalnızca kurallarda tanımlanan UID tarafından okunabilir/yazılabilir.
+- Siparişleri okuma ve yönetme yetkisi yalnızca kurallarda tanımlanan yönetici UID'sindedir. Ziyaretçiler yalnızca doğrulanan yeni sipariş kaydı oluşturabilir.
 - Gerçek müşteri verilerini gerekli olduğu kadar kaydet; şifre veya kart bilgisi kaydetme.
 - Bu dosyadaki kurallar Firebase Console'a ayrıca yayınlanmalıdır; GitHub'daki kopya tek başına güvenliği etkinleştirmez.
 - Ücretsiz Firebase Spark planıyla başlamak mümkündür; kota ve hizmet koşullarını Firebase Console'da kontrol et.
