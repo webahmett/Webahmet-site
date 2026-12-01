@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webahmett.github.io/Webahmet-site/sitemap.xml
