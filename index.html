@@ -250,10 +250,15 @@ function toggleMusic(){
 </script><script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-const firebaseConfig={apiKey:"BURAYA_API_KEY",authDomain:"BURAYA_PROJECT_ID.firebaseapp.com",projectId:"BURAYA_PROJECT_ID",appId:"BURAYA_APP_ID"};
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
+const firebaseConfig={apiKey:"AIzaSyCI4Y_v_300fCpMYhabfQ-2e1AcCr_ljKU",authDomain:"webahmet-465fb.firebaseapp.com",projectId:"webahmet-465fb",storageBucket:"webahmet-465fb.firebasestorage.app",messagingSenderId:"772384418121",appId:"1:772384418121:web:025ae22744d54ff26c9298",measurementId:"G-87XQE8WLQ8"};
 const configured=!Object.values(firebaseConfig).some(v=>String(v).includes("BURAYA"));
-let db=null;if(configured){try{db=getFirestore(initializeApp(firebaseConfig));}catch(e){console.error(e);}}
+let db=null,auth=null,currentUser=null;if(configured){try{const app=initializeApp(firebaseConfig);db=getFirestore(app);auth=getAuth(app);onAuthStateChanged(auth,user=>{currentUser=user;const status=document.getElementById("customerAuthStatus"),button=document.getElementById("customerLoginBtn");if(status)status.textContent=user?"Giriş yapıldı: "+(user.email||"Google hesabı")+". Siparişlerin bu hesaba bağlanacak.":"Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.";if(button)button.textContent=user?"Çıkış yap":"Google ile giriş yap";});}catch(e){console.error(e);}}
 let selectedCart=[];
+const accountHeader=document.querySelector("header");if(accountHeader){const accountLink=document.createElement("a");accountLink.href="hesabim.html";accountLink.textContent="Hesabım";accountLink.style.cssText="color:var(--cyan);text-decoration:none;margin-left:14px";accountHeader.appendChild(accountLink);}
+const customerAuthBox=document.createElement("div");customerAuthBox.style.cssText="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b172b";customerAuthBox.innerHTML='<span id="customerAuthStatus" style="color:var(--muted);font-size:12px">Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.</span><button type="button" id="customerLoginBtn" class="checkout" style="width:auto;padding:10px 14px">Google ile giriş yap</button><a href="hesabim.html" style="color:var(--cyan);font-size:13px">Siparişlerimi takip et ↗</a>';const orderPanel=document.getElementById("orderPanel");if(orderPanel)orderPanel.insertBefore(customerAuthBox,orderPanel.querySelector("p"));
+const customerLoginButton=document.getElementById("customerLoginBtn");if(customerLoginButton)customerLoginButton.addEventListener("click",async()=>{if(!auth)return;try{if(currentUser)await signOut(auth);else await signInWithPopup(auth,new GoogleAuthProvider());}catch(error){const n=document.getElementById("orderNotice");if(n)n.textContent="Google girişi tamamlanamadı: "+error.message;}});
+
 window.openWebAhmetOrder=function(items){
  selectedCart=Array.isArray(items)?items.map(x=>({name:String(x.name||""),price:Number(x.price||0),type:String(x.type||"Aylık")})):[];
  const panel=document.getElementById("orderPanel"),summary=document.getElementById("orderSummary");if(!panel||!summary)return;
@@ -269,8 +274,8 @@ if(form)form.addEventListener("submit",async e=>{
  const data=new FormData(form),itemsText=selectedCart.map(x=>x.name+" ("+x.type+")").join(", "),total=selectedCart.reduce((sum,x)=>sum+x.price,0),types=[...new Set(selectedCart.map(x=>x.type))];
  button.disabled=true;button.textContent="Gönderiliyor...";
  try{
-  const ref=await addDoc(collection(db,"orders"),{name:String(data.get("name")||"").trim(),contact:String(data.get("contact")||"").trim(),email:String(data.get("email")||"").trim(),package:itemsText,billingType:types.length===1?types[0]:"Karışık",price:total,request:String(data.get("request")||"").trim()+"\nSeçilen paketler: "+itemsText,createdAt:serverTimestamp()});
-  notice.textContent="Siparişin alındı! Sipariş numaran: "+ref.id.slice(0,8).toUpperCase()+". WebAhmet seninle iletişime geçecek.";
+  const orderData={name:String(data.get("name")||"").trim(),contact:String(data.get("contact")||"").trim(),email:String(data.get("email")||currentUser?.email||"").trim(),package:itemsText,billingType:types.length===1?types[0]:"Karışık",price:total,request:String(data.get("request")||"").trim()+"\\nSeçilen paketler: "+itemsText,createdAt:serverTimestamp()};if(currentUser)orderData.customerId=currentUser.uid;const ref=await addDoc(collection(db,"orders"),orderData);
+  notice.textContent="Siparişin alındı! Sipariş numaran: "+ref.id.slice(0,8).toUpperCase()+"."+(currentUser?" Siparişini Hesabım sayfasından takip edebilirsin.":" Google ile giriş yapmadan sipariş verdiğin için çevrimiçi hesap takibi etkin değil.")+" WebAhmet seninle iletişime geçecek.";
   form.reset();selectedCart=[];document.getElementById("items").innerHTML='<div class="empty">Henüz paket seçmedin.</div>';document.getElementById("sum").textContent="0 TL";
  }catch(err){console.error(err);notice.textContent="Sipariş gönderilemedi. Sistem bağlantısını kontrol edip tekrar dene.";}
  finally{button.disabled=false;button.textContent="Siparişi Gönder";}
