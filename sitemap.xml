@@ -6,8 +6,9 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://webahmett.github.io/Webahmet-site/?sayfa=magaza</loc>
+    <loc>https://webahmett.github.io/Webahmet-site/magaza.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://webahmett.github.io/Webahmet-site/hesabim.html</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
 </urlset>
