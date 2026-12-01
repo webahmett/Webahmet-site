@@ -6,10 +6,13 @@ import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/11
 const tag = document.querySelector("script[data-site-id]");
 const siteId = tag?.dataset.siteId;
 const firebaseConfig = {
-  apiKey: "BURAYA_API_KEY",
-  authDomain: "BURAYA_PROJECT_ID.firebaseapp.com",
-  projectId: "BURAYA_PROJECT_ID",
-  appId: "BURAYA_APP_ID"
+  apiKey: "AIzaSyCI4Y_v_300fCpMYhabfQ-2e1AcCr_ljKU",
+  authDomain: "webahmet-465fb.firebaseapp.com",
+  projectId: "webahmet-465fb",
+  storageBucket: "webahmet-465fb.firebasestorage.app",
+  messagingSenderId: "772384418121",
+  appId: "1:772384418121:web:025ae22744d54ff26c9298",
+  measurementId: "G-87XQE8WLQ8"
 };
 
 if (siteId && !Object.values(firebaseConfig).some(v => String(v).includes("BURAYA"))) {
