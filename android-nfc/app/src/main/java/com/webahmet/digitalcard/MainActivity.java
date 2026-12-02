@@ -28,6 +28,8 @@ import androidx.core.content.FileProvider;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.net.HttpURLConnection;
 import java.net.URL;
 
@@ -119,7 +121,12 @@ public class MainActivity extends Activity {
                 c.setReadTimeout(10000);
                 c.setRequestProperty("Accept", "application/vnd.github+json");
                 c.setRequestProperty("User-Agent", "WebAhmet-NFC-Updater");
-                JSONObject release = new JSONObject(new String(c.getInputStream().readAllBytes(), "UTF-8"));
+                InputStream input = c.getInputStream();
+                ByteArrayOutputStream buffer = new ByteArrayOutputStream();
+                byte[] chunk = new byte[4096];
+                int count;
+                while ((count = input.read(chunk)) != -1) buffer.write(chunk, 0, count);
+                JSONObject release = new JSONObject(new String(buffer.toByteArray(), "UTF-8"));
                 String tag = release.optString("tag_name", "");
                 int latest = Integer.parseInt(tag.substring(tag.lastIndexOf('.') + 1));
                 if (latest > BuildConfig.VERSION_CODE) {
