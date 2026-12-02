@@ -114,17 +114,40 @@ main{color:#f4f7ff}.intro h1,.category-heading h2{color:#f4f7ff}
  .bottom a[aria-current=page]{background:#164b89;box-shadow:none}
 }
 
+
+/* Compact category tiles at the top of the storefront */
+.intro{padding:8px 0 10px}
+.category-heading{margin:8px 0 9px}
+.category-heading h2{font-size:19px}
+.category-heading p{font-size:12px}
+.category-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 12px;padding:0}
+.category-tabs button{min-height:66px;padding:10px 11px;gap:8px;border-radius:12px}
+.category-icon{width:34px;height:34px;border-radius:10px;font-size:18px}
+.category-tabs button>span:nth-child(2){gap:2px}
+.category-tabs strong{font-size:12px;line-height:1.25}
+.category-tabs small{font-size:10px;line-height:1.25}
+.category-arrow{font-size:19px}
+.shop-tools{margin:8px 0 14px}
+@media(max-width:700px){
+ .category-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+ .category-tabs button{min-height:62px;padding:9px 10px;gap:7px}
+ .category-icon{width:32px;height:32px;font-size:17px}
+ .category-tabs strong{font-size:11px}
+ .category-tabs small{font-size:9px}
+ .category-arrow{font-size:18px}
+}
+
 </style></head><body>
 <header><a class="logo" href="/Webahmet-site/index.html">WEB<span>AHMET.</span></a><nav class="store-nav" aria-label="Ana menü"><a href="/Webahmet-site/index.html">Ana Sayfa</a><a href="magaza.html" aria-current="page">Mağaza</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></nav><a class="account-link" href="hesabim.html">Hesabım</a></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
-<div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="checkout()">Sepetim <span class="cart-count">0</span> 🛒</button></div>
-<div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>Aradığın hizmeti seçerek ürünleri kolayca incele.</p></div>
+<div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>İstediğin hizmeti seç.</p></div>
 <div class="category-tabs" id="categoryTabs" aria-label="Mağaza kategorileri">
 <button type="button" data-filter="tumu"><span class="category-icon">🛍️</span><span><strong>Tüm Paketler</strong><small>Bütün ürünleri tek ekranda gör</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="paket"><span class="category-icon">🌐</span><span><strong>Web Sitesi Paketleri</strong><small>Yeni web siteni oluştur</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="ek"><span class="category-icon">🧩</span><span><strong>Ek Hizmetler</strong><small>Mevcut sitene özellik ekle</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="bakim"><span class="category-icon">🛠️</span><span><strong>Aylık Bakım</strong><small>Siten güncel ve bakımlı kalsın</small></span><span class="category-arrow">›</span></button>
 </div>
+<div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="checkout()">Sepetim <span class="cart-count">0</span> 🛒</button></div>
 <button type="button" id="categoryBack" class="category-back" hidden>← Tüm kategoriler</button>
 <div class="products" id="urunler">
 <article class="product"><div class="thumb">🌱</div><div class="info"><h2>Ücretsiz</h2><div class="desc">Web dünyasına ilk adım.</div><div class="price">0 TL</div><div class="sub">Tek seferlik ücretsiz</div><div class="actions"><button class="once" onclick="add('Ücretsiz',0,'Tek seferlik')">Tek seferlik seç</button></div></div></article>
