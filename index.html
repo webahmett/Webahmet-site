@@ -248,6 +248,13 @@ footer{padding:18px 12px}
  #hizmetler .card h3{font-size:11px!important}
  #hizmetler .card p{font-size:9px!important;line-height:1.2!important}
 }
+
+/* Alt menü: üç bağlantıyı ekranın ortasında dar bir kapsül yerine alta yayılan çubukta tut */
+@media(max-width:700px){
+ .mobile-nav{left:10px!important;right:10px!important;top:auto!important;bottom:calc(8px + env(safe-area-inset-bottom))!important;transform:none!important;width:auto!important;max-width:none!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:6px!important;padding:6px!important;border-radius:15px!important;background:rgba(8,17,32,.97)!important;border:1px solid #29466f!important;box-shadow:0 8px 24px #0008!important;z-index:1000!important}
+ .mobile-nav a{min-height:43px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important;gap:1px!important;font-size:10px!important}
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom))!important}
+}
 </style>
 </head>
 <body>
