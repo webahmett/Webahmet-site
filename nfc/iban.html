@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<meta name="robots" content="noindex,nofollow">
+<title>IBAN Bilgisi</title>
+<style>
+:root{color-scheme:dark;--bg:#080d18;--panel:#111c30;--line:#263650;--blue:#2787ff;--cyan:#39d9ff;--muted:#9eacc2}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:24px 15px;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 5%,#15376a 0,transparent 38%),radial-gradient(ellipse at 90% 95%,#123b49 0,transparent 34%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#f7f9ff}
+main{width:min(100%,440px);padding:30px 22px;border:1px solid #ffffff17;border-radius:26px;background:linear-gradient(155deg,#14233bdf,#0d1729f2);box-shadow:0 28px 90px #0008;text-align:center}
+.mark{width:62px;height:62px;margin:0 auto 16px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,var(--blue),#00b8d8);font-size:28px;font-weight:900}
+h1{margin:0;font-size:25px;letter-spacing:-.6px}.sub{margin:8px 0 22px;color:var(--muted);font-size:14px}
+.iban{padding:18px 12px;border:1px solid #2b4770;border-radius:15px;background:#091426;font-size:clamp(17px,4.5vw,21px);font-weight:800;letter-spacing:1px;line-height:1.7;overflow-wrap:anywhere;user-select:all}
+button{width:100%;margin-top:13px;padding:14px;border:0;border-radius:13px;background:linear-gradient(110deg,#2787ff,#00aeca);color:white;font:700 15px inherit;cursor:pointer}
+.qr{margin:22px auto 0;padding:16px 12px;border:1px solid var(--line);border-radius:16px;background:#091426}
+.qr h2{margin:0 0 6px;font-size:15px}.qr p{margin:0 0 13px;color:var(--muted);font-size:12px}
+#qrcode{display:inline-grid;place-items:center;min-width:190px;min-height:190px;padding:10px;border-radius:12px;background:white}
+#qrcode img{display:block;max-width:100%;height:auto!important}
+#status{min-height:18px;margin:12px 0 0;color:var(--cyan);font-size:12px}
+footer{margin-top:18px;color:#71819b;font-size:11px}
+</style>
+</head>
+<body>
+<main>
+ <div class="mark" aria-hidden="true">₺</div>
+ <h1>IBAN Bilgisi</h1>
+ <p class="sub">Para transferi için IBAN</p>
+ <div class="iban" id="iban">TR90 0001 5001 5800 7391 9380 30</div>
+ <button id="copy" type="button">IBAN'ı Kopyala</button>
+ <section class="qr">
+  <h2>QR kod ile IBAN'ı paylaş</h2>
+  <p>Kamera ile okutulduğunda IBAN metni görüntülenir.</p>
+  <div id="qrcode" aria-label="IBAN QR kodu">QR hazırlanıyor…</div>
+ </section>
+ <p id="status" role="status" aria-live="polite"></p>
+ <footer>Yalnızca IBAN bilgisi gösterilir.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script>
+const IBAN="TR90 0001 5001 5800 7391 9380 30";
+const status=document.getElementById("status");
+document.getElementById("copy").addEventListener("click",async()=>{
+ try{await navigator.clipboard.writeText(IBAN);status.textContent="IBAN kopyalandı."}
+ catch{status.textContent="IBAN: "+IBAN}
+});
+const box=document.getElementById("qrcode");
+if(window.QRCode){box.textContent="";new QRCode(box,{text:IBAN,width:190,height:190,colorDark:"#081426",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M})}
+else{box.textContent="QR kod yüklenemedi. İnternet bağlantısını kontrol edip yenileyin."}
+</script>
+</body>
+</html>
