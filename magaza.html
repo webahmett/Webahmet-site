@@ -57,7 +57,7 @@ main{max-width:1180px;padding:22px 4%}
 </style></head><body>
 <header><a class="logo" href="./">WEB<span>AHMET.</span></a><div class="right"><a href="hesabim.html">Hesabım</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></div></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
-<div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="checkout()">Sepetim <span class="cart-count" id="cartCount">0</span> 🛒</button></div>
+<div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="checkout()">Sepetim <span class="cart-count">0</span> 🛒</button></div>
 <div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>Aradığın hizmeti seçerek ürünleri kolayca incele.</p></div>
 <div class="category-tabs" id="categoryTabs" aria-label="Mağaza kategorileri">
 <button type="button" data-filter="tumu"><span class="category-icon">🛍️</span><span><strong>Tüm Paketler</strong><small>Bütün ürünleri tek ekranda gör</small></span><span class="category-arrow">›</span></button>
@@ -102,7 +102,7 @@ main{max-width:1180px;padding:22px 4%}
 <nav class="bottom"><a href="./"><b>⌂</b>Ana Sayfa</a><a href="#categoryTabs"><b>▦</b>Kategoriler</a><a href="#sepet" onclick="checkout();return false;"><b>🛒</b>Sepetim</a></nav>
 <script>let cart=[];try{cart=JSON.parse(localStorage.getItem('webahmet_cart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
 function saveCart(){try{localStorage.setItem('webahmet_cart',JSON.stringify(cart));}catch(e){}}
-function updateCartCount(){const n=cart.length;document.querySelectorAll('#cartCount').forEach(x=>x.textContent=n);const b=document.querySelector('.bottom a:last-child');if(b)b.innerHTML='<b>🛒</b>Sepete Git'+(n?' ('+n+')':'');}
+function updateCartCount(){const n=cart.length;document.querySelectorAll('.cart-count').forEach(x=>x.textContent=n);const b=document.querySelector('.bottom a:last-child');if(b)b.innerHTML='<b>🛒</b>Sepete Git'+(n?' ('+n+')':'');}
 function add(name,price,type){cart.push({name,price,type});saveCart();updateCartCount();const btn=document.querySelector('.shop-cart');if(btn){btn.textContent='Eklendi ✓';setTimeout(()=>btn.textContent='Sepete Git 🛒',1100);}}
 let activeCategory='';
 function filterShop(){
