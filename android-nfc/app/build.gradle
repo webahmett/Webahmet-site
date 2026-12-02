@@ -10,7 +10,32 @@ android {
         applicationId 'com.webahmet.digitalcard'
         minSdk 23
         targetSdk 35
-        versionCode 1
-        versionName '1.0'
+        versionCode (project.findProperty('versionCode') ?: '1').toString().toInteger()
+        versionName (project.findProperty('versionName') ?: '1.0').toString()
     }
+
+    signingConfigs {
+        release {
+            def ks = System.getenv('WEB AHMET_KEYSTORE_FILE') ?: System.getenv('WEBAHMET_KEYSTORE_FILE')
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv('WEBAHMET_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('WEBAHMET_KEY_ALIAS') ?: 'webahmet'
+                keyPassword System.getenv('WEBAHMET_KEY_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (System.getenv('WEBAHMET_KEYSTORE_FILE')) {
+                signingConfig signingConfigs.release
+            }
+        }
+    }
+}
+
+dependencies {
+    implementation 'androidx.core:core:1.15.0'
 }
