@@ -11,8 +11,7 @@ public class UrlHostApduService extends HostApduService {
     private static final byte[] CC_FILE_ID = hex("E103");
     private static final byte[] NDEF_FILE_ID = hex("E104");
     private static final byte[] CC_FILE = hex("000F20003B00340406E10400FF00FF");
-    private static final byte[] URL_PREFIX = new byte[] { 0x00 }; // no URI abbreviation
-    private static final String URL = "https://webahmett.github.io/Webahmet-site/nfc/";
+    private static final String URL = "https://webahmett.github.io/Webahmet-site/nfc/iban.html";
     private byte[] selectedFile = null;
     private byte[] ndefFile;
 
@@ -21,17 +20,16 @@ public class UrlHostApduService extends HostApduService {
         super.onCreate();
         try {
             byte[] urlBytes = URL.getBytes(StandardCharsets.UTF_8);
-            ByteArrayOutputStream payload = new ByteArrayOutputStream();
-            payload.write(URL_PREFIX);
-            payload.write(urlBytes);
-            byte[] p = payload.toByteArray();
+            byte[] payload = new byte[urlBytes.length + 1];
+            payload[0] = 0x00; // no URI abbreviation
+            System.arraycopy(urlBytes, 0, payload, 1, urlBytes.length);
 
             ByteArrayOutputStream record = new ByteArrayOutputStream();
             record.write(0xD1); // MB, ME, short record, well-known type
             record.write(0x01);
-            record.write(p.length);
+            record.write(payload.length);
             record.write(0x55); // URI record type
-            record.write(p);
+            record.write(payload);
             byte[] ndef = record.toByteArray();
 
             ndefFile = new byte[ndef.length + 2];
