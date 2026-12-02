@@ -8,7 +8,8 @@ service cloud.firestore {
     // WebAhmet yönetici hesabının doğrulanmış Firebase UID'si.
     function isAdmin() {
       return signedIn()
-        && request.auth.uid == "Riu9dP9eNnWmlHz0ugsL44eX3Gp2";
+        && request.auth.token.email == "webahmett@gmail.com"
+        && request.auth.token.email_verified == true;
     }
 
     // Mağaza formunun eklediği tasarım alanları da siparişle birlikte saklanır.
