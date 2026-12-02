@@ -5,6 +5,7 @@ plugins {
 android {
     namespace 'com.webahmet.digitalcard'
     compileSdk 35
+    buildFeatures { buildConfig true }
 
     defaultConfig {
         applicationId 'com.webahmet.digitalcard'
@@ -16,7 +17,7 @@ android {
 
     signingConfigs {
         release {
-            def ks = System.getenv('WEB AHMET_KEYSTORE_FILE') ?: System.getenv('WEBAHMET_KEYSTORE_FILE')
+            def ks = System.getenv('WEBAHMET_KEYSTORE_FILE')
             if (ks) {
                 storeFile file(ks)
                 storePassword System.getenv('WEBAHMET_KEYSTORE_PASSWORD')
