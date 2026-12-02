@@ -186,7 +186,8 @@ main{color:#f4f7ff}.intro h1,.category-heading h2{color:#f4f7ff}
 function saveCart(){try{localStorage.setItem('webahmet_cart',JSON.stringify(cart));}catch(e){}}
 function updateCartCount(){const n=cart.length;document.querySelectorAll('.cart-count').forEach(x=>x.textContent=n);const b=document.querySelector('.bottom a:last-child');if(b)b.innerHTML='<b>🛒</b><span>Sepet'+(n?' ('+n+')':'')+'</span>';}
 function add(name,price,type){cart.push({name,price,type});saveCart();updateCartCount();const btn=document.querySelector('.shop-cart');if(btn){btn.textContent='Eklendi ✓';setTimeout(()=>btn.textContent='Sepete Git 🛒',1100);}}
-let activeCategory='';
+let activeCategory=(new URLSearchParams(location.search).get('kategori')||'');
+if(!['tumu','paket','ek','bakim'].includes(activeCategory))activeCategory='';
 function filterShop(){
  const q=(document.getElementById('shopSearch')?.value||'').toLocaleLowerCase('tr-TR').trim();
  const searching=!!q,showAll=searching||activeCategory==='tumu',mainGrid=document.getElementById('urunler');
