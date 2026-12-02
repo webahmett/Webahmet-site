@@ -62,6 +62,34 @@ main{max-width:1180px;padding:22px 4%}
 .store-nav .header-cart{background:#edf4ff;border:1px solid #cfe0ff;color:#205bc4!important}
 .account-link{color:#526078;font-size:12px;font-weight:700}
 @media(max-width:650px){header{gap:8px}.store-nav{gap:3px}.store-nav>a{padding:8px 9px;font-size:12px}.account-link{font-size:11px}}
+
+/* Blue-black storefront theme */
+body{background:radial-gradient(ellipse at 50% -15%,#132d55 0%,#080f20 48%,#050914 100%);color:#f4f7ff}
+header{background:#080f20f5;color:#f4f7ff;border-bottom:1px solid #20375d;box-shadow:0 4px 22px #0005}
+.logo{color:#f4f7ff}.logo span{color:#48a0ff}
+.store-nav>a{color:#dce8fa}.store-nav>a:hover,.store-nav>a[aria-current=page]{background:#142b4d;color:#76b5ff}
+.store-nav .header-cart,.header-cart{background:#10284a;border-color:#28558b;color:#8bc2ff!important}
+.account-link{color:#b7c9e2}
+main{color:#f4f7ff}.intro h1,.category-heading h2{color:#f4f7ff}
+.intro p,.note,.category-heading p{color:#a5b8d4}
+.shop-search{background:#0d1930;border-color:#294365;color:#f4f7ff}
+.category-tabs button{background:#0e1b32;border-color:#263e61;color:#e4edfb;box-shadow:0 4px 15px #0003}
+.category-tabs button:hover{background:#14284a;border-color:#4389dc}
+.category-tabs button.active{background:#142d52;border-color:#4389dc;color:#8fc4ff}
+.category-tabs small{color:#a5b8d4}.category-icon{background:#18365f}
+.category-arrow{color:#69aaff}.category-back{color:#83baff}
+.product{background:linear-gradient(150deg,#142541,#0b1528);border-color:#263e61;box-shadow:0 5px 18px #0004}
+.product:hover{box-shadow:0 12px 28px #0006}.thumb{background:radial-gradient(circle at 50% 35%,#1d4779,#10213c 72%)}
+.info h2{color:#f3f7ff}.desc,.sub{color:#a5b8d4}.price{color:#70b5ff}
+.monthly,.checkout,.shop-cart{background:linear-gradient(100deg,#1765c5,#168be8);color:#fff}
+.once{background:#10284a;border-color:#356ca9!important;color:#9acaff}
+.bottom{background:#080f20f7;border-color:#20375d}.bottom a{color:#d5e5fb}
+.cart,.order-panel{background:#0d1930;border-color:#294365;color:#f4f7ff;box-shadow:0 5px 20px #0004}
+.order-fields label{color:#c4d5ec}.order-fields input,.order-fields textarea{background:#081326;border-color:#294365;color:#fff}
+.order-summary{background:#10213b;border-color:#294365;color:#dceaff}
+.cartrow{border-color:#263e61}.cartrow button{background:#1a3a62;color:#fff}
+.total{color:#f4f7ff}.empty{color:#a5b8d4}
+@media(max-width:650px){.product{background:linear-gradient(150deg,#142541,#0b1528)}}
 </style></head><body>
 <header><a class="logo" href="./">WEB<span>AHMET.</span></a><nav class="store-nav" aria-label="Ana menü"><a href="./">Ana Sayfa</a><a href="magaza.html" aria-current="page">Mağaza</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></nav><a class="account-link" href="hesabim.html">Hesabım</a></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
@@ -71,7 +99,6 @@ main{max-width:1180px;padding:22px 4%}
 <button type="button" data-filter="tumu"><span class="category-icon">🛍️</span><span><strong>Tüm Paketler</strong><small>Bütün ürünleri tek ekranda gör</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="paket"><span class="category-icon">🌐</span><span><strong>Web Sitesi Paketleri</strong><small>Yeni web siteni oluştur</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="ek"><span class="category-icon">🧩</span><span><strong>Ek Hizmetler</strong><small>Mevcut sitene özellik ekle</small></span><span class="category-arrow">›</span></button>
-<button type="button" data-filter="music" id="musicCategoryToggle"><span class="category-icon">🎵</span><span><strong>Müziği Aç</strong><small>Arka plan müziğini başlat veya durdur</small></span><span class="category-arrow">♪</span></button>
 <button type="button" data-filter="bakim"><span class="category-icon">🛠️</span><span><strong>Aylık Bakım</strong><small>Siten güncel ve bakımlı kalsın</small></span><span class="category-arrow">›</span></button>
 </div>
 <button type="button" id="categoryBack" class="category-back" hidden>← Tüm kategoriler</button>
