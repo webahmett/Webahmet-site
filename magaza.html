@@ -54,8 +54,16 @@ main{max-width:1180px;padding:22px 4%}
 .category-back{border:0;background:transparent;color:#205bc4;font-weight:800;padding:9px 0;margin:4px 0 14px;cursor:pointer;font-size:13px}
 #urunler{margin-top:8px}section[data-category]{margin-top:18px!important}
 @media(max-width:700px){.category-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.category-tabs button{min-height:78px;padding:12px 14px}.category-icon{width:40px;height:40px}.category-heading{margin-top:20px}.intro{padding-bottom:8px}}
+
+/* Shared three-item navigation on every page */
+.store-nav{display:flex;align-items:center;gap:10px}
+.store-nav>a{padding:9px 13px;border-radius:9px;color:#344258;font-size:13px;font-weight:750}
+.store-nav>a:hover,.store-nav>a[aria-current=page]{background:#edf4ff;color:#205bc4}
+.store-nav .header-cart{background:#edf4ff;border:1px solid #cfe0ff;color:#205bc4!important}
+.account-link{color:#526078;font-size:12px;font-weight:700}
+@media(max-width:650px){header{gap:8px}.store-nav{gap:3px}.store-nav>a{padding:8px 9px;font-size:12px}.account-link{font-size:11px}}
 </style></head><body>
-<header><a class="logo" href="./">WEB<span>AHMET.</span></a><div class="right"><a href="hesabim.html">Hesabım</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></div></header>
+<header><a class="logo" href="./">WEB<span>AHMET.</span></a><nav class="store-nav" aria-label="Ana menü"><a href="./">Ana Sayfa</a><a href="magaza.html" aria-current="page">Mağaza</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></nav><a class="account-link" href="hesabim.html">Hesabım</a></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
 <div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="checkout()">Sepetim <span class="cart-count">0</span> 🛒</button></div>
 <div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>Aradığın hizmeti seçerek ürünleri kolayca incele.</p></div>
@@ -99,7 +107,7 @@ main{max-width:1180px;padding:22px 4%}
 <p class="note">Aylık pakette site güncellemeleri paket kapsamında ücretsizdir. Tek seferlik pakette sonraki güncellemeler ayrıca ücretlendirilir. Ödeme, web sitesi teslim edildikten sonra havale/EFT ile alınır.</p>
 <div class="cart" id="sepet" style="display:none!important"><h2>Sepetim</h2><div id="items"><div class="empty">Henüz paket seçmedin.</div></div><div class="total"><span id="sumLabel">Toplam</span><span id="sum">0 TL</span></div><button class="checkout" onclick="checkout()">Sipariş Formuna Geç →</button></div>
 <section class="order-panel" id="orderPanel" style="display:none"><h2>Sipariş bilgileri</h2><p class="note">Web siten hazırlandıktan ve teslim edildikten sonra havale/EFT ile ödeme yaparsın. Siparişin burada kayıt altına alınır.</p><div id="orderSummary" class="order-summary"></div><div id="customerAuthBox" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b172b"><span id="customerAuthStatus" style="color:var(--muted);font-size:12px">Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.</span><button type="button" id="customerLoginBtn" class="checkout" style="width:auto;padding:10px 14px">Google ile giriş yap</button><a href="hesabim.html" style="color:var(--cyan);font-size:13px">Siparişlerimi takip et ↗</a></div><form id="webahmetOrderForm"><div class="order-fields"><label>Ad soyad *<input name="name" required maxlength="90" autocomplete="name" placeholder="Adın ve soyadın"></label><label>Telefon *<input name="contact" required minlength="7" maxlength="30" autocomplete="tel" placeholder="05xx xxx xx xx" title="En az 7 karakter girin."></label><label>E-posta<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="ornek@mail.com"></label><label class="wide">Web sitesi isteğin *<textarea name="request" required maxlength="4000" rows="5" placeholder="Nasıl bir web sitesi istiyorsun? İstediğin özellikleri anlat."></textarea></label></div><label class="consent"><input type="checkbox" name="consent" required> Siparişimin oluşturulması için paylaştığım bilgilerin kullanılmasını kabul ediyorum.</label><button class="checkout" type="submit" id="sendOrderBtn">Siparişi Gönder</button><p id="orderNotice" class="note" role="status">Sipariş sistemi hazırlanıyor.</p></form></section></main>
-<nav class="bottom"><a href="./"><b>⌂</b>Ana Sayfa</a><a href="#categoryTabs"><b>▦</b>Kategoriler</a><a href="#sepet" onclick="checkout();return false;"><b>🛒</b>Sepetim</a></nav>
+<nav class="bottom"><a href="./"><b>⌂</b>Ana Sayfa</a><a href="magaza.html" aria-current="page"><b>▦</b>Mağaza</a><a href="#sepet" onclick="checkout();return false;"><b>🛒</b>Sepet</a></nav>
 <script>let cart=[];try{cart=JSON.parse(localStorage.getItem('webahmet_cart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
 function saveCart(){try{localStorage.setItem('webahmet_cart',JSON.stringify(cart));}catch(e){}}
 function updateCartCount(){const n=cart.length;document.querySelectorAll('.cart-count').forEach(x=>x.textContent=n);const b=document.querySelector('.bottom a:last-child');if(b)b.innerHTML='<b>🛒</b>Sepete Git'+(n?' ('+n+')':'');}
@@ -109,9 +117,10 @@ function filterShop(){
  const q=(document.getElementById('shopSearch')?.value||'').toLocaleLowerCase('tr-TR').trim();
  const searching=!!q,showAll=searching||activeCategory==='tumu',mainGrid=document.getElementById('urunler');
  const heading=document.getElementById('categoryHeading'),tabs=document.getElementById('categoryTabs'),back=document.getElementById('categoryBack');
- if(heading)heading.style.display=(!activeCategory&&!searching)?'block':'none';
- if(tabs)tabs.style.display=(!activeCategory&&!searching)?'grid':'none';
- if(back)back.hidden=!activeCategory||searching;
+ if(heading)heading.style.display='block';
+ if(tabs)tabs.style.display='grid';
+ if(back)back.hidden=true;
+ document.querySelectorAll('.category-tabs button').forEach(btn=>btn.classList.toggle('active',btn.dataset.filter===activeCategory));
  if(mainGrid)mainGrid.style.display=(showAll||activeCategory==='paket')?'grid':'none';
  document.querySelectorAll('section[data-category]').forEach(sec=>sec.style.display=(showAll||activeCategory===sec.dataset.category)?'block':'none');
  document.querySelectorAll('.product').forEach(card=>{
