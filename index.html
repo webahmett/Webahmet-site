@@ -95,6 +95,34 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
  .music{bottom:84px;right:12px}.tracksteps{gap:4px}.step{font-size:10px}.step-icon{width:35px;height:35px}
  .cartbox,.contactbox,.trackbox{padding:20px}
 }
+
+/* Compact homepage spacing: keep all existing sections and features */
+.hero{min-height:58vh;padding:52px 18px}
+.hero h1{margin:10px 0;font-size:clamp(48px,9vw,88px)}
+.hero p{margin-bottom:16px;font-size:15px}
+.hero:before{width:190px;height:190px}.hero:after{width:285px;height:285px}
+section{padding:42px 7%;scroll-margin-top:68px}
+.section-head{margin-bottom:20px}
+.section-head h2{font-size:clamp(26px,4vw,36px);margin-bottom:6px}
+.section-head p{font-size:14px}
+.about{font-size:15px;line-height:1.55;max-width:760px}
+.grid{gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{padding:18px;border-radius:15px}
+.card .emoji{font-size:26px}.card h3{margin:7px 0 4px;font-size:16px}.card p{font-size:13px;line-height:1.45}
+.contactbox{padding:20px;border-radius:16px}.contactbox p{margin:7px 0 14px}
+footer{padding:18px 12px}
+@media(max-width:700px){
+ .hero{min-height:52vh;padding:42px 16px}
+ .hero h1{font-size:clamp(46px,13vw,70px);letter-spacing:-2px}
+ section{padding:34px 6%}
+ .section-head{margin-bottom:16px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card{padding:14px;border-radius:13px}
+ .card .emoji{font-size:23px}.card h3{font-size:14px}.card p{font-size:12px}
+ .about{font-size:14px}
+ .contactbox{padding:17px}
+}
+
 </style>
 </head>
 <body>
