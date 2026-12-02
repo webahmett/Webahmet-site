@@ -33,13 +33,17 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Configure permanent signing key
-        if: ${{ secrets.WEBAHMET_KEYSTORE_BASE64 != '' }}
+        env:
+          WEBAHMET_KEYSTORE_BASE64: ${{ secrets.WEBAHMET_KEYSTORE_BASE64 }}
+          WEBAHMET_KEYSTORE_PASSWORD: ${{ secrets.WEBAHMET_KEYSTORE_PASSWORD }}
         run: |
-          echo "${{ secrets.WEBAHMET_KEYSTORE_BASE64 }}" | base64 --decode > "$RUNNER_TEMP/webahmet-release.jks"
+          test -n "$WEBAHMET_KEYSTORE_BASE64" || (echo "GitHub secret WEBAHMET_KEYSTORE_BASE64 is missing" && exit 1)
+          test -n "$WEBAHMET_KEYSTORE_PASSWORD" || (echo "GitHub secret WEBAHMET_KEYSTORE_PASSWORD is missing" && exit 1)
+          echo "$WEBAHMET_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/webahmet-release.jks"
           echo "WEBAHMET_KEYSTORE_FILE=$RUNNER_TEMP/webahmet-release.jks" >> "$GITHUB_ENV"
           echo "WEBAHMET_KEY_ALIAS=webahmet" >> "$GITHUB_ENV"
-          echo "WEBAHMET_KEYSTORE_PASSWORD=${{ secrets.WEBAHMET_KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
-          echo "WEBAHMET_KEY_PASSWORD=${{ secrets.WEBAHMET_KEYSTORE_PASSWORD }}" >> "$GITHUB_ENV"
+          echo "WEBAHMET_KEYSTORE_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "WEBAHMET_KEY_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
       - name: Build signed release APK
         run: |
           VERSION_CODE="$GITHUB_RUN_NUMBER"
@@ -53,11 +57,10 @@ jobs:
         run: |
           TAG="v1.0.$GITHUB_RUN_NUMBER"
           gh release create "$TAG" release/WebAhmet-NFC.apk --repo "$GITHUB_REPOSITORY" --title "WebAhmet NFC $TAG" --notes "WebAhmet NFC uygulama güncellemesi."
-      - name: Keep debug APK artifact for diagnostics
-        if: always()
+      - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
           name: WebAhmet-NFC-build
           path: release/WebAhmet-NFC.apk
-          if-no-files-found: ignore
+          if-no-files-found: error
           retention-days: 14
