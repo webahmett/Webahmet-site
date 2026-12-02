@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="service_description">WebAhmet dijital kartvizit</string>
+    <string name="aid_description">WebAhmet NFC kartvizit</string>
+</resources>
