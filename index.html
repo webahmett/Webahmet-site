@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="WebAhmet | Modern Web Tasarım">
 <meta name="twitter:description" content="Modern, mobil uyumlu web siteleri ve dijital çözümler.">
 <title>WebAhmet | Modern Web Tasarım ve Dijital Çözümler</title>
-
+<script>if(new URLSearchParams(location.search).get('sayfa')==='magaza')location.replace('magaza.html'+location.hash);</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -41,8 +41,8 @@ button{font:inherit}
 nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:17px 7%;background:#080d1cf2;border-bottom:1px solid #ffffff12;backdrop-filter:blur(14px)}
 .logo{font-size:25px;font-weight:900;letter-spacing:-1px}.logo span{color:var(--cyan)}
 .navlinks{display:flex;gap:22px}.navlinks a{font-size:14px;color:#d9e5f8}.navlinks a:hover{color:var(--cyan)}
-.navlinks a[href="#magaza"]{background:linear-gradient(100deg,var(--blue),#00cfe8);color:#fff;padding:8px 17px;border-radius:10px;font-weight:800;box-shadow:0 5px 18px #00cfe833}
-.navlinks a[href="#magaza"]:hover{color:#fff;filter:brightness(1.12)}
+.navlinks a[href="magaza.html"]{background:linear-gradient(100deg,var(--blue),#00cfe8);color:#fff;padding:8px 17px;border-radius:10px;font-weight:800;box-shadow:0 5px 18px #00cfe833}
+.navlinks a[href="magaza.html"]:hover{color:#fff;filter:brightness(1.12)}
 .hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:90px 20px;background:radial-gradient(ellipse at 50% 30%,#153d70 0%,#0c1931 42%,var(--bg) 76%);position:relative;overflow:hidden}
 .hero:before,.hero:after{content:"";position:absolute;width:260px;height:260px;border:1px solid #00e5ff25;border-radius:50%;animation:pulse 6s infinite;pointer-events:none}
 .hero:after{width:390px;height:390px;animation-delay:1.5s}
@@ -90,7 +90,7 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
 @media(max-width:700px){
  nav{padding:13px 5%}.logo{font-size:21px}.navlinks{display:none}
  section{padding:65px 6%}.hero{min-height:75vh}.hero h1{letter-spacing:-3px}
- body{padding-bottom:72px}.mobile-nav{position:fixed;z-index:40;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#0b1427f5;border-top:1px solid #2b4267;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+ body{padding-bottom:72px}.mobile-nav{position:fixed;z-index:40;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(2,1fr);background:#0b1427f5;border-top:1px solid #2b4267;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
  .mobile-nav a{text-align:center;color:#c6d5eb;font-size:11px}.mobile-nav b{display:block;font-size:19px;font-weight:500}
  .music{bottom:84px;right:12px}.tracksteps{gap:4px}.step{font-size:10px}.step-icon{width:35px;height:35px}
  .cartbox,.contactbox,.trackbox{padding:20px}
@@ -136,80 +136,14 @@ footer{padding:18px 12px}
 #takip .step::after{content:attr(data-detail);position:absolute;z-index:5;left:50%;bottom:calc(100% - 2px);transform:translate(-50%,6px);width:min(220px,70vw);padding:10px 12px;border:1px solid #3c567b;border-radius:10px;background:#101d31;color:#fff;font-size:12px;font-weight:500;line-height:1.45;text-align:center;box-shadow:0 8px 24px #0005;opacity:0;visibility:hidden;pointer-events:none;transition:.18s}
 #takip .step:hover::after,#takip .step:focus::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media(max-width:700px){#takip .step::after{bottom:auto;top:calc(100% - 2px)}#takip .step-hint{font-size:9px}}
-
-/* Integrated marketplace storefront */
-.wa-store{background:#f4f5f8;color:#202633;padding:36px 0 54px;scroll-margin-top:70px}
-.wa-store main{max-width:1180px;margin:auto;padding:22px 4%;}
-.wa-store .cart{display:none}
-.wa-store .category-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.wa-store .category-tabs button[data-filter="music"]{border-style:dashed}
-.wa-store .category-tabs button[data-filter="music"] .category-icon{background:#e8f1ff;color:#205bc4}
-.wa-store .category-tabs button[data-filter="music"].music-playing{border-color:#347cff;background:#edf4ff}
-.wa-store .shop-cart{white-space:nowrap}.wa-store .shop-cart.added{filter:brightness(1.12)}
-.wa-store .order-panel{scroll-margin-top:90px}
-@media(max-width:700px){.wa-store{padding:25px 0 38px}.wa-store main{padding:15px 4%}.wa-store .category-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}.wa-store .products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-.wa-store main{max-width:1100px;margin:auto;padding:28px 5%}.wa-store .intro{text-align:center;padding:20px 0 25px}.wa-store .intro h1{font-size:clamp(30px,6vw,44px);margin:0 0 8px}.wa-store .intro h1 span{color:var(--cyan)}.wa-store .intro p,.wa-store .note{color:var(--muted)}.wa-store .filters{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:15px 0 25px}.wa-store .filters a{padding:8px 14px;border:1px solid var(--line);border-radius:30px;color:#dce9fa;font-size:13px}.wa-store .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:14px}.wa-store .product{background:linear-gradient(145deg,#14223d,#0e192d);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.wa-store .thumb{height:120px;display:grid;place-items:center;font-size:49px;background:radial-gradient(circle at 50% 40%,#1c5274,#14233f 65%,#101a2e)}.wa-store .info{padding:14px;display:flex;flex-direction:column;flex:1}.wa-store .info h2{font-size:16px;margin:0 0 5px}.wa-store .desc{font-size:12px;color:var(--muted);min-height:34px}.wa-store .price{font-size:22px;font-weight:900;margin:10px 0 2px}.wa-store .sub{font-size:11px;color:var(--muted)}.wa-store .actions{display:grid;gap:7px;margin-top:12px}.wa-store .actions button,.wa-store .checkout{border:0;border-radius:9px;padding:11px 8px;font-weight:800;font-size:12px;cursor:pointer}.wa-store .monthly,.wa-store .checkout{background:linear-gradient(100deg,var(--blue),#00cfe8);color:#fff}.wa-store .once{background:#1d3150;border:1px solid #3a5b82!important;color:#e5f7ff}.wa-store .note{text-align:center;font-size:12px;margin:20px auto;max-width:700px;line-height:1.6}.wa-store .cart,.wa-store .order-panel{margin:25px auto 0;max-width:750px;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:20px}.wa-store .cart h2,.wa-store .order-panel h2{margin:0 0 10px}.wa-store .cartrow{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid #ffffff18;font-size:13px}.wa-store .cartrow button{background:#304563;color:#fff;border:0;border-radius:7px;padding:5px 8px}.wa-store .total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:15px 0}.wa-store .checkout{width:100%;padding:13px;font-size:14px}.wa-store .empty{text-align:center;color:var(--muted);padding:14px}.wa-store .order-summary{background:#0b172b;border:1px solid var(--line);padding:12px;border-radius:10px;margin:14px 0;color:#dbeaff;font-size:13px}.wa-store .order-fields{display:grid;grid-template-columns:1fr 1fr;gap:13px}.wa-store .order-fields label{display:grid;gap:6px;font-size:13px;color:#c8d8ed}.wa-store .order-fields input,.wa-store .order-fields textarea{width:100%;background:#091529;border:1px solid #304969;border-radius:9px;padding:11px;color:#fff;font:inherit}.wa-store .order-fields .wide{grid-column:1/-1}.wa-store .consent{display:flex;align-items:flex-start;gap:9px;margin:15px 0;color:var(--muted);font-size:12px}.wa-store .consent input{margin-top:3px}.wa-store #orderNotice{margin-top:12px}@media(min-width:800px){.wa-store .products{grid-template-columns:repeat(4,1fr)}.wa-store .thumb{height:145px}.wa-store .info{padding:16px}}@media(max-width:600px){.wa-store .order-panel,.wa-store .cart{padding:16px}.wa-store .order-fields{grid-template-columns:1fr}.wa-store .order-fields .wide{grid-column:auto}}
-
-/* Marketplace-style storefront */
-
-
-
-
-.wa-store .header-cart{display:inline-flex;align-items:center;gap:7px;background:#edf4ff;border:1px solid #cfe0ff;border-radius:10px;padding:9px 12px;color:#205bc4!important;font-weight:800}
-.wa-store .cart-count{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#347cff;color:white;font-size:11px}
-.wa-store main{max-width:1180px;padding:22px 4%}
-.wa-store .intro{text-align:left;padding:14px 0 12px}
-.wa-store .intro h1{font-size:clamp(26px,4vw,36px);color:#17243b}
-.wa-store .intro h1 span{color:#347cff}
-.wa-store .intro p,.wa-store .note{color:#687386}
-.wa-store .shop-tools{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;margin:12px 0 18px}
-.wa-store .shop-search{width:100%;height:46px;border:1px solid #dfe3eb;border-radius:11px;background:#fff;padding:0 15px;font:inherit;color:#202633;outline:none}
-.wa-store .shop-search:focus{border-color:#347cff;box-shadow:0 0 0 3px #347cff18}
-.wa-store .shop-cart{height:46px;border:0;border-radius:11px;padding:0 17px;background:#347cff;color:#fff;font-weight:800;cursor:pointer}
-.wa-store .category-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 15px;margin-bottom:12px}
-.wa-store .category-tabs button{white-space:nowrap;border:1px solid #e1e5ec;background:#fff;color:#465267;border-radius:30px;padding:9px 15px;font-weight:700;cursor:pointer}
-.wa-store .category-tabs button.active{background:#eaf2ff;border-color:#b9d0ff;color:#205bc4}
-.wa-store .filters{display:none}
-.wa-store .products{grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:16px}
-.wa-store .product{background:#fff;border:1px solid #e7e9ef;border-radius:13px;box-shadow:0 3px 12px #19253b0a;transition:transform .18s,box-shadow .18s}
-.wa-store .product:hover{transform:translateY(-3px);box-shadow:0 9px 24px #19253b12}
-.wa-store .thumb{height:145px;background:linear-gradient(135deg,#eef4ff,#eef4ff);font-size:54px}
-.wa-store .info{padding:15px}
-.wa-store .info h2{font-size:16px;color:#1d293d}
-.wa-store .desc{color:#748094;min-height:38px}
-.wa-store .price{color:#2864cc;font-size:24px}
-.wa-store .sub{color:#778194}
-.wa-store .actions button{font-size:13px;padding:12px}
-.wa-store .monthly,.wa-store .checkout{background:#347cff;color:white}
-.wa-store .once{background:#fff;border:1px solid #8bb6ff!important;color:#205bc4}
-.wa-store .note{color:#6d7787}
-
-
-.wa-store .cart,.wa-store .order-panel{background:#fff;border-color:#e3e7ee;color:#202633;box-shadow:0 4px 16px #19253b0a}
-.wa-store .order-fields label{color:#44516a}
-.wa-store .order-fields input,.wa-store .order-fields textarea{background:#fff;border-color:#d9dfe9;color:#202633}
-.wa-store .order-summary{background:#f7f8fb;border-color:#e1e5ed;color:#334158}
-@media(min-width:800px){.wa-store .products{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:650px){.wa-store .shop-tools{grid-template-columns:1fr auto}.wa-store .shop-cart{padding:0 12px}.wa-store .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.wa-store .thumb{height:112px}.wa-store .info{padding:11px}.wa-store .info h2{font-size:14px}.wa-store .price{font-size:21px}.wa-store .header-cart{padding:8px}.wa-store .intro{padding-top:10px}}
-
-.wa-store .category-heading{margin:26px 0 12px}.wa-store .category-heading h2{font-size:21px;color:#202b3d;margin:0 0 4px}.wa-store .category-heading p{margin:0;color:#778194;font-size:13px}
-.wa-store .category-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:14px 0 25px;padding:0;overflow:visible}
-.wa-store .category-tabs button{min-height:112px;display:flex;align-items:center;gap:12px;text-align:left;white-space:normal;border:1px solid #e5e8ef;background:#fff;border-radius:14px;padding:17px;color:#253249;box-shadow:0 3px 12px #19253b08;transition:.18s}
-.wa-store .category-tabs button:hover{border-color:#8bb6ff;transform:translateY(-2px);box-shadow:0 8px 20px #19253b10}
-.wa-store .category-tabs button.active{background:#f1f6ff;border-color:#8bb6ff;color:#205bc4}
-.wa-store .category-tabs button>span:nth-child(2){display:grid;gap:5px;flex:1}.wa-store .category-tabs strong{font-size:14px}.wa-store .category-tabs small{font-size:11px;color:#7a8494;font-weight:500}.wa-store .category-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8f1ff;font-size:22px;flex:none}.wa-store .category-arrow{font-size:24px;color:#347cff}
-.wa-store .category-back{border:0;background:transparent;color:#205bc4;font-weight:800;padding:9px 0;margin:4px 0 14px;cursor:pointer;font-size:13px}
-.wa-store #urunler{margin-top:8px}.wa-store section[data-category]{margin-top:18px!important}
-@media(max-width:700px){.wa-store .category-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.wa-store .category-tabs button{min-height:78px;padding:12px 14px}.wa-store .category-icon{width:40px;height:40px}.wa-store .category-heading{margin-top:20px}.wa-store .intro{padding-bottom:8px}}
-
 </style>
 </head>
 <body>
 <nav>
 <a class="logo" href="#anasayfa">WEB<span>AHMET.</span></a>
 <div class="navlinks">
-<a href="#anasayfa">Ana Sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#hizmetler">Hizmetler</a><a href="#iletisim">İletişim</a><a href="#magaza">Mağaza</a>
-<a href="#takip">Sipariş Süreci</a><a href="hesabim.html">Hesabım</a></div>
+<a href="#anasayfa">Ana Sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#hizmetler">Hizmetler</a><a href="#iletisim">İletişim</a><a href="magaza.html">Mağaza</a>
+<a href="#takip">Sipariş Süreci</a></div>
 </nav>
 <header class="hero" id="anasayfa">
 <div class="hero-content">
@@ -252,110 +186,43 @@ footer{padding:18px 12px}
 <div class="contactbox"><h3>WebAhmet ile iletişime geç</h3><p>Soruların ve proje taleplerin için Instagram üzerinden mesaj gönderebilirsin.</p><a class="btn" href="https://ig.me/m/webahmett" target="_blank" rel="noopener">Instagram'dan Mesaj Gönder ↗</a><br><a class="social" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">◎ @webahmett</a></div>
 </section>
 <footer>© 2026 WEB AHMET. Tüm hakları saklıdır.</footer>
-<div class="mobile-nav"><a href="#anasayfa"><b>⌂</b>Ana Sayfa</a><a href="#hizmetler"><b>✦</b>Hizmetler</a><a href="#takip"><b>✉</b>Sipariş</a><a href="#magaza"><b>🛍️</b>Mağaza</a></div>
+<div class="mobile-nav"><a href="#anasayfa"><b>⌂</b>Ana Sayfa</a><a href="#hizmetler"><b>✦</b>Hizmetler</a><a href="#takip"><b>✉</b>Sipariş</a><a href="magaza.html"><b>🛍️</b>Mağaza</a></div>
 
 
 
-<section id="magaza" class="wa-store">
-<main>
-<div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
-<div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="checkout()">Sepetim <span id="cartCount" class="cart-count">0</span> 🛒</button></div>
-<div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>Aradığın hizmeti seçerek ürünleri kolayca incele.</p></div>
-<div class="category-tabs" id="categoryTabs" aria-label="Mağaza kategorileri">
-<button type="button" data-filter="tumu"><span class="category-icon">🛍️</span><span><strong>Tüm Paketler</strong><small>Bütün ürünleri tek ekranda gör</small></span><span class="category-arrow">›</span></button>
-<button type="button" data-filter="paket"><span class="category-icon">🌐</span><span><strong>Web Sitesi Paketleri</strong><small>Yeni web siteni oluştur</small></span><span class="category-arrow">›</span></button>
-<button type="button" data-filter="ek"><span class="category-icon">🧩</span><span><strong>Ek Hizmetler</strong><small>Mevcut sitene özellik ekle</small></span><span class="category-arrow">›</span></button>
-<button type="button" data-filter="music" id="musicCategoryToggle"><span class="category-icon">🎵</span><span><strong>Müziği Aç</strong><small>Arka plan müziğini kontrol et</small></span><span class="category-arrow">♪</span></button>
-<button type="button" data-filter="bakim"><span class="category-icon">🛠️</span><span><strong>Aylık Bakım</strong><small>Siten güncel ve bakımlı kalsın</small></span><span class="category-arrow">›</span></button>
-</div>
-<button type="button" id="categoryBack" class="category-back" hidden>← Tüm kategoriler</button>
-<div class="products" id="urunler">
-<article class="product"><div class="thumb">🌱</div><div class="info"><h2>Ücretsiz</h2><div class="desc">Web dünyasına ilk adım.</div><div class="price">0 TL</div><div class="sub">Tek seferlik ücretsiz</div><div class="actions"><button class="once" onclick="add('Ücretsiz',0,'Tek seferlik')">Tek seferlik seç</button></div></div></article>
-<article class="product"><div class="thumb">✨</div><div class="info"><h2>Başlangıç</h2><div class="desc">Kişisel projeler için ideal.</div><div class="price">199 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Başlangıç',199,'Aylık')">Aylık seç</button><button class="once" onclick="add('Başlangıç',179,'Tek seferlik')">Tek seferlik seç</button></div></div></article>
-<article class="product"><div class="thumb">🚀</div><div class="info"><h2>Standart</h2><div class="desc">Özel tasarım ve çoklu sayfa.</div><div class="price">499 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Standart',499,'Aylık')">Aylık seç</button><button class="once" onclick="add('Standart',449,'Tek seferlik')">Tek seferlik seç</button></div></div></article>
-<article class="product"><div class="thumb">💎</div><div class="info"><h2>Kapsamlı</h2><div class="desc">Gelişmiş tasarım ve özellikler.</div><div class="price">799 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Kapsamlı',799,'Aylık')">Aylık seç</button><button class="once" onclick="add('Kapsamlı',749,'Tek seferlik')">Tek seferlik seç</button></div></div></article>
-<article class="product"><div class="thumb">👑</div><div class="info"><h2>Profesyonel</h2><div class="desc">Premium görünüm ve öncelikli destek.</div><div class="price">999 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Profesyonel',999,'Aylık')">Aylık seç</button><button class="once" onclick="add('Profesyonel',949,'Tek seferlik')">Tek seferlik seç</button></div></div></article>
-</div>
-<section data-category="ek" style="margin:30px 0 18px">
- <div class="intro" style="text-align:left;margin-bottom:16px"><h2 style="font-size:25px;margin:0 0 6px">Ek Hizmetler</h2><p>Mevcut web sitene ihtiyacın olan küçük güncellemeleri tek seferlik ekle.</p></div>
- <div class="products">
-  <article class="product"><div class="thumb">🖼️</div><div class="info"><h2>5 Fotoğraf Ekleme</h2><div class="desc">Sitenize 5 yeni fotoğraf eklenmesi.</div><div class="price">29 TL</div><div class="sub">Tek seferlik</div><div class="actions"><button class="once" onclick="add('5 Fotoğraf Ekleme',29,'Tek seferlik')">Sepete ekle</button></div></div></article>
-  <article class="product"><div class="thumb">📸</div><div class="info"><h2>10 Fotoğraf Ekleme</h2><div class="desc">Sitenize 10 yeni fotoğraf eklenmesi.</div><div class="price">49 TL</div><div class="sub">Tek seferlik</div><div class="actions"><button class="once" onclick="add('10 Fotoğraf Ekleme',49,'Tek seferlik')">Sepete ekle</button></div></div></article>
-  <article class="product"><div class="thumb">🛍️</div><div class="info"><h2>5 Ürün Ekleme</h2><div class="desc">Mağazanıza 5 yeni ürün eklenmesi.</div><div class="price">39 TL</div><div class="sub">Tek seferlik</div><div class="actions"><button class="once" onclick="add('5 Ürün Ekleme',39,'Tek seferlik')">Sepete ekle</button></div></div></article>
-  <article class="product"><div class="thumb">📦</div><div class="info"><h2>10 Ürün Ekleme</h2><div class="desc">Mağazanıza 10 yeni ürün eklenmesi.</div><div class="price">69 TL</div><div class="sub">Tek seferlik</div><div class="actions"><button class="once" onclick="add('10 Ürün Ekleme',69,'Tek seferlik')">Sepete ekle</button></div></div></article>
-  <article class="product"><div class="thumb">📋</div><div class="info"><h2>Menü Güncelleme</h2><div class="desc">Mevcut menü veya hizmet listesinin güncellenmesi.</div><div class="price">39 TL</div><div class="sub">Tek seferlik</div><div class="actions"><button class="once" onclick="add('Menü Güncelleme',39,'Tek seferlik')">Sepete ekle</button></div></div></article>
-  <article class="product"><div class="thumb">☎️</div><div class="info"><h2>İletişim Bilgisi Değiştirme</h2><div class="desc">Telefon, adres veya iletişim bilgilerinin değiştirilmesi.</div><div class="price">19 TL</div><div class="sub">Tek seferlik</div><div class="actions"><button class="once" onclick="add('İletişim Bilgisi Değiştirme',19,'Tek seferlik')">Sepete ekle</button></div></div></article>
-  <article class="product"><div class="thumb">✍️</div><div class="info"><h2>Küçük Yazı Düzenleme</h2><div class="desc">Mevcut sayfadaki kısa metin düzeltmeleri.</div><div class="price">19 TL</div><div class="sub">Tek seferlik</div><div class="actions"><button class="once" onclick="add('Küçük Yazı Düzenleme',19,'Tek seferlik')">Sepete ekle</button></div></div></article>
-  <article class="product"><div class="thumb">🎨</div><div class="info"><h2>Banner / Görsel Ekleme</h2><div class="desc">Sitenize bir banner veya tanıtım görseli eklenmesi.</div><div class="price">49 TL</div><div class="sub">Tek seferlik</div><div class="actions"><button class="once" onclick="add('Banner / Görsel Ekleme',49,'Tek seferlik')">Sepete ekle</button></div></div></article>
- </div>
-</section>
-<section data-category="bakim" style="margin:30px 0 18px">
- <div class="intro" style="text-align:left;margin-bottom:16px"><h2 style="font-size:25px;margin:0 0 6px">Aylık Bakım Paketleri</h2><p>Web sitenin içerik ve temel kontrollerini düzenli olarak güncel tut.</p></div>
- <div class="products">
-  <article class="product"><div class="thumb">🌿</div><div class="info"><h2>Mini Bakım</h2><div class="desc">Küçük yazı, telefon ve iletişim bilgisi güncellemeleri.</div><div class="price">99 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Mini Bakım',99,'Aylık')">Aylık seç</button></div></div></article>
-  <article class="product"><div class="thumb">✨</div><div class="info"><h2>Başlangıç Bakım</h2><div class="desc">Mini bakım ve ayda 5 fotoğraf, küçük içerik/görsel güncellemesi.</div><div class="price">199 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Başlangıç Bakım',199,'Aylık')">Aylık seç</button></div></div></article>
-  <article class="product"><div class="thumb">🧰</div><div class="info"><h2>Standart Bakım</h2><div class="desc">Ayda 10 fotoğraf, 10 ürün ve menü/içerik güncellemeleri.</div><div class="price">349 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Standart Bakım',349,'Aylık')">Aylık seç</button></div></div></article>
-  <article class="product"><div class="thumb">💎</div><div class="info"><h2>Profesyonel Bakım</h2><div class="desc">Ürün, fotoğraf, menü ve içerik güncellemeleri ile teknik kontroller.</div><div class="price">599 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Profesyonel Bakım',599,'Aylık')">Aylık seç</button></div></div></article>
- </div>
-</section>
-<p class="note">Aylık pakette site güncellemeleri paket kapsamında ücretsizdir. Tek seferlik pakette sonraki güncellemeler ayrıca ücretlendirilir. Ödeme, web sitesi teslim edildikten sonra havale/EFT ile alınır.</p>
-<div class="cart" id="sepet" style="display:none"><h2>Sepetim</h2><div id="items"><div class="empty">Henüz paket seçmedin.</div></div><div class="total"><span id="sumLabel">Toplam</span><span id="sum">0 TL</span></div><button class="checkout" onclick="checkout()">Sipariş Formuna Geç →</button></div>
-<section class="order-panel" id="orderPanel" style="display:none"><h2>Sipariş bilgileri</h2><p class="note">Web siten hazırlandıktan ve teslim edildikten sonra havale/EFT ile ödeme yaparsın. Siparişin burada kayıt altına alınır.</p><div id="orderSummary" class="order-summary"></div><div id="customerAuthBox" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b172b"><span id="customerAuthStatus" style="color:var(--muted);font-size:12px">Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.</span><button type="button" id="customerLoginBtn" class="checkout" style="width:auto;padding:10px 14px">Google ile giriş yap</button><a href="hesabim.html" style="color:var(--cyan);font-size:13px">Siparişlerimi takip et ↗</a></div><form id="webahmetOrderForm"><div class="order-fields"><label>Ad soyad *<input name="name" required maxlength="90" autocomplete="name" placeholder="Adın ve soyadın"></label><label>Telefon *<input name="contact" required minlength="7" maxlength="30" autocomplete="tel" placeholder="05xx xxx xx xx" title="En az 7 karakter girin."></label><label>E-posta<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="ornek@mail.com"></label><label class="wide">Web sitesi isteğin *<textarea name="request" required maxlength="4000" rows="5" placeholder="Nasıl bir web sitesi istiyorsun? İstediğin özellikleri anlat."></textarea></label></div><label class="consent"><input type="checkbox" name="consent" required> Siparişimin oluşturulması için paylaştığım bilgilerin kullanılmasını kabul ediyorum.</label><button class="checkout" type="submit" id="sendOrderBtn">Siparişi Gönder</button><p id="orderNotice" class="note" role="status">Sipariş sistemi hazırlanıyor.</p></form></section>
-</main>
-</section>
-<script>let cart=[];try{cart=JSON.parse(localStorage.getItem('webahmet_cart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
-function saveCart(){try{localStorage.setItem('webahmet_cart',JSON.stringify(cart));}catch(e){}}
-function updateCartCount(){const n=cart.length;document.querySelectorAll('#cartCount').forEach(x=>x.textContent=n);const b=document.querySelector('.bottom a:last-child');if(b)b.innerHTML='<b>🛒</b>Sepete Git'+(n?' ('+n+')':'');}
-function add(name,price,type){cart.push({name,price,type});saveCart();updateCartCount();const btn=document.querySelector('.shop-cart');if(btn){btn.classList.add('added');setTimeout(()=>btn.classList.remove('added'),1100);}}
-let activeCategory='';
-function filterShop(){
- const q=(document.getElementById('shopSearch')?.value||'').toLocaleLowerCase('tr-TR').trim();
- const searching=!!q,showAll=searching||activeCategory==='tumu',mainGrid=document.getElementById('urunler');
- const heading=document.getElementById('categoryHeading'),tabs=document.getElementById('categoryTabs'),back=document.getElementById('categoryBack');
- if(heading)heading.style.display=(!activeCategory&&!searching)?'block':'none';
- if(tabs)tabs.style.display=(!activeCategory&&!searching)?'grid':'none';
- if(back)back.hidden=!activeCategory||searching;
- if(mainGrid)mainGrid.style.display=(showAll||activeCategory==='paket')?'grid':'none';
- document.querySelectorAll('section[data-category]').forEach(sec=>sec.style.display=(showAll||activeCategory===sec.dataset.category)?'block':'none');
- document.querySelectorAll('.product').forEach(card=>{
-  const section=card.closest('section[data-category]'),category=section?.dataset.category||'paket';
-  const categoryMatch=showAll||activeCategory===category;
-  const text=card.innerText.toLocaleLowerCase('tr-TR');
-  card.style.display=categoryMatch&&(!q||text.includes(q))?'flex':'none';
- });
-}
-document.querySelectorAll('.category-tabs button').forEach(btn=>btn.addEventListener('click',()=>{
- if(btn.dataset.filter==='music'){window.toggleWebAhmetMusic?.();return;}
- activeCategory=btn.dataset.filter||'';
- document.getElementById('shopSearch').value='';
- filterShop();
- document.querySelector('.intro').scrollIntoView({behavior:'smooth',block:'start'});
-}));
-document.getElementById('categoryBack')?.addEventListener('click',()=>{activeCategory='';document.getElementById('shopSearch').value='';filterShop();});
-document.getElementById('shopSearch')?.addEventListener('input',()=>{activeCategory='';filterShop();});
-filterShop();updateCartCount();function removeItem(i){cart.splice(i,1);saveCart();updateCartCount();render();}function render(){const el=document.getElementById('items');if(!cart.length){el.innerHTML='<div class="empty">Henüz paket seçmedin.</div>';document.getElementById('sum').textContent='0 TL';document.getElementById('sumLabel').textContent='Toplam';return;}el.innerHTML=cart.map((x,i)=>'<div class="cartrow"><span><b>'+x.name+'</b> · '+x.type+(x.price?' · '+x.price.toLocaleString('tr-TR')+' TL':' · 0 TL')+'</span><button onclick="removeItem('+i+')">Kaldır</button></div>').join('');const sum=cart.filter(x=>x.type==='Aylık').reduce((a,x)=>a+x.price,0),once=cart.filter(x=>x.type==='Tek seferlik').reduce((a,x)=>a+x.price,0);document.getElementById('sum').textContent=(sum?sum.toLocaleString('tr-TR')+' TL/ay':'')+(sum&&once?' + ':'')+(once?once.toLocaleString('tr-TR')+' TL tek seferlik':'')||'0 TL';document.getElementById('sumLabel').textContent=sum>0&&once===0?'Aylık toplam':'Toplam';}function checkout(){if(!cart.length){alert('Önce bir paket seç.');return;}document.getElementById('orderPanel').style.display='block';document.getElementById('orderSummary').innerHTML=cart.map(x=>'<div>'+x.name+' · '+x.type+' · '+(x.price?x.price.toLocaleString('tr-TR')+' TL':'Teklif istenecek')+'</div>').join('');document.getElementById('orderPanel').scrollIntoView({behavior:'smooth',block:'start'});}</script>
-
-import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 <script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
+import {getFirestore,collection,addDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyCI4Y_v_300fCpMYhabfQ-2e1AcCr_ljKU",authDomain:"webahmet-465fb.firebaseapp.com",projectId:"webahmet-465fb",storageBucket:"webahmet-465fb.firebasestorage.app",messagingSenderId:"772384418121",appId:"1:772384418121:web:025ae22744d54ff26c9298",measurementId:"G-87XQE8WLQ8"};
-const app=initializeApp(firebaseConfig),db=getFirestore(app),auth=getAuth(app);let currentUser=null;
-onAuthStateChanged(auth,u=>{currentUser=u;const status=document.getElementById('customerAuthStatus'),button=document.getElementById('customerLoginBtn');if(status)status.textContent=u?'Giriş yapıldı: '+(u.email||'Google hesabı')+'. Siparişlerin bu hesaba bağlanacak.':'Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.';if(button)button.textContent=u?'Çıkış yap':'Google ile giriş yap';});
-document.getElementById('customerLoginBtn').addEventListener('click',async()=>{try{if(currentUser)await signOut(auth);else await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){document.getElementById('orderNotice').textContent='Google girişi tamamlanamadı: '+e.message}});
-const ORDER_NOTICE_EMAIL="webahmett@gmail.com";
-const EMAILJS_SERVICE_ID="service_h3xtwt5",EMAILJS_TEMPLATE_ID="template_azfxthq",EMAILJS_PUBLIC_KEY="L4swHxBdr_y5YHtbH";
-async function sendOrderNotice(data,orderId){
- if(!EMAILJS_SERVICE_ID||!EMAILJS_TEMPLATE_ID||!EMAILJS_PUBLIC_KEY) return false;
- const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
- try{
-  const response=await fetch("https://api.emailjs.com/api/v1.0/email/send",{method:"POST",headers:{"Content-Type":"application/json"},signal:controller.signal,body:JSON.stringify({service_id:EMAILJS_SERVICE_ID,template_id:EMAILJS_TEMPLATE_ID,user_id:EMAILJS_PUBLIC_KEY,template_params:{to_email:ORDER_NOTICE_EMAIL,order_id:orderId,name:data.name,contact:data.contact,email:data.email,package:data.package,billing_type:data.billingType,price:data.price+" TL",request:data.request,message:"YENİ WEBAHMET SİPARİŞİ\\n\\nSipariş No: "+orderId+"\\nMüşteri: "+data.name+"\\nTelefon: "+data.contact+"\\nE-posta: "+(data.email||"Belirtilmedi")+"\\nPaket / Hizmet: "+data.package+"\\nÖdeme türü: "+data.billingType+"\\nToplam tutar: "+data.price+" TL\\n\\nMüşteri isteği:\\n"+data.request,order_details:"Sipariş No: "+orderId+" | Müşteri: "+data.name+" | Telefon: "+data.contact+" | E-posta: "+(data.email||"Belirtilmedi")+" | Paket: "+data.package+" | Ödeme: "+data.billingType+" | Tutar: "+data.price+" TL | İstek: "+data.request}})});
-  if(!response.ok) throw new Error("EmailJS ("+response.status+"): "+await response.text());
-  return true;
- }catch(error){if(error.name==="AbortError")throw new Error("E-posta servisi 12 saniyede yanıt vermedi.");throw error}
- finally{clearTimeout(timeout)}
-}
-document.getElementById('webahmetOrderForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.currentTarget,n=document.getElementById('orderNotice'),btn=document.getElementById('sendOrderBtn');if(!cart.length){n.textContent='Önce paket seçmelisin.';return;}const d=new FormData(f),items=cart.map(x=>x.name+' ('+x.type+')').join(', '),types=[...new Set(cart.map(x=>x.type))];btn.disabled=true;btn.textContent='Gönderiliyor...';try{const data={name:String(d.get('name')||'').trim(),contact:String(d.get('contact')||'').trim(),email:String(d.get('email')||currentUser?.email||'').trim(),package:items,billingType:types.length===1?types[0]:'Karışık',price:cart.reduce((s,x)=>s+x.price,0),request:String(d.get('request')||'').trim()+'\nSeçilen paketler: '+items,createdAt:serverTimestamp()};if(currentUser)data.customerId=currentUser.uid;n.textContent='Sipariş bilgilerin kaydediliyor...';const savePromise=addDoc(collection(db,'orders'),data);const timeoutPromise=new Promise((_,reject)=>setTimeout(()=>reject(new Error('Firebase 20 saniyede yanıt vermedi. Siparişin kaydedilmiş olabilir; tekrar göndermeden önce yönetici panelindeki Siparişler bölümünü kontrol et.')),20000));const ref=await Promise.race([savePromise,timeoutPromise]);n.textContent='Siparişin kaydedildi. E-posta bildirimi gönderiliyor...';let mailInfo='';try{const sent=await sendOrderNotice(data,ref.id);mailInfo=sent?' Sana e-posta bildirimi de gönderildi.':' E-posta bildirimi henüz etkinleştirilmedi; kurulum tamamlanınca otomatik gelecek.'}catch(mailErr){console.error('Sipariş e-postası gönderilemedi:',mailErr);mailInfo=' Sipariş kaydedildi ancak e-posta bildirimi gönderilemedi: '+mailErr.message}n.textContent='Siparişin alındı! Sipariş numaran: '+ref.id.slice(0,8).toUpperCase()+'.'+mailInfo+' '+(currentUser?'Siparişini Hesabım sayfasından takip edebilirsin.':'Google ile giriş yapmadığın için hesap takibi etkin değil.');f.reset();cart=[];render();updateCartCount()}catch(err){console.error(err);n.textContent='Sipariş gönderilemedi: '+err.message}finally{btn.disabled=false;btn.textContent='Siparişi Gönder'}});
+const configured=!Object.values(firebaseConfig).some(v=>String(v).includes("BURAYA"));
+let db=null,auth=null,currentUser=null;if(configured){try{const app=initializeApp(firebaseConfig);db=getFirestore(app);auth=getAuth(app);onAuthStateChanged(auth,user=>{currentUser=user;const status=document.getElementById("customerAuthStatus"),button=document.getElementById("customerLoginBtn");if(status)status.textContent=user?"Giriş yapıldı: "+(user.email||"Google hesabı")+". Siparişlerin bu hesaba bağlanacak.":"Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.";if(button)button.textContent=user?"Çıkış yap":"Google ile giriş yap";});}catch(e){console.error(e);}}
+let selectedCart=[];
+const accountHeader=document.querySelector("header");if(accountHeader){const accountLink=document.createElement("a");accountLink.href="hesabim.html";accountLink.textContent="Hesabım";accountLink.style.cssText="color:var(--cyan);text-decoration:none;margin-left:14px";accountHeader.appendChild(accountLink);}
+const customerAuthBox=document.createElement("div");customerAuthBox.style.cssText="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b172b";customerAuthBox.innerHTML='<span id="customerAuthStatus" style="color:var(--muted);font-size:12px">Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.</span><button type="button" id="customerLoginBtn" class="checkout" style="width:auto;padding:10px 14px">Google ile giriş yap</button><a href="hesabim.html" style="color:var(--cyan);font-size:13px">Siparişlerimi takip et ↗</a>';const orderPanel=document.getElementById("orderPanel");if(orderPanel)orderPanel.insertBefore(customerAuthBox,orderPanel.querySelector("p"));
+const customerLoginButton=document.getElementById("customerLoginBtn");if(customerLoginButton)customerLoginButton.addEventListener("click",async()=>{if(!auth)return;try{if(currentUser)await signOut(auth);else await signInWithPopup(auth,new GoogleAuthProvider());}catch(error){const n=document.getElementById("orderNotice");if(n)n.textContent="Google girişi tamamlanamadı: "+error.message;}});
 
+window.openWebAhmetOrder=function(items){
+ selectedCart=Array.isArray(items)?items.map(x=>({name:String(x.name||""),price:Number(x.price||0),type:String(x.type||"Aylık")})):[];
+ const panel=document.getElementById("orderPanel"),summary=document.getElementById("orderSummary");if(!panel||!summary)return;
+ summary.innerHTML=selectedCart.map(x=>"<div>"+x.name+" · "+x.type+" · "+(x.price?x.price.toLocaleString("tr-TR")+" TL":"Teklif istenecek")+"</div>").join("");
+ panel.style.display="block";panel.scrollIntoView({behavior:"smooth",block:"start"});
+ document.getElementById("orderNotice").textContent=db?"Bilgilerini doldurup siparişini gönderebilirsin.":"Sipariş sistemi henüz Firebase'e bağlanmadı. Kurulum tamamlanınca sipariş gönderebilirsin.";
+};
+const form=document.getElementById("webahmetOrderForm");
+if(form)form.addEventListener("submit",async e=>{
+ e.preventDefault();const notice=document.getElementById("orderNotice"),button=document.getElementById("sendOrderBtn");
+ if(!db){notice.textContent="Sipariş sistemi henüz aktif değil. Firebase kurulumu gerekiyor.";return;}
+ if(!selectedCart.length){notice.textContent="Önce mağazadan paket seçmelisin.";return;}
+ const data=new FormData(form),itemsText=selectedCart.map(x=>x.name+" ("+x.type+")").join(", "),total=selectedCart.reduce((sum,x)=>sum+x.price,0),types=[...new Set(selectedCart.map(x=>x.type))];
+ button.disabled=true;button.textContent="Gönderiliyor...";
+ try{
+  const orderData={name:String(data.get("name")||"").trim(),contact:String(data.get("contact")||"").trim(),email:String(data.get("email")||currentUser?.email||"").trim(),package:itemsText,billingType:types.length===1?types[0]:"Karışık",price:total,request:String(data.get("request")||"").trim()+"\\nSeçilen paketler: "+itemsText,createdAt:serverTimestamp()};if(currentUser)orderData.customerId=currentUser.uid;const ref=await addDoc(collection(db,"orders"),orderData);
+  notice.textContent="Siparişin alındı! Sipariş numaran: "+ref.id.slice(0,8).toUpperCase()+"."+(currentUser?" Siparişini Hesabım sayfasından takip edebilirsin.":" Google ile giriş yapmadan sipariş verdiğin için çevrimiçi hesap takibi etkin değil.")+" WebAhmet seninle iletişime geçecek.";
+  form.reset();selectedCart=[];document.getElementById("items").innerHTML='<div class="empty">Henüz paket seçmedin.</div>';document.getElementById("sum").textContent="0 TL";
+ }catch(err){console.error(err);notice.textContent="Sipariş gönderilemedi. Sistem bağlantısını kontrol edip tekrar dene.";}
+ finally{button.disabled=false;button.textContent="Siparişi Gönder";}
+});
 </script>
-<script src="music.js" defer></script>
 </body>
 </html>
