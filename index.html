@@ -19,7 +19,7 @@
 <meta name="twitter:title" content="WebAhmet | Modern Web Tasarım">
 <meta name="twitter:description" content="Modern, mobil uyumlu web siteleri ve dijital çözümler.">
 <title>WebAhmet | Modern Web Tasarım ve Dijital Çözümler</title>
-<script>if(new URLSearchParams(location.search).get('sayfa')==='magaza')location.replace('magaza.html'+location.hash);</script>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -169,13 +169,25 @@ footer{padding:18px 12px}
  .music{bottom:calc(64px + env(safe-area-inset-bottom));right:12px}
 }
 
+/* Ana sayfa kategori kutuları — mağazayla aynı düzen */
+.home-categories{padding-top:28px;padding-bottom:28px}
+.home-categories .section-head{margin-bottom:14px}
+.home-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.home-category{min-height:66px;display:flex;align-items:center;gap:8px;text-align:left;border:1px solid #263b60;background:linear-gradient(145deg,#111d34,#0d172b);border-radius:12px;padding:10px 11px;color:#eaf3ff;box-shadow:0 5px 18px #0002;transition:transform .18s,border-color .18s,background .18s}
+.home-category:hover{border-color:#347cff;transform:translateY(-2px);background:linear-gradient(145deg,#172b4c,#10203a)}
+.home-category-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:#18345b;font-size:18px;flex:none}
+.home-category-copy{display:grid;gap:2px;flex:1;min-width:0}
+.home-category-copy strong{font-size:12px;line-height:1.25}
+.home-category-copy small{font-size:10px;line-height:1.25;color:#9fb2cf}
+.home-category-arrow{font-size:19px;color:#55a0ff}
+@media(max-width:700px){.home-categories{padding-top:24px;padding-bottom:24px}.home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.home-category{min-height:62px;padding:9px 10px;gap:7px}.home-category-icon{width:32px;height:32px;font-size:17px}.home-category-copy strong{font-size:11px}.home-category-copy small{font-size:9px}.home-category-arrow{font-size:18px}}
 </style>
 </head>
 <body>
 <nav>
 <a class="logo" href="#anasayfa">WEB<span>AHMET.</span></a>
 <div class="navlinks" aria-label="Ana menü">
-<a href="/Webahmet-site/index.html" aria-current="page">Ana Sayfa</a><a href="magaza.html">Mağaza</a><a href="magaza.html?sepet=1">Sepet</a></div>
+<a href="/Webahmet-site/" aria-current="page">Ana Sayfa</a><a href="magaza.html">Mağaza</a><a href="magaza.html?sepet=1">Sepet</a></div>
 </nav>
 <header class="hero" id="anasayfa">
 <div class="hero-content">
@@ -185,6 +197,15 @@ footer{padding:18px 12px}
 <div class="hero-actions"><a class="btn" href="magaza.html">Mağazayı Keşfet <span aria-hidden="true">→</span></a><a class="btn secondary" href="#hizmetler">Hizmetleri İncele</a></div>
 </div>
 </header>
+<section class="home-categories" id="kategoriler">
+ <div class="section-head"><h2>Katego<span>riler</span></h2><p>İhtiyacına uygun hizmeti seç.</p></div>
+ <div class="home-category-grid" aria-label="Mağaza kategorileri">
+  <a class="home-category" href="magaza.html?kategori=tumu"><span class="home-category-icon">🛍️</span><span class="home-category-copy"><strong>Tüm Paketler</strong><small>Bütün ürünleri tek ekranda gör</small></span><span class="home-category-arrow">›</span></a>
+  <a class="home-category" href="magaza.html?kategori=paket"><span class="home-category-icon">🌐</span><span class="home-category-copy"><strong>Web Sitesi Paketleri</strong><small>Yeni web siteni oluştur</small></span><span class="home-category-arrow">›</span></a>
+  <a class="home-category" href="magaza.html?kategori=ek"><span class="home-category-icon">🧩</span><span class="home-category-copy"><strong>Ek Hizmetler</strong><small>Mevcut sitene özellik ekle</small></span><span class="home-category-arrow">›</span></a>
+  <a class="home-category" href="magaza.html?kategori=bakim"><span class="home-category-icon">🛠️</span><span class="home-category-copy"><strong>Aylık Bakım</strong><small>Siten güncel ve bakımlı kalsın</small></span><span class="home-category-arrow">›</span></a>
+ </div>
+</section>
 <section id="hakkimda">
 <div class="section-head"><h2>Hakkım<span>da</span></h2><p>Dijital dünyada fark oluşturan işler.</p></div>
 <div class="about">WebAhmet'e hoş geldin! Modern, şık ve kullanımı kolay web siteleri tasarlayarak fikirleri dijital projelere dönüştürüyorum. Her projede mobil uyumluluk, güçlü görünüm ve kullanıcı deneyimini ön planda tutuyorum.</div>
