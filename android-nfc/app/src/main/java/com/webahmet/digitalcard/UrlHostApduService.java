@@ -21,17 +21,15 @@ public class UrlHostApduService extends HostApduService {
         try {
             byte[] urlBytes = URL.getBytes(StandardCharsets.UTF_8);
             byte[] payload = new byte[urlBytes.length + 1];
-            payload[0] = 0x00; // no URI abbreviation
+            payload[0] = 0x00;
             System.arraycopy(urlBytes, 0, payload, 1, urlBytes.length);
-
             ByteArrayOutputStream record = new ByteArrayOutputStream();
-            record.write(0xD1); // MB, ME, short record, well-known type
+            record.write(0xD1);
             record.write(0x01);
             record.write(payload.length);
-            record.write(0x55); // URI record type
+            record.write(0x55);
             record.write(payload);
             byte[] ndef = record.toByteArray();
-
             ndefFile = new byte[ndef.length + 2];
             ndefFile[0] = (byte) ((ndef.length >> 8) & 0xFF);
             ndefFile[1] = (byte) (ndef.length & 0xFF);
@@ -43,10 +41,15 @@ public class UrlHostApduService extends HostApduService {
 
     @Override
     public byte[] processCommandApdu(byte[] commandApdu, Bundle extras) {
+        // App foreground değilse kart emülasyonu cevap vermez.
+        if (!getSharedPreferences("nfc_state", MODE_PRIVATE).getBoolean("app_foreground", false)) {
+            selectedFile = null;
+            return sw(0x6985);
+        }
         if (commandApdu == null || commandApdu.length < 4) return sw(0x6700);
         int ins = commandApdu[1] & 0xFF;
 
-        if (ins == 0xA4) { // SELECT
+        if (ins == 0xA4) {
             if (commandApdu.length >= 5 && (commandApdu[2] & 0xFF) == 0x04) {
                 int lc = commandApdu[4] & 0xFF;
                 if (commandApdu.length >= 5 + lc) {
@@ -68,7 +71,7 @@ public class UrlHostApduService extends HostApduService {
             return sw(0x6A82);
         }
 
-        if (ins == 0xB0) { // READ BINARY
+        if (ins == 0xB0) {
             if (selectedFile == null || commandApdu.length < 5) return sw(0x6986);
             byte[] source = Arrays.equals(selectedFile, CC_FILE_ID) ? CC_FILE : ndefFile;
             int offset = ((commandApdu[2] & 0xFF) << 8) | (commandApdu[3] & 0xFF);
