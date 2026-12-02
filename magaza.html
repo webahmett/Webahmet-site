@@ -44,12 +44,27 @@ main{max-width:1180px;padding:22px 4%}
 .order-summary{background:#f7f8fb;border-color:#e1e5ed;color:#334158}
 @media(min-width:800px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){.shop-tools{grid-template-columns:1fr auto}.shop-cart{padding:0 12px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:112px}.info{padding:11px}.info h2{font-size:14px}.price{font-size:21px}.header-cart{padding:8px}.intro{padding-top:10px}}
+
+.category-heading{margin:26px 0 12px}.category-heading h2{font-size:21px;color:#202b3d;margin:0 0 4px}.category-heading p{margin:0;color:#778194;font-size:13px}
+.category-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0 25px;padding:0;overflow:visible}
+.category-tabs button{min-height:112px;display:flex;align-items:center;gap:12px;text-align:left;white-space:normal;border:1px solid #e5e8ef;background:#fff;border-radius:14px;padding:17px;color:#253249;box-shadow:0 3px 12px #19253b08;transition:.18s}
+.category-tabs button:hover{border-color:#f3b17f;transform:translateY(-2px);box-shadow:0 8px 20px #19253b10}
+.category-tabs button.active{background:#fff7f0;border-color:#f5b27f;color:#d95d00}
+.category-tabs button>span:nth-child(2){display:grid;gap:5px;flex:1}.category-tabs strong{font-size:14px}.category-tabs small{font-size:11px;color:#7a8494;font-weight:500}.category-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#fff0e3;font-size:22px;flex:none}.category-arrow{font-size:24px;color:#f27a1a}
+.category-back{border:0;background:transparent;color:#d95d00;font-weight:800;padding:9px 0;margin:4px 0 14px;cursor:pointer;font-size:13px}
+#urunler{margin-top:8px}section[data-category]{margin-top:18px!important}
+@media(max-width:700px){.category-tabs{grid-template-columns:1fr;gap:9px;margin-top:12px}.category-tabs button{min-height:78px;padding:12px 14px}.category-icon{width:40px;height:40px}.category-heading{margin-top:20px}.intro{padding-bottom:8px}}
 </style></head><body>
 <header><a class="logo" href="./">WEB<span>AHMET.</span></a><div class="right"><a href="hesabim.html">Hesabım</a><a class="header-cart" href="sepet.html">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></div></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
 <div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="location.href='sepet.html'">Sepete Git 🛒</button></div>
-<div class="category-tabs" role="tablist" aria-label="Mağaza kategorileri">
-<button class="active" type="button" data-filter="all">Tümü</button><button type="button" data-filter="paket">Web Sitesi Paketleri</button><button type="button" data-filter="ek">Ek Hizmetler</button><button type="button" data-filter="bakim">Aylık Bakım</button></div>
+<div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>Aradığın hizmeti seçerek ürünleri kolayca incele.</p></div>
+<div class="category-tabs" id="categoryTabs" aria-label="Mağaza kategorileri">
+<button type="button" data-filter="paket"><span class="category-icon">🌐</span><span><strong>Web Sitesi Paketleri</strong><small>Yeni web siteni oluştur</small></span><span class="category-arrow">›</span></button>
+<button type="button" data-filter="ek"><span class="category-icon">🧩</span><span><strong>Ek Hizmetler</strong><small>Mevcut sitene özellik ekle</small></span><span class="category-arrow">›</span></button>
+<button type="button" data-filter="bakim"><span class="category-icon">🛠️</span><span><strong>Aylık Bakım</strong><small>Siten güncel ve bakımlı kalsın</small></span><span class="category-arrow">›</span></button>
+</div>
+<button type="button" id="categoryBack" class="category-back" hidden>← Tüm kategoriler</button>
 <div class="products" id="urunler">
 <article class="product"><div class="thumb">🌱</div><div class="info"><h2>Ücretsiz</h2><div class="desc">Web dünyasına ilk adım.</div><div class="price">0 TL</div><div class="sub">Tek seferlik ücretsiz</div><div class="actions"><button class="once" onclick="add('Ücretsiz',0,'Tek seferlik')">Tek seferlik seç</button></div></div></article>
 <article class="product"><div class="thumb">✨</div><div class="info"><h2>Başlangıç</h2><div class="desc">Kişisel projeler için ideal.</div><div class="price">199 TL</div><div class="sub">Aylık ödeme</div><div class="actions"><button class="monthly" onclick="add('Başlangıç',199,'Aylık')">Aylık seç</button><button class="once" onclick="add('Başlangıç',179,'Tek seferlik')">Tek seferlik seç</button></div></div></article>
@@ -87,9 +102,32 @@ main{max-width:1180px;padding:22px 4%}
 function saveCart(){try{localStorage.setItem('webahmet_cart',JSON.stringify(cart));}catch(e){}}
 function updateCartCount(){const n=cart.length;document.querySelectorAll('#cartCount').forEach(x=>x.textContent=n);const b=document.querySelector('.bottom a:last-child');if(b)b.innerHTML='<b>🛒</b>Sepete Git'+(n?' ('+n+')':'');}
 function add(name,price,type){cart.push({name,price,type});saveCart();updateCartCount();const btn=document.querySelector('.shop-cart');if(btn){btn.textContent='Eklendi ✓';setTimeout(()=>btn.textContent='Sepete Git 🛒',1100);}}
-function filterShop(){const q=(document.getElementById('shopSearch')?.value||'').toLocaleLowerCase('tr-TR').trim();const active=document.querySelector('.category-tabs button.active')?.dataset.filter||'all';const mainGrid=document.getElementById('urunler');if(mainGrid)mainGrid.style.display=active==='all'||active==='paket'?'grid':'none';document.querySelectorAll('section[data-category]').forEach(sec=>sec.style.display=(active==='all'||active===sec.dataset.category)?'block':'none');document.querySelectorAll('.product').forEach(card=>{const section=card.closest('section[data-category]');const category=section?.dataset.category||'paket';const categoryMatch=active==='all'||active===category;const text=card.innerText.toLocaleLowerCase('tr-TR');card.style.display=categoryMatch&&(!q||text.includes(q))?'flex':'none';});}
-document.querySelectorAll('.category-tabs button').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.category-tabs button').forEach(x=>x.classList.toggle('active',x===btn));filterShop();}));
-document.getElementById('shopSearch')?.addEventListener('input',filterShop);updateCartCount();function removeItem(i){cart.splice(i,1);saveCart();updateCartCount();render();}function render(){const el=document.getElementById('items');if(!cart.length){el.innerHTML='<div class="empty">Henüz paket seçmedin.</div>';document.getElementById('sum').textContent='0 TL';document.getElementById('sumLabel').textContent='Toplam';return;}el.innerHTML=cart.map((x,i)=>'<div class="cartrow"><span><b>'+x.name+'</b> · '+x.type+(x.price?' · '+x.price.toLocaleString('tr-TR')+' TL':' · 0 TL')+'</span><button onclick="removeItem('+i+')">Kaldır</button></div>').join('');const sum=cart.filter(x=>x.type==='Aylık').reduce((a,x)=>a+x.price,0),once=cart.filter(x=>x.type==='Tek seferlik').reduce((a,x)=>a+x.price,0);document.getElementById('sum').textContent=(sum?sum.toLocaleString('tr-TR')+' TL/ay':'')+(sum&&once?' + ':'')+(once?once.toLocaleString('tr-TR')+' TL tek seferlik':'')||'0 TL';document.getElementById('sumLabel').textContent=sum>0&&once===0?'Aylık toplam':'Toplam';}function checkout(){if(!cart.length){alert('Önce bir paket seç.');return;}document.getElementById('orderPanel').style.display='block';document.getElementById('orderSummary').innerHTML=cart.map(x=>'<div>'+x.name+' · '+x.type+' · '+(x.price?x.price.toLocaleString('tr-TR')+' TL':'Teklif istenecek')+'</div>').join('');document.getElementById('orderPanel').scrollIntoView({behavior:'smooth',block:'start'});}</script>
+let activeCategory='';
+function filterShop(){
+ const q=(document.getElementById('shopSearch')?.value||'').toLocaleLowerCase('tr-TR').trim();
+ const searching=!!q,showAll=searching,mainGrid=document.getElementById('urunler');
+ const heading=document.getElementById('categoryHeading'),tabs=document.getElementById('categoryTabs'),back=document.getElementById('categoryBack');
+ if(heading)heading.style.display=(!activeCategory&&!searching)?'block':'none';
+ if(tabs)tabs.style.display=(!activeCategory&&!searching)?'grid':'none';
+ if(back)back.hidden=!activeCategory||searching;
+ if(mainGrid)mainGrid.style.display=(showAll||activeCategory==='paket')?'grid':'none';
+ document.querySelectorAll('section[data-category]').forEach(sec=>sec.style.display=(showAll||activeCategory===sec.dataset.category)?'block':'none');
+ document.querySelectorAll('.product').forEach(card=>{
+  const section=card.closest('section[data-category]'),category=section?.dataset.category||'paket';
+  const categoryMatch=showAll||activeCategory===category;
+  const text=card.innerText.toLocaleLowerCase('tr-TR');
+  card.style.display=categoryMatch&&(!q||text.includes(q))?'flex':'none';
+ });
+}
+document.querySelectorAll('.category-tabs button').forEach(btn=>btn.addEventListener('click',()=>{
+ activeCategory=btn.dataset.filter||'';
+ document.getElementById('shopSearch').value='';
+ filterShop();
+ document.querySelector('.intro').scrollIntoView({behavior:'smooth',block:'start'});
+}));
+document.getElementById('categoryBack')?.addEventListener('click',()=>{activeCategory='';document.getElementById('shopSearch').value='';filterShop();});
+document.getElementById('shopSearch')?.addEventListener('input',()=>{activeCategory='';filterShop();});
+filterShop();updateCartCount();function removeItem(i){cart.splice(i,1);saveCart();updateCartCount();render();}function render(){const el=document.getElementById('items');if(!cart.length){el.innerHTML='<div class="empty">Henüz paket seçmedin.</div>';document.getElementById('sum').textContent='0 TL';document.getElementById('sumLabel').textContent='Toplam';return;}el.innerHTML=cart.map((x,i)=>'<div class="cartrow"><span><b>'+x.name+'</b> · '+x.type+(x.price?' · '+x.price.toLocaleString('tr-TR')+' TL':' · 0 TL')+'</span><button onclick="removeItem('+i+')">Kaldır</button></div>').join('');const sum=cart.filter(x=>x.type==='Aylık').reduce((a,x)=>a+x.price,0),once=cart.filter(x=>x.type==='Tek seferlik').reduce((a,x)=>a+x.price,0);document.getElementById('sum').textContent=(sum?sum.toLocaleString('tr-TR')+' TL/ay':'')+(sum&&once?' + ':'')+(once?once.toLocaleString('tr-TR')+' TL tek seferlik':'')||'0 TL';document.getElementById('sumLabel').textContent=sum>0&&once===0?'Aylık toplam':'Toplam';}function checkout(){if(!cart.length){alert('Önce bir paket seç.');return;}document.getElementById('orderPanel').style.display='block';document.getElementById('orderSummary').innerHTML=cart.map(x=>'<div>'+x.name+' · '+x.type+' · '+(x.price?x.price.toLocaleString('tr-TR')+' TL':'Teklif istenecek')+'</div>').join('');document.getElementById('orderPanel').scrollIntoView({behavior:'smooth',block:'start'});}</script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";import{getFirestore,collection,addDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
 const firebaseConfig={apiKey:"AIzaSyCI4Y_v_300fCpMYhabfQ-2e1AcCr_ljKU",authDomain:"webahmet-465fb.firebaseapp.com",projectId:"webahmet-465fb",storageBucket:"webahmet-465fb.firebasestorage.app",messagingSenderId:"772384418121",appId:"1:772384418121:web:025ae22744d54ff26c9298",measurementId:"G-87XQE8WLQ8"};
