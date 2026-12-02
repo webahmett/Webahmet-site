@@ -53,6 +53,9 @@ nav{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-con
 .hero p{max-width:650px;margin:0 auto 28px;color:#c0cde2;font-size:17px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:13px 22px;background:linear-gradient(100deg,var(--blue),#00cfe8);color:#fff;font-weight:800;cursor:pointer;transition:.2s}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.hero-actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px}.hero-actions .btn{min-width:170px}
+.navlinks a[aria-current="page"]{color:var(--cyan);font-weight:800}
+@media(max-width:700px){.hero-actions{gap:9px;margin-top:20px}.hero-actions .btn{min-width:0;flex:1;padding:12px 14px;font-size:13px}}
 .btn.secondary{background:#172744;border:1px solid #355078}
 section{padding:82px 8%;scroll-margin-top:75px}
 .section-head{text-align:center;margin:0 auto 38px;max-width:700px}
@@ -154,15 +157,15 @@ footer{padding:18px 12px}
 <body>
 <nav>
 <a class="logo" href="#anasayfa">WEB<span>AHMET.</span></a>
-<div class="navlinks">
-<a href="./">Ana Sayfa</a><a href="magaza.html">Mağaza</a><a href="magaza.html?sepet=1">Sepet</a></div>
+<div class="navlinks" aria-label="Ana menü">
+<a href="./" aria-current="page">Ana Sayfa</a><a href="magaza.html">Mağaza</a><a href="magaza.html?sepet=1">Sepet</a></div>
 </nav>
 <header class="hero" id="anasayfa">
 <div class="hero-content">
 <div class="eyebrow">YENİ NESİL DİJİTAL DENEYİM</div>
 <h1>WEB AHMET</h1>
 <p>Fikirlerini dijital dünyaya taşı. Modern tasarım, güçlü teknoloji ve sana özel web çözümleriyle markanı bir adım öne çıkar.</p>
-
+<div class="hero-actions"><a class="btn" href="magaza.html">Mağazayı Keşfet <span aria-hidden="true">→</span></a><a class="btn secondary" href="#hizmetler">Hizmetleri İncele</a></div>
 </div>
 </header>
 <section id="hakkimda">
