@@ -6,15 +6,12 @@
  const style=document.createElement('style');style.textContent=`
  .wa-music-control{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #347cff;border-radius:22px;padding:8px 12px;background:#12213a;color:#fff;font:700 12px Arial,sans-serif;white-space:nowrap;cursor:pointer}
  .navlinks .wa-music-control{margin-left:2px}
- .mobile-nav .wa-music-control{width:100%;height:100%;min-width:0;padding:5px 1px;border:0;border-radius:8px;background:transparent;box-shadow:none;display:flex;flex-direction:column;font-size:10px}
- .mobile-nav .wa-music-control .wa-music-icon{font-size:18px;line-height:1.2}
  @media(max-width:700px){.navlinks .wa-music-control{display:none}}
- @media(min-width:701px){.mobile-nav .wa-music-control{display:none}}
  `;document.head.appendChild(style);
  const buttons=[];
  function makeButton(mobile=false){const b=document.createElement('button');b.type='button';b.className='wa-music-control';b.setAttribute('aria-label','Arka plan müziğini aç veya kapat');if(mobile)b.innerHTML='<span class="wa-music-icon">🎵</span><span class="wa-music-label">Müzik</span>';buttons.push(b);return b;}
- const desktop=document.querySelector('.navlinks'),mobile=document.querySelector('.mobile-nav');
- if(desktop)desktop.appendChild(makeButton(false));if(mobile)mobile.appendChild(makeButton(true));
+ const desktop=document.querySelector('.navlinks');
+ if(desktop)desktop.appendChild(makeButton(false));
  const category=document.getElementById('musicCategoryToggle');
  if(category)buttons.push(category);
  const saved=Number(localStorage.getItem(KEY));
