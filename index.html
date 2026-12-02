@@ -136,14 +136,15 @@ footer{padding:18px 12px}
 #takip .step::after{content:attr(data-detail);position:absolute;z-index:5;left:50%;bottom:calc(100% - 2px);transform:translate(-50%,6px);width:min(220px,70vw);padding:10px 12px;border:1px solid #3c567b;border-radius:10px;background:#101d31;color:#fff;font-size:12px;font-weight:500;line-height:1.45;text-align:center;box-shadow:0 8px 24px #0005;opacity:0;visibility:hidden;pointer-events:none;transition:.18s}
 #takip .step:hover::after,#takip .step:focus::after{opacity:1;visibility:visible;transform:translate(-50%,0)}
 @media(max-width:700px){#takip .step::after{bottom:auto;top:calc(100% - 2px)}#takip .step-hint{font-size:9px}}
+
+@media(max-width:700px){.mobile-nav{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 <nav>
 <a class="logo" href="#anasayfa">WEB<span>AHMET.</span></a>
 <div class="navlinks">
-<a href="#anasayfa">Ana Sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#hizmetler">Hizmetler</a><a href="#iletisim">İletişim</a><a href="magaza.html">Mağaza</a>
-<a href="#takip">Sipariş Süreci</a></div>
+<a href="./">Ana Sayfa</a><a href="magaza.html">Mağaza</a><a href="magaza.html#sepet">Sepet</a></div>
 </nav>
 <header class="hero" id="anasayfa">
 <div class="hero-content">
@@ -186,7 +187,7 @@ footer{padding:18px 12px}
 <div class="contactbox"><h3>WebAhmet ile iletişime geç</h3><p>Soruların ve proje taleplerin için Instagram üzerinden mesaj gönderebilirsin.</p><a class="btn" href="https://ig.me/m/webahmett" target="_blank" rel="noopener">Instagram'dan Mesaj Gönder ↗</a><br><a class="social" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">◎ @webahmett</a></div>
 </section>
 <footer>© 2026 WEB AHMET. Tüm hakları saklıdır.</footer>
-<div class="mobile-nav"><a href="#anasayfa"><b>⌂</b>Ana Sayfa</a><a href="#hizmetler"><b>✦</b>Hizmetler</a><a href="#takip"><b>✉</b>Sipariş</a><a href="magaza.html"><b>🛍️</b>Mağaza</a></div>
+<div class="mobile-nav"><a href="./"><b>⌂</b>Ana Sayfa</a><a href="magaza.html"><b>▦</b>Mağaza</a><a href="magaza.html#sepet"><b>🛒</b>Sepet</a></div>
 
 
 
