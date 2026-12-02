@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090d18">
+<meta name="description" content="Emir'in kişisel dijital alanı. Kendini, fikirlerini ve çalışmalarını tek yerde keşfet.">
+<title>Emir — Kişisel Dijital Alan</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2c;--muted:#a7b2c8;--text:#f4f7ff;--blue:#6d8cff;--cyan:#59d7ed;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 5%,rgba(75,103,210,.2),transparent 35%),radial-gradient(ellipse at 5% 55%,rgba(39,177,199,.1),transparent 30%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}.nav{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}.brand{font-weight:850;letter-spacing:.12em;font-size:1.05rem}.brand span{color:var(--cyan)}.links{display:flex;gap:30px;color:#c3cce0;font-size:.92rem}.links a:hover{color:white}.menu{display:none;background:none;color:white;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:1.1rem}.hero{min-height:650px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:45px;padding:80px 0 95px}.eyebrow{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(89,215,237,.28);background:rgba(89,215,237,.07);color:#9deaf5;padding:7px 13px;border-radius:99px;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 15px var(--cyan)}h1{font-size:clamp(3.2rem,7vw,6.4rem);line-height:.99;letter-spacing:-.065em;margin:25px 0 24px;font-weight:850}h1 em{font-style:normal;background:linear-gradient(100deg,#8ea7ff,#62e0ed);-webkit-background-clip:text;background-clip:text;color:transparent}.lead{font-size:1.12rem;color:var(--muted);max-width:570px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:32px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 20px;border-radius:13px;font-weight:700;border:1px solid var(--line);transition:.25s}.btn.primary{background:linear-gradient(110deg,#6686ff,#4fc9dc);color:#07101e;border:0;box-shadow:0 12px 35px rgba(81,139,255,.22)}.btn:hover{transform:translateY(-3px)}.visual{position:relative;min-height:410px;display:grid;place-items:center}.orb{width:min(340px,75vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b9d5ff 0,#7398ff 14%,#394b9e 42%,#172345 68%,transparent 70%);filter:drop-shadow(0 0 70px rgba(92,133,255,.28));animation:float 7s ease-in-out infinite;position:relative}.orb:before,.orb:after{content:"";position:absolute;inset:-28px;border:1px solid rgba(127,177,255,.27);border-radius:50%;transform:rotate(-24deg) scaleY(.38)}.orb:after{inset:-55px;transform:rotate(35deg) scaleY(.32);border-color:rgba(89,215,237,.25)}.orbit-tag{position:absolute;background:rgba(18,28,48,.88);border:1px solid var(--line);backdrop-filter:blur(12px);padding:12px 16px;border-radius:14px;color:#dce7ff;font-size:.88rem;box-shadow:0 14px 35px #0005}.tag-a{top:13%;right:0}.tag-b{bottom:13%;left:0}@keyframes float{50%{transform:translateY(-14px) rotate(5deg)}}section{padding:78px 0}.section-head{max-width:650px;margin-bottom:32px}.kicker{color:var(--cyan);font-size:.78rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase}.section-head h2{font-size:clamp(2rem,4vw,3.2rem);letter-spacing:-.045em;line-height:1.1;margin:12px 0}.section-head p{color:var(--muted);margin:0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,rgba(24,37,62,.86),rgba(14,21,36,.92));border:1px solid var(--line);border-radius:20px;padding:25px;min-height:210px;transition:.25s}.card:hover{transform:translateY(-6px);border-color:rgba(105,151,255,.5);box-shadow:0 18px 45px #0003}.icon{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:rgba(103,140,255,.14);color:#9eb5ff;font-size:1.25rem;margin-bottom:20px}.card h3{margin:0 0 8px;font-size:1.12rem}.card p{color:var(--muted);font-size:.94rem;margin:0}.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:center}.about-panel{border:1px solid var(--line);border-radius:24px;padding:28px;background:linear-gradient(145deg,#172543,#101827);min-height:260px;display:flex;flex-direction:column;justify-content:space-between}.monogram{font-size:5rem;font-weight:900;letter-spacing:-.1em;line-height:1;background:linear-gradient(130deg,#b5c7ff,#56d6e6);-webkit-background-clip:text;background-clip:text;color:transparent}.about-copy h2{font-size:clamp(2rem,4vw,3rem);line-height:1.1;letter-spacing:-.05em;margin:10px 0 18px}.about-copy p{color:var(--muted)}.contact{border:1px solid rgba(107,146,255,.24);background:linear-gradient(110deg,rgba(69,94,170,.2),rgba(42,153,170,.12));border-radius:26px;padding:42px;display:flex;align-items:center;justify-content:space-between;gap:25px}.contact h2{font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-.05em;line-height:1.1;margin:8px 0}.contact p{color:var(--muted);margin:0}.footer{padding:28px 0 35px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:15px;color:#8491aa;font-size:.84rem}.footer a{color:#aabfff}.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}.reveal.visible{opacity:1;transform:none}
+@media(max-width:760px){.wrap{width:min(100% - 30px,560px)}.nav{height:70px}.menu{display:block}.links{display:none;position:absolute;z-index:5;top:70px;left:15px;right:15px;padding:18px;background:#111a2c;border:1px solid var(--line);border-radius:16px;flex-direction:column;gap:14px}.links.open{display:flex}.hero{grid-template-columns:1fr;padding:65px 0 55px;gap:10px;min-height:unset}.hero-copy{text-align:center}.hero-copy .lead{margin-inline:auto}.hero-copy .actions{justify-content:center}.visual{min-height:330px}.orb{width:245px}.tag-a{right:2%}.tag-b{left:2%}section{padding:58px 0}.grid{grid-template-columns:1fr}.card{min-height:unset}.about{grid-template-columns:1fr;gap:25px}.about-panel{min-height:200px}.contact{padding:27px;align-items:flex-start;flex-direction:column}.footer{flex-direction:column;align-items:flex-start}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="wrap nav">
+<a class="brand" href="#top" aria-label="Emir ana sayfa">EMİR<span>.</span></a>
+<nav class="links" id="navLinks" aria-label="Ana menü"><a href="#hakkimda">Hakkımda</a><a href="#alanlar">Alanlar</a><a href="#iletisim">İletişim</a></nav>
+<button class="menu" id="menuBtn" aria-label="Menüyü aç" aria-expanded="false">☰</button>
+</header>
+<main id="top">
+<div class="wrap hero">
+<div class="hero-copy">
+<div class="eyebrow"><span class="dot"></span> Kişisel dijital alan</div>
+<h1>Kendine ait<br>bir <em>dünya.</em></h1>
+<p class="lead">Fikirlerin, hedeflerin ve yaptıkların için dijital bir başlangıç noktası. Burası Emir'in dünyasına açılan kapı.</p>
+<div class="actions"><a class="btn primary" href="#hakkimda">Keşfet <span aria-hidden="true">↗</span></a><a class="btn" href="#alanlar">Daha fazlası <span aria-hidden="true">↓</span></a></div>
+</div>
+<div class="visual" aria-label="Soyut mavi ve turkuaz küre görseli"><div class="orb"></div><div class="orbit-tag tag-a">✦ Yeni fikirler</div><div class="orbit-tag tag-b">◈ Kişisel alan</div></div>
+</div>
+<section id="hakkimda">
+<div class="wrap about reveal">
+<div class="about-panel"><div class="kicker">Tanışalım</div><div class="monogram">E.</div><div style="color:#aab8d2">EMİR · KİŞİSEL WEB ALANI</div></div>
+<div class="about-copy"><div class="kicker">Hakkımda</div><h2>Her şey bir fikirle başlar.</h2><p>Bu alan Emir'i tanımak, ilgi alanlarını paylaşmak ve zaman içinde ortaya çıkan çalışmaları bir araya getirmek için hazırlandı. Kişisel hikâye, biyografi ve özel içerikler dilediğinde buraya eklenebilir.</p><a class="btn" href="#iletisim">Bağlantıda kal <span aria-hidden="true">→</span></a></div>
+</div>
+</section>
+<section id="alanlar">
+<div class="wrap">
+<div class="section-head reveal"><div class="kicker">Dijital vitrin</div><h2>Burada neler bulacaksın?</h2><p>Bu alan, zamanla Emir'in kişisel dünyasına göre şekillenecek şekilde tasarlandı.</p></div>
+<div class="grid">
+<article class="card reveal"><div class="icon">✧</div><h3>Kişisel hikâye</h3><p>Kendini, hedeflerini ve seni sen yapan detayları paylaşabileceğin alan.</p></article>
+<article class="card reveal"><div class="icon">▧</div><h3>Çalışmalar</h3><p>Projelerini, üretimlerini ve öne çıkarmak istediğin işleri sergileyebileceğin bölüm.</p></article>
+<article class="card reveal"><div class="icon">◎</div><h3>İletişim</h3><p>Sosyal medya ve tercih ettiğin iletişim kanallarını tek yerde buluşturabileceğin alan.</p></article>
+</div>
+</div>
+</section>
+<section id="iletisim">
+<div class="wrap contact reveal"><div><div class="kicker">Bir sonraki adım</div><h2>Bu alan senin hikâyen.</h2><p>İçeriklerin ve bağlantıların eklendikçe kişisel siten tamamlanacak.</p></div><a class="btn primary" href="#top">Başa dön ↑</a></div>
+</section>
+</main>
+<footer class="wrap footer"><span>© <span id="year"></span> Emir. Tüm hakları saklıdır.</span><span>WebAhmet tarafından oluşturuldu · <a href="https://webahmett.github.io/Webahmet-site/" target="_blank" rel="noopener">WebAhmet</a></span></footer>
+<script>
+const menuBtn=document.getElementById('menuBtn'),navLinks=document.getElementById('navLinks');
+menuBtn.addEventListener('click',()=>{const open=navLinks.classList.toggle('open');menuBtn.setAttribute('aria-expanded',String(open));menuBtn.textContent=open?'✕':'☰'});
+navLinks.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{navLinks.classList.remove('open');menuBtn.setAttribute('aria-expanded','false');menuBtn.textContent='☰'}));
+document.getElementById('year').textContent=new Date().getFullYear();
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
+</script>
+</body>
+</html>
