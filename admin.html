@@ -38,7 +38,7 @@ $("projectsBody").innerHTML=projects.length?projects.map(p=>'<tr><td>'+esc(p.tit
 function stop(){unsub.forEach(fn=>fn());unsub=[]}
 function listen(){
 stop();
-unsub.push(db.collection("orders").orderBy("createdAt","desc").onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()}));orders.forEach(o=>{const key=(o.email||o.contact||o.name||o.id).toLocaleLowerCase("tr").replace(/[^a-z0-9@._-]/g,"_");db.collection("customers").doc(key).set({name:o.name||"",contact:o.contact||"",email:o.email||"",lastOrderAt:o.createdAt||firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});});render()},e=>toast("Siparişler okunamadı: "+e.message)));
+unsub.push(db.collection("orders").onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>{const av=a.createdAt&&a.createdAt.toMillis?a.createdAt.toMillis():0,bv=b.createdAt&&b.createdAt.toMillis?b.createdAt.toMillis():0;return bv-av});orders.forEach(o=>{const key=(o.email||o.contact||o.name||o.id).toLocaleLowerCase("tr").replace(/[^a-z0-9@._-]/g,"_");db.collection("customers").doc(key).set({name:o.name||"",contact:o.contact||"",email:o.email||"",lastOrderAt:o.createdAt||firebase.firestore.FieldValue.serverTimestamp()},{merge:true}).catch(()=>{});});render()},e=>{orders=[];render();toast("Siparişler okunamadı: "+e.code+" · "+e.message)}));
 unsub.push(db.collection("customers").onSnapshot(s=>{customers=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>toast("Müşteriler okunamadı: "+e.message)));
 unsub.push(db.collection("projects").onSnapshot(s=>{projects=s.docs.map(d=>({id:d.id,...d.data()}));render()},e=>toast("Projeler okunamadı: "+e.message)));
 }
