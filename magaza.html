@@ -46,20 +46,21 @@ main{max-width:1180px;padding:22px 4%}
 @media(max-width:650px){.shop-tools{grid-template-columns:1fr auto}.shop-cart{padding:0 12px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:112px}.info{padding:11px}.info h2{font-size:14px}.price{font-size:21px}.header-cart{padding:8px}.intro{padding-top:10px}}
 
 .category-heading{margin:26px 0 12px}.category-heading h2{font-size:21px;color:#202b3d;margin:0 0 4px}.category-heading p{margin:0;color:#778194;font-size:13px}
-.category-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0 25px;padding:0;overflow:visible}
+.category-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:14px 0 25px;padding:0;overflow:visible}
 .category-tabs button{min-height:112px;display:flex;align-items:center;gap:12px;text-align:left;white-space:normal;border:1px solid #e5e8ef;background:#fff;border-radius:14px;padding:17px;color:#253249;box-shadow:0 3px 12px #19253b08;transition:.18s}
 .category-tabs button:hover{border-color:#8bb6ff;transform:translateY(-2px);box-shadow:0 8px 20px #19253b10}
 .category-tabs button.active{background:#f1f6ff;border-color:#8bb6ff;color:#205bc4}
 .category-tabs button>span:nth-child(2){display:grid;gap:5px;flex:1}.category-tabs strong{font-size:14px}.category-tabs small{font-size:11px;color:#7a8494;font-weight:500}.category-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8f1ff;font-size:22px;flex:none}.category-arrow{font-size:24px;color:#347cff}
 .category-back{border:0;background:transparent;color:#205bc4;font-weight:800;padding:9px 0;margin:4px 0 14px;cursor:pointer;font-size:13px}
 #urunler{margin-top:8px}section[data-category]{margin-top:18px!important}
-@media(max-width:700px){.category-tabs{grid-template-columns:1fr;gap:9px;margin-top:12px}.category-tabs button{min-height:78px;padding:12px 14px}.category-icon{width:40px;height:40px}.category-heading{margin-top:20px}.intro{padding-bottom:8px}}
+@media(max-width:700px){.category-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.category-tabs button{min-height:78px;padding:12px 14px}.category-icon{width:40px;height:40px}.category-heading{margin-top:20px}.intro{padding-bottom:8px}}
 </style></head><body>
 <header><a class="logo" href="./">WEB<span>AHMET.</span></a><div class="right"><a href="hesabim.html">Hesabım</a><a class="header-cart" href="sepet.html">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></div></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
 <div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="location.href='sepet.html'">Sepete Git 🛒</button></div>
 <div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>Aradığın hizmeti seçerek ürünleri kolayca incele.</p></div>
 <div class="category-tabs" id="categoryTabs" aria-label="Mağaza kategorileri">
+<button type="button" data-filter="tumu"><span class="category-icon">🛍️</span><span><strong>Tüm Paketler</strong><small>Bütün ürünleri tek ekranda gör</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="paket"><span class="category-icon">🌐</span><span><strong>Web Sitesi Paketleri</strong><small>Yeni web siteni oluştur</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="ek"><span class="category-icon">🧩</span><span><strong>Ek Hizmetler</strong><small>Mevcut sitene özellik ekle</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="bakim"><span class="category-icon">🛠️</span><span><strong>Aylık Bakım</strong><small>Siten güncel ve bakımlı kalsın</small></span><span class="category-arrow">›</span></button>
@@ -105,7 +106,7 @@ function add(name,price,type){cart.push({name,price,type});saveCart();updateCart
 let activeCategory='';
 function filterShop(){
  const q=(document.getElementById('shopSearch')?.value||'').toLocaleLowerCase('tr-TR').trim();
- const searching=!!q,showAll=searching,mainGrid=document.getElementById('urunler');
+ const searching=!!q,showAll=searching||activeCategory==='tumu',mainGrid=document.getElementById('urunler');
  const heading=document.getElementById('categoryHeading'),tabs=document.getElementById('categoryTabs'),back=document.getElementById('categoryBack');
  if(heading)heading.style.display=(!activeCategory&&!searching)?'block':'none';
  if(tabs)tabs.style.display=(!activeCategory&&!searching)?'grid':'none';
