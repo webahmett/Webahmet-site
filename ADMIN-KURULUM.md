@@ -11,8 +11,8 @@ Firebase projesi: webahmet-465fb
 3. Authentication → Settings → Authorized domains bölümünde **webahmett.github.io** alan adının bulunduğunu doğrula.
 4. Firestore Database oluştur.
 5. Depodaki `firestore.rules` dosyasını Firestore → Rules alanına yapıştırıp **Publish** yap.
-6. `admin.html` sayfasında kendi Google hesabınla giriş yap ve panelde görünen UID'yi kopyala.
-7. GitHub'daki `firestore.rules` içinde `ADMIN_UID_BURAYA` metnini bu UID ile değiştir. Güncel kuralları Firebase Console → Firestore → Rules alanına tekrar yapıştırıp **Publish** yap.
+6. GitHub deposundaki güncel `firestore.rules` dosyasının tamamını Firebase Console → Firestore Database → Rules alanına yapıştırıp **Publish** yap.
+7. Yönetici erişimi yalnızca doğrulanmış `webahmett@gmail.com` Google hesabına verilir. Yönetici paneline bu hesapla giriş yap.
 
 ## Kullanım
 - Misafir sipariş akışı korunmuştur.
