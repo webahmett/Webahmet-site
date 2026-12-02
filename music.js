@@ -1,14 +1,26 @@
-(()=>{
- const KEY='webahmetMusicTime',PLAY='webahmetMusicPlaying';
- if(document.getElementById('webahmetSharedMusic'))return;
- const audio=document.createElement('audio');audio.id='webahmetSharedMusic';audio.loop=true;audio.preload='auto';audio.autoplay=true;audio.controls=false;audio.setAttribute('playsinline','');
- audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';audio.volume=.35;document.body.appendChild(audio);
+(()=> {
+ const KEY='webahmetMusicTime', UNLOCK='webahmetMusicUnlocked';
+ if(document.getElementById('webahmetSharedMusic')) return;
+ const audio=document.createElement('audio');
+ audio.id='webahmetSharedMusic'; audio.loop=true; audio.preload='auto';
+ audio.autoplay=true; audio.controls=false; audio.playsInline=true;
+ audio.setAttribute('playsinline','');
+ audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
+ audio.volume=0.32; audio.muted=true; audio.style.display='none';
+ document.body.appendChild(audio);
  const saved=Number(localStorage.getItem(KEY));
- audio.addEventListener('loadedmetadata',()=>{try{if(Number.isFinite(saved)&&saved>0)audio.currentTime=saved}catch(e){}},{once:true});
- audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.currentTime))localStorage.setItem(KEY,String(audio.currentTime))});
- const start=()=>{if(audio.paused)audio.play().then(()=>localStorage.setItem(PLAY,'1')).catch(()=>{});};
- start();
- // Audible autoplay is restricted by browsers until the visitor interacts.
- ['pointerdown','touchstart','click','keydown'].forEach(event=>document.addEventListener(event,start,{once:true,passive:true}));
- window.addEventListener('pagehide',()=>localStorage.setItem(KEY,String(audio.currentTime||12)));\n document.addEventListener('visibilitychange',()=>{if(!document.hidden)start();});\n window.addEventListener('pageshow',start);
+ const wasUnlocked=sessionStorage.getItem(UNLOCK)==='1';
+ let started=false;
+ const restore=()=>{if(Number.isFinite(saved)&&saved>0){try{audio.currentTime=saved;}catch(e){}}};
+ audio.addEventListener('loadedmetadata',restore,{once:true});
+ audio.addEventListener('timeupdate',()=>{if(Number.isFinite(audio.currentTime)&&audio.currentTime>0)localStorage.setItem(KEY,String(audio.currentTime));});
+ audio.addEventListener('error',()=>console.warn('WebAhmet müzik dosyası yüklenemedi. Kaynak adresini kontrol edin.'));
+ const play=()=>{const p=audio.play();if(p&&typeof p.catch==='function')p.catch(()=>{});return p;};
+ const unlock=()=>{if(started)return;started=true;sessionStorage.setItem(UNLOCK,'1');audio.muted=false;audio.volume=0.32;play();};
+ // Muted autoplay starts silently; the first visitor interaction enables sound.
+ if(wasUnlocked){audio.muted=false;play();}else{play();}
+ ['pointerdown','touchstart','click','keydown'].forEach(type=>document.addEventListener(type,unlock,{capture:true,once:true,passive:true}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(sessionStorage.getItem(UNLOCK)==='1')audio.muted=false;play();}else if(Number.isFinite(audio.currentTime))localStorage.setItem(KEY,String(audio.currentTime));});
+ window.addEventListener('pageshow',()=>{if(sessionStorage.getItem(UNLOCK)==='1')audio.muted=false;play();});
+ window.addEventListener('pagehide',()=>{if(Number.isFinite(audio.currentTime))localStorage.setItem(KEY,String(audio.currentTime));});
 })();
