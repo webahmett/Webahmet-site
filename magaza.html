@@ -46,7 +46,7 @@ main{max-width:1180px;padding:22px 4%}
 @media(max-width:650px){.shop-tools{grid-template-columns:1fr auto}.shop-cart{padding:0 12px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:112px}.info{padding:11px}.info h2{font-size:14px}.price{font-size:21px}.header-cart{padding:8px}.intro{padding-top:10px}}
 
 .category-heading{margin:26px 0 12px}.category-heading h2{font-size:21px;color:#202b3d;margin:0 0 4px}.category-heading p{margin:0;color:#778194;font-size:13px}
-.category-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin:14px 0 25px;padding:0;overflow:visible}
+.category-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:14px 0 25px;padding:0;overflow:visible}
 .category-tabs button{min-height:112px;display:flex;align-items:center;gap:12px;text-align:left;white-space:normal;border:1px solid #e5e8ef;background:#fff;border-radius:14px;padding:17px;color:#253249;box-shadow:0 3px 12px #19253b08;transition:.18s}
 .category-tabs button:hover{border-color:#8bb6ff;transform:translateY(-2px);box-shadow:0 8px 20px #19253b10}
 .category-tabs button.active{background:#f1f6ff;border-color:#8bb6ff;color:#205bc4}
@@ -55,14 +55,15 @@ main{max-width:1180px;padding:22px 4%}
 #urunler{margin-top:8px}section[data-category]{margin-top:18px!important}
 @media(max-width:700px){.category-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.category-tabs button{min-height:78px;padding:12px 14px}.category-icon{width:40px;height:40px}.category-heading{margin-top:20px}.intro{padding-bottom:8px}}
 </style></head><body>
-<header><a class="logo" href="./">WEB<span>AHMET.</span></a><div class="right"><a href="hesabim.html">Hesabım</a><a class="header-cart" href="sepet.html">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></div></header>
+<header><a class="logo" href="./">WEB<span>AHMET.</span></a><div class="right"><a href="hesabim.html">Hesabım</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></div></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
-<div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="location.href='sepet.html'">Sepete Git 🛒</button></div>
+<div class="shop-tools"><input class="shop-search" id="shopSearch" type="search" placeholder="Paket veya hizmet ara..." aria-label="Mağazada ara"><button class="shop-cart" onclick="checkout()">Sepetim <span class="cart-count" id="cartCount">0</span> 🛒</button></div>
 <div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>Aradığın hizmeti seçerek ürünleri kolayca incele.</p></div>
 <div class="category-tabs" id="categoryTabs" aria-label="Mağaza kategorileri">
 <button type="button" data-filter="tumu"><span class="category-icon">🛍️</span><span><strong>Tüm Paketler</strong><small>Bütün ürünleri tek ekranda gör</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="paket"><span class="category-icon">🌐</span><span><strong>Web Sitesi Paketleri</strong><small>Yeni web siteni oluştur</small></span><span class="category-arrow">›</span></button>
 <button type="button" data-filter="ek"><span class="category-icon">🧩</span><span><strong>Ek Hizmetler</strong><small>Mevcut sitene özellik ekle</small></span><span class="category-arrow">›</span></button>
+<button type="button" data-filter="music" id="musicCategoryToggle"><span class="category-icon">🎵</span><span><strong>Müziği Aç</strong><small>Arka plan müziğini başlat veya durdur</small></span><span class="category-arrow">♪</span></button>
 <button type="button" data-filter="bakim"><span class="category-icon">🛠️</span><span><strong>Aylık Bakım</strong><small>Siten güncel ve bakımlı kalsın</small></span><span class="category-arrow">›</span></button>
 </div>
 <button type="button" id="categoryBack" class="category-back" hidden>← Tüm kategoriler</button>
@@ -98,7 +99,7 @@ main{max-width:1180px;padding:22px 4%}
 <p class="note">Aylık pakette site güncellemeleri paket kapsamında ücretsizdir. Tek seferlik pakette sonraki güncellemeler ayrıca ücretlendirilir. Ödeme, web sitesi teslim edildikten sonra havale/EFT ile alınır.</p>
 <div class="cart" id="sepet" style="display:none!important"><h2>Sepetim</h2><div id="items"><div class="empty">Henüz paket seçmedin.</div></div><div class="total"><span id="sumLabel">Toplam</span><span id="sum">0 TL</span></div><button class="checkout" onclick="checkout()">Sipariş Formuna Geç →</button></div>
 <section class="order-panel" id="orderPanel" style="display:none"><h2>Sipariş bilgileri</h2><p class="note">Web siten hazırlandıktan ve teslim edildikten sonra havale/EFT ile ödeme yaparsın. Siparişin burada kayıt altına alınır.</p><div id="orderSummary" class="order-summary"></div><div id="customerAuthBox" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b172b"><span id="customerAuthStatus" style="color:var(--muted);font-size:12px">Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.</span><button type="button" id="customerLoginBtn" class="checkout" style="width:auto;padding:10px 14px">Google ile giriş yap</button><a href="hesabim.html" style="color:var(--cyan);font-size:13px">Siparişlerimi takip et ↗</a></div><form id="webahmetOrderForm"><div class="order-fields"><label>Ad soyad *<input name="name" required maxlength="90" autocomplete="name" placeholder="Adın ve soyadın"></label><label>Telefon *<input name="contact" required minlength="7" maxlength="30" autocomplete="tel" placeholder="05xx xxx xx xx" title="En az 7 karakter girin."></label><label>E-posta<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="ornek@mail.com"></label><label class="wide">Web sitesi isteğin *<textarea name="request" required maxlength="4000" rows="5" placeholder="Nasıl bir web sitesi istiyorsun? İstediğin özellikleri anlat."></textarea></label></div><label class="consent"><input type="checkbox" name="consent" required> Siparişimin oluşturulması için paylaştığım bilgilerin kullanılmasını kabul ediyorum.</label><button class="checkout" type="submit" id="sendOrderBtn">Siparişi Gönder</button><p id="orderNotice" class="note" role="status">Sipariş sistemi hazırlanıyor.</p></form></section></main>
-<nav class="bottom"><a href="./"><b>⌂</b>Ana Sayfa</a><a href="#urunler"><b>▦</b>Mağaza</a><a href="sepet.html"><b>🛒</b>Sepete Git</a></nav>
+<nav class="bottom"><a href="./"><b>⌂</b>Ana Sayfa</a><a href="#categoryTabs"><b>▦</b>Kategoriler</a><a href="#sepet" onclick="checkout();return false;"><b>🛒</b>Sepetim</a></nav>
 <script>let cart=[];try{cart=JSON.parse(localStorage.getItem('webahmet_cart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
 function saveCart(){try{localStorage.setItem('webahmet_cart',JSON.stringify(cart));}catch(e){}}
 function updateCartCount(){const n=cart.length;document.querySelectorAll('#cartCount').forEach(x=>x.textContent=n);const b=document.querySelector('.bottom a:last-child');if(b)b.innerHTML='<b>🛒</b>Sepete Git'+(n?' ('+n+')':'');}
@@ -121,6 +122,7 @@ function filterShop(){
  });
 }
 document.querySelectorAll('.category-tabs button').forEach(btn=>btn.addEventListener('click',()=>{
+ if(btn.dataset.filter==='music'){window.toggleWebAhmetMusic?.();return;}
  activeCategory=btn.dataset.filter||'';
  document.getElementById('shopSearch').value='';
  filterShop();
