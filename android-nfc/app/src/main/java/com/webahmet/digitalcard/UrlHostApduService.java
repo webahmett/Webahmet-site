@@ -11,7 +11,7 @@ public class UrlHostApduService extends HostApduService {
     private static final byte[] CC_FILE_ID = hex("E103");
     private static final byte[] NDEF_FILE_ID = hex("E104");
     private static final byte[] CC_FILE = hex("000F20003B00340406E10400FF00FF");
-    private static final byte[] URL_PREFIX = new byte[] { 0x04 }; // https://
+    private static final byte[] URL_PREFIX = new byte[] { 0x00 }; // no URI abbreviation
     private static final String URL = "https://webahmett.github.io/Webahmet-site/nfc/";
     private byte[] selectedFile = null;
     private byte[] ndefFile;
@@ -20,7 +20,7 @@ public class UrlHostApduService extends HostApduService {
     public void onCreate() {
         super.onCreate();
         try {
-            byte[] urlBytes = URL.substring(8).getBytes(StandardCharsets.UTF_8);
+            byte[] urlBytes = URL.getBytes(StandardCharsets.UTF_8);
             ByteArrayOutputStream payload = new ByteArrayOutputStream();
             payload.write(URL_PREFIX);
             payload.write(urlBytes);
