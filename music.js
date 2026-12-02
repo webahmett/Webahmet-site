@@ -1,44 +1,52 @@
-(()=> {
-  const KEY='webahmetMusicTime', UNLOCK='webahmetMusicUnlocked';
-  if(window.__webAhmetMusicStarted) return;
+(()=>{
+  const KEY='webahmetMusicTime';
+  if(window.__webAhmetMusicStarted)return;
   window.__webAhmetMusicStarted=true;
+
   const audio=document.createElement('audio');
   audio.id='webahmetSharedMusic';
+  audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
   audio.loop=true;
   audio.preload='auto';
   audio.autoplay=true;
   audio.playsInline=true;
   audio.setAttribute('playsinline','');
-  audio.src='https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3';
   audio.volume=0.32;
   audio.muted=true;
-  audio.hidden=true;
+  // Keep the player in the document: the hidden attribute can interfere with
+  // media playback on some mobile browsers.
+  audio.style.cssText='position:fixed;width:1px;height:1px;left:-10px;bottom:-10px;opacity:0;pointer-events:none;';
   document.body.appendChild(audio);
 
-  const readTime=()=>{try{return Number(localStorage.getItem(KEY))||0}catch(e){return 0}};
+  let userInteracted=false;
+  let savedTime=0;
+  try{savedTime=Number(localStorage.getItem(KEY))||0}catch(e){}
   const saveTime=()=>{try{if(Number.isFinite(audio.currentTime)&&audio.currentTime>0)localStorage.setItem(KEY,String(audio.currentTime))}catch(e){}};
-  const unlocked=()=>{try{return sessionStorage.getItem(UNLOCK)==='1'}catch(e){return false}};
-  const markUnlocked=()=>{try{sessionStorage.setItem(UNLOCK,'1')}catch(e){}};
-  const restore=()=>{const t=readTime();if(t>0&&Number.isFinite(audio.duration)&&t<audio.duration-2){try{audio.currentTime=t}catch(e){}}};
-  audio.addEventListener('loadedmetadata',restore,{once:true});
-  audio.addEventListener('timeupdate',saveTime);
-  audio.addEventListener('error',()=>console.warn('WebAhmet müzik kaynağı yüklenemedi.'));
-  const attemptPlay=()=>{const p=audio.play();if(p&&typeof p.catch==='function')p.catch(()=>{});return p};
+  const restoreTime=()=>{if(savedTime>0&&Number.isFinite(audio.duration)&&savedTime<audio.duration-2){try{audio.currentTime=savedTime}catch(e){}}};
+  const play=()=>{
+    const result=audio.play();
+    if(result&&typeof result.catch==='function')result.catch(()=>{});
+  };
 
-  // Tarayıcı sesli otomatik oynatmayı engellerse ilk ekran dokunuşunda ses açılır.
-  if(unlocked()){audio.muted=false;attemptPlay()}else{attemptPlay()}
-  let didUnlock=false;
+  audio.addEventListener('loadedmetadata',restoreTime);
+  audio.addEventListener('timeupdate',saveTime);
+  audio.addEventListener('ended',()=>{if(userInteracted)play()});
+  audio.addEventListener('canplay',()=>{if(userInteracted){audio.muted=false;play()}});
+  audio.addEventListener('error',()=>console.warn('WebAhmet müzik dosyası yüklenemedi:',audio.error?.code));
+
+  // Muted autoplay is allowed by most browsers; sound is enabled on the
+  // first genuine user gesture, where play() is called synchronously.
+  play();
   const unlock=()=>{
-    if(didUnlock)return;
-    didUnlock=true;
-    markUnlocked();
+    if(userInteracted)return;
+    userInteracted=true;
     audio.muted=false;
     audio.volume=0.32;
-    attemptPlay();
+    play();
     ['pointerdown','touchstart','click','keydown'].forEach(type=>document.removeEventListener(type,unlock,true));
   };
   ['pointerdown','touchstart','click','keydown'].forEach(type=>document.addEventListener(type,unlock,{capture:true,passive:true}));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(unlocked())audio.muted=false;attemptPlay()}else saveTime()});
-  window.addEventListener('pageshow',()=>{if(unlocked())audio.muted=false;attemptPlay()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&userInteracted){audio.muted=false;play()}else saveTime()});
+  window.addEventListener('pageshow',()=>{if(userInteracted){audio.muted=false;play()}});
   window.addEventListener('pagehide',saveTime);
 })();
