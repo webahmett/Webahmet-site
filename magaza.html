@@ -166,6 +166,32 @@ main{color:#f4f7ff}.intro h1,.category-heading h2{color:#f4f7ff}
 .package-details ul{margin:0;padding:0 14px 12px 29px;color:#c1d2e8;font-size:11px;line-height:1.6}
 .package-details li{padding:3px 0}
 .package-details[open]{border-color:#4389dc;background:#0d1e37}
+
+/* Trendyol benzeri ürün kartı ve paket detay ekranı */
+.product{cursor:pointer;position:relative;transition:transform .2s,border-color .2s,box-shadow .2s}
+.product:hover,.product:focus-within{transform:translateY(-5px);border-color:#4389dc;box-shadow:0 14px 32px #0007}
+.product .actions{display:none!important}
+.product .package-details{display:none!important}
+.product::after{content:'Paketi İncele  →';display:block;margin:0 14px 14px;padding:10px 12px;text-align:center;border:1px solid #356ca9;border-radius:10px;background:#10284a;color:#9acaff;font-size:12px;font-weight:800}
+.package-modal{display:none;position:fixed;inset:0;z-index:1000;align-items:center;justify-content:center;padding:18px}
+.package-modal.open{display:flex}
+.package-modal-backdrop{position:absolute;inset:0;background:#020817d9;backdrop-filter:blur(7px)}
+.package-modal-card{position:relative;z-index:1;width:min(100%,560px);max-height:min(88vh,800px);overflow:auto;padding:27px;border:1px solid #315784;border-radius:22px;background:linear-gradient(150deg,#142744,#081326);color:#f4f7ff;box-shadow:0 25px 80px #0009}
+.package-modal-close{position:absolute;right:14px;top:12px;width:38px;height:38px;border:1px solid #36577e;border-radius:50%;background:#10284a;color:#fff;font-size:25px;cursor:pointer}
+.package-modal-icon{width:66px;height:66px;display:grid;place-items:center;border-radius:18px;background:#18365f;font-size:34px;margin-bottom:15px}
+.package-modal-kicker{color:#78b8ff;font-size:11px;font-weight:900;letter-spacing:1.4px}
+.package-modal-card h2{font-size:29px;margin:7px 0}
+.package-modal-desc{color:#b6c9e2;line-height:1.6;margin:0 0 17px}
+.package-modal-details{padding:15px 17px;border:1px solid #294365;border-radius:13px;background:#0b1a30;color:#d8e6f8;font-size:13px;line-height:1.7}
+.package-modal-details ul{margin:0;padding-left:19px}.package-modal-details li+li{margin-top:5px}
+.package-modal-pricing{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;margin:18px 0;padding:16px;border:1px solid #315784;border-radius:14px;background:#102443}
+.package-modal-pricing span{color:#b6c9e2;font-size:12px}.package-modal-pricing strong{grid-column:2;grid-row:1/3;color:#83bdff;font-size:28px}.package-modal-pricing small{color:#9db3d1;font-size:12px}
+.package-modal-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.package-modal-options button{min-height:48px;border:1px solid #365d8a;border-radius:11px;background:#10284a;color:#dceaff;font-weight:800;cursor:pointer}
+.package-modal-options button.selected{background:linear-gradient(110deg,#1765c5,#168be8);border-color:#72baff;color:#fff;box-shadow:0 0 0 2px #4b9fff30}
+.package-modal-options button:disabled{opacity:.45;cursor:not-allowed}
+.package-modal-add{width:100%;min-height:52px;border:0;border-radius:12px;background:linear-gradient(100deg,#1765c5,#168be8);color:#fff;font-size:15px;font-weight:900;cursor:pointer}
+@media(max-width:600px){.package-modal{padding:10px;align-items:flex-end}.package-modal-card{width:100%;max-height:90vh;padding:22px 17px;border-radius:20px 20px 14px 14px}.package-modal-card h2{font-size:25px}.package-modal-pricing strong{font-size:24px}}
 </style></head><body>
 <header><a class="logo" href="/Webahmet-site/index.html">WEB<span>AHMET.</span></a><nav class="store-nav" aria-label="Ana menü"><a href="/Webahmet-site/index.html">Ana Sayfa</a><a href="magaza.html" aria-current="page">Mağaza</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></nav><a class="account-link" href="hesabim.html">Hesabım</a></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
@@ -217,6 +243,24 @@ main{color:#f4f7ff}.intro h1,.category-heading h2{color:#f4f7ff}
 <label>Sayfa sayısı<select name="pageCount"><option value="">Henüz belli değil</option><option>Tek sayfa</option><option>2-5 sayfa</option><option>6-10 sayfa</option><option>10+ sayfa</option></select></label>
 <label class="wide">İstenen özellikler<input name="features" maxlength="500" placeholder="Örn. WhatsApp, ürün kataloğu, iletişim formu, üyelik"></label>
 <label class="wide">Örnek site veya ek not<input name="reference" maxlength="500" placeholder="Beğendiğin site bağlantısı veya başka notların (isteğe bağlı)"></label></div><label class="consent"><input type="checkbox" name="consent" required> Siparişimin oluşturulması için paylaştığım bilgilerin kullanılmasını kabul ediyorum.</label><button class="checkout" type="submit" id="sendOrderBtn">Siparişi Gönder</button><p id="orderNotice" class="note" role="status">Sipariş sistemi hazırlanıyor.</p></form></section></main>
+<div class="package-modal" id="packageModal" aria-hidden="true">
+ <div class="package-modal-backdrop" data-close-package></div>
+ <section class="package-modal-card" role="dialog" aria-modal="true" aria-labelledby="packageModalTitle">
+  <button type="button" class="package-modal-close" data-close-package aria-label="Kapat">×</button>
+  <div class="package-modal-icon" id="packageModalIcon">🌐</div>
+  <div class="package-modal-kicker">WEBAHMET • PAKET DETAYI</div>
+  <h2 id="packageModalTitle"></h2>
+  <p class="package-modal-desc" id="packageModalDesc"></p>
+  <div class="package-modal-details" id="packageModalDetails"></div>
+  <div class="package-modal-pricing">
+   <span>Seçtiğin paket</span>
+   <strong id="packageModalPrice">0 TL</strong>
+   <small id="packageModalPeriod"></small>
+  </div>
+  <div class="package-modal-options" id="packageModalOptions"></div>
+  <button type="button" class="package-modal-add" id="packageModalAdd">Sepete Ekle →</button>
+ </section>
+</div>
 <nav class="bottom" aria-label="Alt menü"><a href="/Webahmet-site/index.html"><b>⌂</b><span>Ana Sayfa</span></a><a href="magaza.html" aria-current="page"><b>▦</b><span>Mağaza</span></a><a href="#sepet" onclick="checkout();return false;"><b>🛒</b><span>Sepet</span></a></nav>
 <script>let cart=[];try{cart=JSON.parse(localStorage.getItem('webahmet_cart')||'[]');if(!Array.isArray(cart))cart=[];}catch(e){cart=[];}
 function saveCart(){try{localStorage.setItem('webahmet_cart',JSON.stringify(cart));}catch(e){}}
@@ -251,6 +295,63 @@ document.querySelectorAll('.category-tabs button').forEach(btn=>btn.addEventList
 document.getElementById('categoryBack')?.addEventListener('click',()=>{activeCategory='';document.getElementById('shopSearch').value='';filterShop();});
 document.getElementById('shopSearch')?.addEventListener('input',()=>{activeCategory='';filterShop();});
 filterShop();updateCartCount();function removeItem(i){cart.splice(i,1);saveCart();updateCartCount();render();}function render(){const el=document.getElementById('items');if(!cart.length){el.innerHTML='<div class="empty">Henüz paket seçmedin.</div>';document.getElementById('sum').textContent='0 TL';document.getElementById('sumLabel').textContent='Toplam';return;}el.innerHTML=cart.map((x,i)=>'<div class="cartrow"><span class="cart-product"><b>'+x.name+'</b><small>'+x.type+'</small><strong>'+(x.price?x.price.toLocaleString('tr-TR')+' TL':'Ücretsiz')+'</strong></span><button class="remove-cart-item" onclick="removeItem('+i+')" aria-label="'+x.name+' ürününü sepetten çıkar">✕ Sepetten Çıkar</button></div>').join('');const sum=cart.filter(x=>x.type==='Aylık').reduce((a,x)=>a+x.price,0),once=cart.filter(x=>x.type==='Tek seferlik').reduce((a,x)=>a+x.price,0);document.getElementById('sum').textContent=(sum?sum.toLocaleString('tr-TR')+' TL/ay':'')+(sum&&once?' + ':'')+(once?once.toLocaleString('tr-TR')+' TL tek seferlik':'')||'0 TL';document.getElementById('sumLabel').textContent=sum>0&&once===0?'Aylık toplam':'Toplam';}function checkout(){if(!cart.length){alert('Önce bir paket seç.');return;}const box=document.getElementById('sepet');box.style.display='block';render();box.scrollIntoView({behavior:'smooth',block:'start'});}function proceedToOrder(){if(!cart.length){alert('Önce bir paket seç.');return;}document.getElementById('orderPanel').style.display='block';document.getElementById('orderSummary').innerHTML=cart.map(x=>'<div>'+x.name+' · '+x.type+' · '+(x.price?x.price.toLocaleString('tr-TR')+' TL':'Teklif istenecek')+'</div>').join('');document.getElementById('orderPanel').scrollIntoView({behavior:'smooth',block:'start'});}
+
+const packageModal=document.getElementById('packageModal');
+let selectedPackage=null;
+function openPackage(card){
+ const title=card.querySelector('h2')?.textContent?.trim()||'Paket';
+ const desc=card.querySelector('.desc')?.textContent?.trim()||'';
+ const icon=card.querySelector('.thumb')?.textContent?.trim()||'🌐';
+ const detail=card.querySelector('.package-details ul');
+ const buttons=[...card.querySelectorAll('.actions button')];
+ const choices=buttons.map(btn=>{
+  const match=(btn.getAttribute('onclick')||'').match(/add\('((?:\\'|[^'])*)',\s*(\d+),\s*'([^']+)'\)/);
+  return match?{name:match[1],price:Number(match[2]),type:match[3],label:btn.textContent.trim()}:null;
+ }).filter(Boolean);
+ if(!choices.length)return;
+ selectedPackage={name:choices[0].name,choices,choice:choices[0]};
+ document.getElementById('packageModalIcon').textContent=icon;
+ document.getElementById('packageModalTitle').textContent=title;
+ document.getElementById('packageModalDesc').textContent=desc;
+ const details=document.getElementById('packageModalDetails');
+ if(detail){details.innerHTML='';const ul=document.createElement('ul');[...detail.querySelectorAll('li')].forEach(li=>{const item=document.createElement('li');item.textContent=li.textContent;ul.appendChild(item)});details.appendChild(ul)}
+ else details.textContent=desc;
+ const options=document.getElementById('packageModalOptions');options.innerHTML='';
+ choices.forEach((choice,index)=>{
+  const button=document.createElement('button');button.type='button';button.textContent=choice.label||choice.type;
+  button.classList.toggle('selected',index===0);
+  button.addEventListener('click',()=>selectPackageChoice(index));
+  options.appendChild(button);
+ });
+ updatePackagePrice();
+ packageModal.classList.add('open');packageModal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+}
+function selectPackageChoice(index){
+ if(!selectedPackage)return;
+ selectedPackage.choice=selectedPackage.choices[index];
+ [...document.querySelectorAll('#packageModalOptions button')].forEach((b,i)=>b.classList.toggle('selected',i===index));
+ updatePackagePrice();
+}
+function updatePackagePrice(){
+ if(!selectedPackage)return;
+ const x=selectedPackage.choice;
+ document.getElementById('packageModalPrice').textContent=x.price.toLocaleString('tr-TR')+' TL';
+ document.getElementById('packageModalPeriod').textContent=x.type==='Aylık'?'Her ay yenilenir':x.price===0?'Tek seferlik • Ücretsiz':'Tek seferlik ödeme';
+}
+function closePackage(){packageModal.classList.remove('open');packageModal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+document.querySelectorAll('.product').forEach(card=>{
+ card.setAttribute('tabindex','0');card.setAttribute('role','button');
+ card.setAttribute('aria-label',(card.querySelector('h2')?.textContent||'')+' paketini incele');
+ card.addEventListener('click',event=>{if(event.target.closest('button,a'))return;openPackage(card)});
+ card.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openPackage(card)}});
+});
+packageModal.querySelectorAll('[data-close-package]').forEach(el=>el.addEventListener('click',closePackage));
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&packageModal.classList.contains('open'))closePackage()});
+document.getElementById('packageModalAdd').addEventListener('click',()=>{
+ if(!selectedPackage)return;
+ const x=selectedPackage.choice;add(x.name,x.price,x.type);closePackage();checkout();
+});
+
 if(new URLSearchParams(location.search).get('sepet')==='1')checkout();</script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";import{getFirestore,collection,doc,setDoc,serverTimestamp}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";import{getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
