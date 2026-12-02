@@ -90,7 +90,7 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
 @media(max-width:700px){
  nav{padding:13px 5%}.logo{font-size:21px}.navlinks{display:none}
  section{padding:65px 6%}.hero{min-height:75vh}.hero h1{letter-spacing:-3px}
- body{padding-bottom:72px}.mobile-nav{position:fixed;z-index:40;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(3,1fr);background:#0b1427f5;border-top:1px solid #2b4267;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
+ body{padding-bottom:72px}.mobile-nav{position:fixed;z-index:40;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(2,1fr);background:#0b1427f5;border-top:1px solid #2b4267;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}
  .mobile-nav a{text-align:center;color:#c6d5eb;font-size:11px}.mobile-nav b{display:block;font-size:19px;font-weight:500}
  .music{bottom:84px;right:12px}.tracksteps{gap:4px}.step{font-size:10px}.step-icon{width:35px;height:35px}
  .cartbox,.contactbox,.trackbox{padding:20px}
@@ -101,7 +101,7 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
 <nav>
 <a class="logo" href="#anasayfa">WEB<span>AHMET.</span></a>
 <div class="navlinks">
-<a href="#anasayfa">Ana Sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#hizmetler">Hizmetler</a><a href="magaza.html">Mağaza</a><a href="#sepet">Sepet <span id="navCount">0</span></a><a href="#iletisim">İletişim</a>
+<a href="#anasayfa">Ana Sayfa</a><a href="#hakkimda">Hakkımda</a><a href="#hizmetler">Hizmetler</a><a href="magaza.html">Mağaza</a><a href="#iletisim">İletişim</a>
 </div>
 </nav>
 <header class="hero" id="anasayfa">
@@ -125,51 +125,17 @@ footer{text-align:center;padding:30px 15px;border-top:1px solid var(--line);colo
 <article class="card"><div class="emoji">⚡</div><h3>Dijital Çözümler</h3><p>Projelerine uygun işlevler ve yaratıcı web deneyimleri.</p></article>
 </div>
 </section>
-<section id="magaza">
-<div class="section-head"><h2>WebAhmet <span>Mağaza</span></h2><p>Paketleri ayrı mağaza sayfasında incele, aylık veya tek seferlik ödeme seçeneğini belirle.</p></div>
-<div class="contactbox"><div style="font-size:48px">🛍️</div><h3>Dijital paketlerini keşfet</h3><p>Küçük ürün kartları, paket detayları ve sepet tek bir mağaza sayfasında.</p><a class="btn" href="magaza.html">Mağazaya Git →</a></div>
-</section>
-<section id="sepet">
-<div class="section-head"><h2>Sepet<span>im</span></h2><p>Seçtiğin paketleri buradan kontrol edebilirsin.</p></div>
-<div class="cartbox"><div id="cartItems"><div class="empty">Sepetin şu an boş. Mağazadan bir paket seçebilirsin.</div></div><div class="cart-total"><span>Toplam</span><span id="cartTotal">0 TL</span></div><a class="btn" style="width:100%;text-align:center" href="magaza.html">Mağazadan Sipariş Ver →</a><p class="track-note">Paketini mağazadan seçerek siparişini doğrudan web sitesinden oluşturabilirsin.</p></div>
-</section>
-<section id="takip">
-<div class="section-head"><h2>Sipariş <span>Süreci</span></h2><p>Siparişin hangi aşamalardan geçer?</p></div>
-<div class="trackbox"><div class="tracksteps">
-<div class="step"><div class="step-icon">🛒</div><b>Sipariş alındı</b></div>
-<div class="step"><div class="step-icon">✓</div><b>Onaylandı</b></div>
-<div class="step"><div class="step-icon">⚙️</div><b>Hazırlanıyor</b></div>
-<div class="step"><div class="step-icon">🎉</div><b>Tamamlandı</b></div>
-</div><p class="track-note">Siparişini Instagram üzerinden ilettikten sonra onay ve süreç bilgileri sana DM yoluyla bildirilir. Bu sayfadaki aşamalar süreç bilgilendirmesidir; canlı sipariş takibi için ayrıca sunucu ve yönetim paneli bağlantısı gerekir.</p></div>
-</section>
+
+
+
 <section id="iletisim">
 <div class="section-head"><h2>İleti<span>şim</span></h2><p>Bir projen mi var? Birlikte hayata geçirelim.</p></div>
 <div class="contactbox"><h3>WebAhmet ile iletişime geç</h3><p>Soruların ve proje taleplerin için Instagram üzerinden mesaj gönderebilirsin.</p><a class="btn" href="https://ig.me/m/webahmett" target="_blank" rel="noopener">Instagram'dan Mesaj Gönder ↗</a><br><a class="social" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener">◎ @webahmett</a></div>
 </section>
 <footer>© 2026 WEB AHMET. Tüm hakları saklıdır.</footer>
-<div class="mobile-nav"><a href="#anasayfa"><b>⌂</b>Ana Sayfa</a><a href="magaza.html"><b>▦</b>Mağaza</a><a href="#sepet"><b>🛒</b>Sepet <span id="mobileCount">0</span></a></div>
+<div class="mobile-nav"><a href="#anasayfa"><b>⌂</b>Ana Sayfa</a><a href="magaza.html"><b>▦</b>Mağaza</a></div>
 
-<script>
-let cart=[];
-function addToCart(name,price){cart.push({name,price});renderCart();document.getElementById('sepet').scrollIntoView({behavior:'smooth'});}
-function removeFromCart(index){cart.splice(index,1);renderCart();}
-function renderCart(){
- const list=document.getElementById('cartItems');
- const total=cart.reduce((sum,item)=>sum+item.price,0);
- document.getElementById('cartTotal').textContent=total.toLocaleString('tr-TR')+' TL';
- document.getElementById('navCount').textContent=cart.length;
- document.getElementById('mobileCount').textContent=cart.length;
- if(!cart.length){list.innerHTML='<div class="empty">Sepetin şu an boş. Mağazadan bir paket seçebilirsin.</div>';return;}
- list.innerHTML=cart.map((item,index)=>'<div class="cart-row"><div><b>'+item.name+'</b><div class="muted">'+item.price.toLocaleString('tr-TR')+' TL / ay</div></div><button onclick="removeFromCart('+index+')">Kaldır</button></div>').join('');
-}
-function checkout(){
- if(!cart.length){alert('Önce mağazadan bir paket seç.');return;}
- const total=cart.reduce((sum,item)=>sum+item.price,0);
- const details=cart.map(item=>'• '+item.name+' - '+item.price+' TL/ay').join('\n');
- const message='Merhaba WebAhmet! Sipariş vermek istiyorum:\n'+details+'\nToplam: '+total+' TL/ay';
- window.open('https://ig.me/m/webahmett?text='+encodeURIComponent(message),'_blank','noopener');
-}
-</script>
+
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
