@@ -1,5 +1,6 @@
 (()=>{
   const KEY='webahmetMusicTime';
+  const ENABLE_KEY='webahmetMusicEnabled';
   if(window.__webAhmetMusicStarted)return;
   window.__webAhmetMusicStarted=true;
 
@@ -19,6 +20,8 @@
   document.body.appendChild(audio);
 
   let userInteracted=false;
+  let musicEnabled=true;
+  try{musicEnabled=localStorage.getItem(ENABLE_KEY)!=='false'}catch(e){}
   let savedTime=0;
   try{savedTime=Number(localStorage.getItem(KEY))||0}catch(e){}
   const saveTime=()=>{try{if(Number.isFinite(audio.currentTime)&&audio.currentTime>0)localStorage.setItem(KEY,String(audio.currentTime))}catch(e){}};
@@ -31,22 +34,37 @@
   audio.addEventListener('loadedmetadata',restoreTime);
   audio.addEventListener('timeupdate',saveTime);
   audio.addEventListener('ended',()=>{if(userInteracted)play()});
-  audio.addEventListener('canplay',()=>{if(userInteracted){audio.muted=false;play()}});
+  audio.addEventListener('canplay',()=>{if(userInteracted&&musicEnabled){audio.muted=false;play()}});
   audio.addEventListener('error',()=>console.warn('WebAhmet müzik dosyası yüklenemedi:',audio.error?.code));
 
   // Muted autoplay is allowed by most browsers; sound is enabled on the
   // first genuine user gesture, where play() is called synchronously.
-  play();
+  if(musicEnabled)play();
   const unlock=()=>{
     if(userInteracted)return;
     userInteracted=true;
-    audio.muted=false;
-    audio.volume=0.32;
-    play();
+    if(musicEnabled){audio.muted=false;audio.volume=0.32;play();}
     ['pointerdown','touchstart','click','keydown'].forEach(type=>document.removeEventListener(type,unlock,true));
   };
   ['pointerdown','touchstart','click','keydown'].forEach(type=>document.addEventListener(type,unlock,{capture:true,passive:true}));
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&userInteracted){audio.muted=false;play()}else saveTime()});
-  window.addEventListener('pageshow',()=>{if(userInteracted){audio.muted=false;play()}});
+  const refreshMusicButton=()=>{
+    document.querySelectorAll('[data-filter="music"]').forEach(button=>{
+      const title=button.querySelector('strong'),detail=button.querySelector('small');
+      if(title)title.textContent=musicEnabled?'Müziği Kapat':'Müziği Aç';
+      if(detail)detail.textContent=musicEnabled?'Arka plan müziği açık':'Arka plan müziği kapalı';
+      button.setAttribute('aria-pressed',String(musicEnabled));
+    });
+  };
+  window.toggleWebAhmetMusic=()=>{
+    musicEnabled=!musicEnabled;
+    try{localStorage.setItem(ENABLE_KEY,String(musicEnabled))}catch(e){}
+    if(musicEnabled){audio.muted=false;audio.volume=0.32;userInteracted=true;play()}
+    else{audio.pause();audio.muted=true}
+    refreshMusicButton();
+    return musicEnabled;
+  };
+  refreshMusicButton();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&userInteracted&&musicEnabled){audio.muted=false;play()}else saveTime()});
+  window.addEventListener('pageshow',()=>{if(userInteracted&&musicEnabled){audio.muted=false;play()}});
   window.addEventListener('pagehide',saveTime);
 })();
