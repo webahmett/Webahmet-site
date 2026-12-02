@@ -4,67 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
-<meta name="description" content="Dijital kartvizit ve iletişim bağlantıları.">
-<title>Dijital Kartvizit</title>
+<meta name="description" content="WebAhmet dijital kartvizit: web sitesi, Instagram ve iletişim bilgileri.">
+<title>WebAhmet | Dijital Kartvizit</title>
 <style>
 :root{color-scheme:dark;--bg:#080d18;--panel:#111c30;--line:#263650;--blue:#2787ff;--cyan:#39d9ff;--muted:#9eacc2}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:28px 16px;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 5%,#15376a 0,transparent 38%),radial-gradient(ellipse at 90% 95%,#123b49 0,transparent 34%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#f7f9ff}
-main{width:min(100%,440px);padding:30px 24px 22px;border:1px solid #ffffff17;border-radius:28px;background:linear-gradient(155deg,#14233bdf,#0d1729f2);box-shadow:0 28px 90px #0008;backdrop-filter:blur(18px);text-align:center}
-.mark{width:74px;height:74px;margin:0 auto 18px;display:grid;place-items:center;border-radius:23px;background:linear-gradient(135deg,var(--blue),#00b8d8);font-size:28px;font-weight:900;box-shadow:0 12px 35px #168bff44}
-h1{margin:0;font-size:29px;letter-spacing:-1px} .sub{margin:9px 0 26px;color:var(--muted);font-size:14px}
-.links{display:grid;gap:12px}.link{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:16px;background:#ffffff08;color:#f7f9ff;text-decoration:none;text-align:left;transition:transform .2s,border-color .2s,background .2s}
-.link:hover{transform:translateY(-2px);border-color:#39d9ff88;background:#ffffff10}.ico{width:43px;height:43px;flex:0 0 43px;display:grid;place-items:center;border-radius:13px;background:#2787ff20;color:var(--cyan);font-size:20px}.label{font-weight:700;font-size:15px}.hint{display:block;margin-top:3px;color:var(--muted);font-size:12px}.arrow{margin-left:auto;color:#91a8c8;font-size:20px}
-.iban{width:100%;display:none;cursor:pointer;font:inherit}.notice{min-height:18px;margin:14px 0 0;color:var(--cyan);font-size:12px}
-footer{margin-top:22px;color:#71819b;font-size:11px}
-@media(max-width:380px){main{padding:25px 17px}h1{font-size:25px}}
+*{box-sizing:border-box}body{margin:0;min-height:100svh;padding:24px 15px 40px;display:grid;place-items:center;background:radial-gradient(ellipse at 15% 5%,#15376a 0,transparent 38%),radial-gradient(ellipse at 90% 95%,#123b49 0,transparent 34%),var(--bg);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#f7f9ff}
+main{width:min(100%,460px);padding:27px 22px 22px;border:1px solid #ffffff17;border-radius:28px;background:linear-gradient(155deg,#14233bdf,#0d1729f2);box-shadow:0 28px 90px #0008;backdrop-filter:blur(18px);text-align:center}
+.mark{width:70px;height:70px;margin:0 auto 15px;display:grid;place-items:center;border-radius:22px;background:linear-gradient(135deg,var(--blue),#00b8d8);font-size:25px;font-weight:900;box-shadow:0 12px 35px #168bff44}
+h1{margin:0;font-size:29px;letter-spacing:-1px}.sub{margin:8px 0 22px;color:var(--muted);font-size:14px}
+.links{display:grid;gap:10px}.link{display:flex;align-items:center;gap:13px;padding:14px;border:1px solid var(--line);border-radius:15px;background:#ffffff08;color:#f7f9ff;text-decoration:none;text-align:left;transition:transform .2s,border-color .2s,background .2s;font:inherit;cursor:pointer;width:100%}
+.link:hover{transform:translateY(-2px);border-color:#39d9ff88;background:#ffffff10}.ico{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#2787ff20;color:var(--cyan);font-size:20px}.label{font-weight:750;font-size:14px}.hint{display:block;margin-top:3px;color:var(--muted);font-size:12px}.arrow{margin-left:auto;color:#91a8c8;font-size:20px}
+.qr-panel{margin:19px 0 12px;padding:17px 14px;border:1px solid #2b4770;border-radius:18px;background:#091426}.qr-panel h2{font-size:16px;margin:0 0 5px}.qr-panel p{font-size:12px;color:var(--muted);margin:0 0 13px}.qr-wrap{display:inline-grid;place-items:center;min-width:190px;min-height:190px;padding:10px;border-radius:14px;background:#fff}.qr-wrap canvas,.qr-wrap img{display:block;max-width:100%;height:auto!important}.qr-error{color:#263650;font-size:12px;max-width:190px}
+.notice{min-height:18px;margin:12px 0 0;color:var(--cyan);font-size:12px}
+.nfc-note{margin:13px 0 0;padding:12px;border:1px solid #ffffff18;border-radius:12px;color:#b7c7df;font-size:11px;line-height:1.5;text-align:left}
+footer{margin-top:19px;color:#71819b;font-size:11px}
+@media(max-width:380px){main{padding:23px 15px}h1{font-size:25px}.qr-wrap{min-width:170px;min-height:170px}}
 </style>
 </head>
 <body>
 <main>
- <div class="mark" aria-hidden="true">NFC</div>
- <h1>Dijital Kartvizit</h1>
- <p class="sub">Bağlantılarım ve iletişim bilgilerim</p>
- <nav class="links" aria-label="Bağlantılar">
-  <a class="link" href="https://webahmet.github.io/" target="_blank" rel="noopener noreferrer">
+ <div class="mark" aria-hidden="true">WA</div>
+ <h1>WebAhmet</h1>
+ <p class="sub">Dijital kartvizitim · Tüm bağlantılarım tek yerde</p>
+ <nav class="links" aria-label="İletişim bağlantıları">
+  <a class="link" href="https://webahmett.github.io/Webahmet-site/" target="_blank" rel="noopener noreferrer">
    <span class="ico" aria-hidden="true">↗</span><span><span class="label">Web Sitem</span><span class="hint">WebAhmet'i ziyaret et</span></span><span class="arrow">›</span>
   </a>
-  <button class="link iban" id="ibanButton" type="button">
+  <a class="link" href="https://www.instagram.com/webahmett/" target="_blank" rel="noopener noreferrer">
+   <span class="ico" aria-hidden="true">◎</span><span><span class="label">Instagram</span><span class="hint">@webahmett</span></span><span class="arrow">›</span>
+  </a>
+  <button class="link" id="ibanButton" type="button" hidden>
    <span class="ico" aria-hidden="true">₺</span><span><span class="label">IBAN Bilgisi</span><span class="hint" id="ibanHint">Dokunarak kopyala</span></span><span class="arrow">⧉</span>
   </button>
-  <a class="link" id="instagramLink" hidden target="_blank" rel="noopener noreferrer">
-   <span class="ico" aria-hidden="true">◎</span><span><span class="label">Instagram</span><span class="hint">Instagram profilimi ziyaret et</span></span><span class="arrow">›</span>
-  </a>
  </nav>
+ <section class="qr-panel" aria-label="QR kod">
+  <h2>QR kod ile kartvizitimi aç</h2>
+  <p>Müşteri telefon kamerasıyla okutarak bağlantılarıma ulaşabilir.</p>
+  <div class="qr-wrap" id="qrcode"><span class="qr-error">QR kod hazırlanıyor…</span></div>
+ </section>
  <p class="notice" id="notice" role="status" aria-live="polite"></p>
- <footer>Telefonunu yaklaştır, bağlantılara ulaş.</footer>
+ <p class="nfc-note"><strong>NFC hakkında:</strong> Bu sayfanın bağlantısı NFC destekli bir etikete veya uyumlu paylaşım sistemine yazılabilir. Ancak bir telefonun başka telefona dokundurulunca her Android ve iPhone'da otomatik web sayfası açması standart olarak desteklenmez. QR kod bu nedenle hazır yedek yöntemdir.</p>
+ <footer>WebAhmet · Dijital Kartvizit</footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
 <script>
-/* Kişisel bilgileri buraya ekle: IBAN ve Instagram adresi. */
+/* IBAN bilgini eklemek istersen aşağıdaki alanları doldurabilirsin. */
 const PROFILE = {
   iban: "",
-  accountName: "",
-  instagram: ""
+  accountName: ""
 };
 const ibanButton=document.getElementById("ibanButton");
-const instagramLink=document.getElementById("instagramLink");
 const notice=document.getElementById("notice");
 if(PROFILE.iban){
-  ibanButton.style.display="flex";
+  ibanButton.hidden=false;
   document.getElementById("ibanHint").textContent=PROFILE.accountName ? PROFILE.accountName+" · Dokunarak kopyala" : "Dokunarak kopyala";
-}
-if(PROFILE.instagram){
-  const value=PROFILE.instagram.replace(/^@/,"");
-  instagramLink.href=value.startsWith("http")?value:"https://www.instagram.com/"+value+"/";
-  instagramLink.hidden=false;
 }
 ibanButton.addEventListener("click",async()=>{
   try{
     await navigator.clipboard.writeText(PROFILE.iban);
     notice.textContent="IBAN kopyalandı.";
   }catch{
-    notice.textContent="Kopyalama desteklenmiyor. IBAN: "+PROFILE.iban;
+    notice.textContent="IBAN: "+PROFILE.iban;
   }
 });
+const qrTarget=location.href.split("#")[0];
+const qrBox=document.getElementById("qrcode");
+if(window.QRCode){
+  qrBox.textContent="";
+  new QRCode(qrBox,{text:qrTarget,width:190,height:190,colorDark:"#081426",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
+}else{
+  qrBox.innerHTML='<span class="qr-error">QR kod yüklenemedi. İnternet bağlantısını kontrol edip sayfayı yenile.</span>';
+}
 </script>
 </body>
 </html>
