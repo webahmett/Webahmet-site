@@ -86,6 +86,10 @@ public class MainActivity extends Activity {
         TextView iban = makeText(IBAN, 18, Color.rgb(100, 210, 255), true);
         iban.setPadding(0, 16, 0, 16);
         root.addView(iban);
+        addAction(root, "NFC ayarlarını aç", () -> {
+            try { startActivity(new Intent(Settings.ACTION_NFC_SETTINGS)); }
+            catch (Exception e) { Toast.makeText(this, "NFC ayarları açılamadı.", Toast.LENGTH_SHORT).show(); }
+        }, Color.rgb(45, 65, 95));
         addAction(root, "IBAN'ı kopyala", () -> {
             ClipboardManager cb = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
             cb.setPrimaryClip(ClipData.newPlainText("IBAN", IBAN));
@@ -108,8 +112,10 @@ public class MainActivity extends Activity {
     private void updateNfcStatus() {
         NfcAdapter adapter = NfcAdapter.getDefaultAdapter(this);
         if (adapter == null) status.setText("Bu telefonda NFC donanımı bulunamadı.");
-        else if (!adapter.isEnabled()) status.setText("NFC kapalı. Telefon ayarlarından NFC'yi aç.");
-        else status.setText("NFC PAYLAŞIMI AÇIK · Uygulama ekrandayken etkin");
+        else if (!getPackageManager().hasSystemFeature(PackageManager.FEATURE_NFC_HOST_CARD_EMULATION))
+            status.setText("Bu telefonda telefon-kart emülasyonu (HCE) desteklenmiyor.");
+        else if (!adapter.isEnabled()) status.setText("NFC kapalı. Aşağıdaki düğmeyle ayarlara git.");
+        else status.setText("NFC HAZIR · Yalnızca bu uygulama ekrandayken etkin");
     }
 
     private void checkForUpdate(boolean manual) {
@@ -129,7 +135,7 @@ public class MainActivity extends Activity {
                 JSONObject release = new JSONObject(new String(buffer.toByteArray(), "UTF-8"));
                 String tag = release.optString("tag_name", "");
                 int latest = Integer.parseInt(tag.substring(tag.lastIndexOf('.') + 1));
-                if (latest > BuildConfig.VERSION_CODE) {
+                if (latest > BuildConfig.APP_VERSION_CODE) {
                     String apk = null;
                     org.json.JSONArray assets = release.optJSONArray("assets");
                     if (assets != null) for (int i = 0; i < assets.length(); i++) {
