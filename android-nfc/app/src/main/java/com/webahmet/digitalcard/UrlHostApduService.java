@@ -11,7 +11,8 @@ public class UrlHostApduService extends HostApduService {
     private static final byte[] CC_FILE_ID = hex("E103");
     private static final byte[] NDEF_FILE_ID = hex("E104");
     private static final byte[] CC_FILE = hex("000F20003B00340406E10400FF00FF");
-    private static final String URL = "https://webahmett.github.io/Webahmet-site/nfc/iban.html";
+    // Okutan telefon doğrudan tüm kategori kartını açar.
+    private static final String URL = "https://webahmett.github.io/Webahmet-site/nfc/";
     private byte[] selectedFile = null;
     private byte[] ndefFile;
 
@@ -41,7 +42,7 @@ public class UrlHostApduService extends HostApduService {
 
     @Override
     public byte[] processCommandApdu(byte[] commandApdu, Bundle extras) {
-        // App foreground değilse kart emülasyonu cevap vermez.
+        // Uygulama ön planda değilse HCE hiçbir içerik paylaşmaz.
         if (!getSharedPreferences("nfc_state", MODE_PRIVATE).getBoolean("app_foreground", false)) {
             selectedFile = null;
             return sw(0x6985);
