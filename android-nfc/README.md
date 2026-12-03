@@ -2,21 +2,21 @@
 
 WebAhmet NFC, telefonun NFC donanımını Host Card Emulation (HCE) ile dijital NFC etiketi gibi kullanır. Fiziksel NFC kartı veya etiketi gerekmez.
 
-## Paylaşılan bilgi
+## NFC ile açılan dijital kartvizit
 
 NFC üzerinden şu sayfa açılır:
 
-https://webahmett.github.io/Webahmet-site/nfc/iban.html
+https://webahmett.github.io/Webahmet-site/nfc/
 
-Bu sayfada IBAN ve IBAN QR kodu bulunur. Uygulamadaki IBAN kopyalama ve QR sayfasını açma düğmeleri de aynı bilgiyi kullanır.
+Kartvizitte WebAhmet web sitesi, Instagram, IBAN kopyalama ve telefon arama kategorileri bulunur. IBAN numarası sayfada açık metin olarak gösterilmez; IBAN kategorisine dokunulduğunda panoya kopyalanır.
 
 ## NFC'nin çalışma şekli
 
-- NFC paylaşımı yalnızca WebAhmet NFC uygulaması ekrandayken etkinleştirilir.
-- Uygulamadan başka ekrana geçildiğinde veya uygulama arka plana alındığında HCE yanıt vermez.
+- NFC paylaşımı yalnızca WebAhmet NFC uygulaması ön planda ve ekrandayken etkinleştirilir.
+- Uygulamadan başka ekrana geçildiğinde, uygulama arka plana alındığında veya kapatıldığında HCE yanıt vermez.
 - Telefonun NFC özelliği açık, ekran kilidi açık ve cihazın HCE desteği bulunmalıdır.
-- Telefonlar arası HCE/Type 4 NDEF uyumluluğu cihazdan cihaza değişebilir. Her telefonun dokundurulduğunda otomatik tarayıcı açacağı garanti edilemez. QR kod yedek yöntemdir.
-- iPhone bu Android uygulamasını çalıştıramaz; QR kodla paylaşım kullanılabilir.
+- Telefonlar arası HCE/Type 4 NDEF uyumluluğu cihazdan cihaza değişebilir. Her telefonun dokundurulduğunda otomatik tarayıcı açacağı garanti edilemez.
+- iPhone bu Android uygulamasını çalıştıramaz; dijital kartvizit sayfası bağlantı veya QR ile açılabilir.
 
 ## APK oluşturma
 
