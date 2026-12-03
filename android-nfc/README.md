@@ -1,17 +1,32 @@
 # WebAhmet NFC Android App
 
-This Android app uses Host Card Emulation (HCE) to present a virtual NFC Forum Type 4 NDEF tag containing the WebAhmet digital card URL:
+WebAhmet NFC, telefonun NFC donanımını Host Card Emulation (HCE) ile dijital NFC etiketi gibi kullanır. Fiziksel NFC kartı veya etiketi gerekmez.
 
-https://webahmett.github.io/Webahmet-site/nfc/
+## Paylaşılan bilgi
 
-No physical NFC card or sticker is needed for the phone-emulation mode.
+NFC üzerinden şu sayfa açılır:
 
-## Build and download
+https://webahmett.github.io/Webahmet-site/nfc/iban.html
 
-GitHub Actions builds a debug APK whenever files under `android-nfc/` change, and also supports manual runs from the Actions tab. After a successful run, download the `WebAhmet-NFC-APK` artifact from that run.
+Bu sayfada IBAN ve IBAN QR kodu bulunur. Uygulamadaki IBAN kopyalama ve QR sayfasını açma düğmeleri de aynı bilgiyi kullanır.
 
-## Compatibility
+## NFC'nin çalışma şekli
 
-HCE support depends on the phone and the NFC reader. A second phone may detect the emulated tag only if its NFC stack supports reading the relevant ISO-DEP / Type 4 NDEF data; not every phone will automatically open a browser from another phone. Keep the QR code on the digital card page as the universal fallback.
+- NFC paylaşımı yalnızca WebAhmet NFC uygulaması ekrandayken etkinleştirilir.
+- Uygulamadan başka ekrana geçildiğinde veya uygulama arka plana alındığında HCE yanıt vermez.
+- Telefonun NFC özelliği açık, ekran kilidi açık ve cihazın HCE desteği bulunmalıdır.
+- Telefonlar arası HCE/Type 4 NDEF uyumluluğu cihazdan cihaza değişebilir. Her telefonun dokundurulduğunda otomatik tarayıcı açacağı garanti edilemez. QR kod yedek yöntemdir.
+- iPhone bu Android uygulamasını çalıştıramaz; QR kodla paylaşım kullanılabilir.
 
-The app requires NFC hardware, NFC enabled, and an unlocked screen. This APK is for Android phones; iPhones cannot run it.
+## APK oluşturma
+
+GitHub Actions, Android kaynak kodunda değişiklik olduğunda veya Actions sekmesinden manuel başlatıldığında test APK'sı üretir. Test dosyası `WebAhmet-NFC-TEST-APK` adlı artifact içindedir.
+
+Kalıcı imzalı sürüm ve uygulama içinden güncelleme yayımlamak için depoda şu iki GitHub Actions secret tanımlı olmalıdır:
+
+- `WEBAHMET_KEYSTORE_BASE64`
+- `WEBAHMET_KEYSTORE_PASSWORD`
+
+Bu anahtarlar tanımlı değilse test APK'sı yine üretilir; imzalı sürüm yayımlama adımı atlanır.
+
+**Önemli:** Android güvenlik nedeniyle APK güncellemesini kullanıcı onayıyla kurar. Aynı kalıcı imza kullanıldığında uygulamayı kaldırmadan mevcut sürümün üzerine kurabilir. Test APK'sı ile imzalı sürüm farklı anahtarlarla imzalanacağından, test sürümünden ilk kalıcı sürüme geçerken bir kez kaldırıp yeniden kurmak gerekebilir.
