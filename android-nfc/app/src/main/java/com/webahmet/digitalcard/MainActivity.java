@@ -35,7 +35,7 @@ import java.net.URL;
 
 public class MainActivity extends Activity {
     private static final String IBAN = "TR90 0001 5001 5800 7391 9380 30";
-    private static final String CARD_URL = "https://webahmett.github.io/Webahmet-site/nfc/iban.html";
+    private static final String CARD_URL = "https://webahmett.github.io/Webahmet-site/nfc/";
     private static final String RELEASE_API = "https://api.github.com/repos/webahmett/Webahmet-site/releases/latest";
     private TextView status;
     private long downloadId = -1;
@@ -91,9 +91,9 @@ public class MainActivity extends Activity {
             cb.setPrimaryClip(ClipData.newPlainText("IBAN", IBAN));
             Toast.makeText(this, "IBAN kopyalandı", Toast.LENGTH_SHORT).show();
         }, Color.rgb(25, 105, 220));
-        addAction(root, "IBAN QR kodunu aç", () -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(CARD_URL))), Color.rgb(30, 75, 130));
+        addAction(root, "Dijital kartviziti aç", () -> startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(CARD_URL))), Color.rgb(30, 75, 130));
         addAction(root, "Güncellemeleri kontrol et", () -> checkForUpdate(true), Color.rgb(20, 135, 105));
-        TextView note = makeText("NFC paylaşımı yalnızca bu uygulama ekrandayken etkin olur. NFC açık ve ekran kilidi açık olmalıdır.", 12, Color.rgb(160, 175, 200), false);
+        TextView note = makeText("NFC paylaşımı yalnızca bu uygulama ekrandayken etkin olur. Uygulamadan çıkınca veya başka ekrana geçince devre dışı kalır. NFC açık ve ekran kilidi açık olmalıdır.", 12, Color.rgb(160, 175, 200), false);
         note.setPadding(0, 24, 0, 0);
         root.addView(note);
         setContentView(root);
@@ -190,11 +190,18 @@ public class MainActivity extends Activity {
     }
 
     @Override protected void onPause() {
+        // Başka ekrana geçildiği anda HCE yanıtını kapat.
         getSharedPreferences("nfc_state", MODE_PRIVATE).edit().putBoolean("app_foreground", false).commit();
         super.onPause();
     }
 
+    @Override protected void onStop() {
+        getSharedPreferences("nfc_state", MODE_PRIVATE).edit().putBoolean("app_foreground", false).commit();
+        super.onStop();
+    }
+
     @Override protected void onDestroy() {
+        getSharedPreferences("nfc_state", MODE_PRIVATE).edit().putBoolean("app_foreground", false).commit();
         try { unregisterReceiver(downloadReceiver); } catch (Exception ignored) {}
         super.onDestroy();
     }
