@@ -82,10 +82,6 @@ public class MainActivity extends Activity {
         status = makeText("", 15, Color.rgb(215, 225, 245), false);
         status.setPadding(0, 22, 0, 22);
         root.addView(status);
-        root.addView(makeText("PAYLAŞILACAK TEK BİLGİ", 12, Color.rgb(140, 165, 205), true));
-        TextView iban = makeText(IBAN, 18, Color.rgb(100, 210, 255), true);
-        iban.setPadding(0, 16, 0, 16);
-        root.addView(iban);
         addAction(root, "NFC ayarlarını aç", () -> {
             try { startActivity(new Intent(Settings.ACTION_NFC_SETTINGS)); }
             catch (Exception e) { Toast.makeText(this, "NFC ayarları açılamadı.", Toast.LENGTH_SHORT).show(); }
