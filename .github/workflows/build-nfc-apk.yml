@@ -1,4 +1,4 @@
-name: Build and publish WebAhmet NFC update
+name: Build WebAhmet NFC APK
 
 on:
   workflow_dispatch:
@@ -18,49 +18,78 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+
       - name: Install Android SDK packages
         run: |
           SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$SDKMANAGER" --licenses
           "$SDKMANAGER" --install "platform-tools" "platforms;android-35" "build-tools;35.0.0"
+
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-      - name: Configure permanent signing key
+
+      - name: Build test APK
+        run: |
+          VERSION_CODE="$GITHUB_RUN_NUMBER"
+          VERSION_NAME="1.0.$GITHUB_RUN_NUMBER"
+          gradle -p android-nfc assembleDebug -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME"
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebAhmet-NFC-TEST-APK
+          path: android-nfc/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Configure permanent release signing
+        id: signing
         env:
           WEBAHMET_KEYSTORE_BASE64: ${{ secrets.WEBAHMET_KEYSTORE_BASE64 }}
           WEBAHMET_KEYSTORE_PASSWORD: ${{ secrets.WEBAHMET_KEYSTORE_PASSWORD }}
         run: |
-          test -n "$WEBAHMET_KEYSTORE_BASE64" || (echo "GitHub secret WEBAHMET_KEYSTORE_BASE64 is missing" && exit 1)
-          test -n "$WEBAHMET_KEYSTORE_PASSWORD" || (echo "GitHub secret WEBAHMET_KEYSTORE_PASSWORD is missing" && exit 1)
-          echo "$WEBAHMET_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/webahmet-release.jks"
-          echo "WEBAHMET_KEYSTORE_FILE=$RUNNER_TEMP/webahmet-release.jks" >> "$GITHUB_ENV"
-          echo "WEBAHMET_KEY_ALIAS=webahmet" >> "$GITHUB_ENV"
-          echo "WEBAHMET_KEYSTORE_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
-          echo "WEBAHMET_KEY_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          if [ -n "$WEBAHMET_KEYSTORE_BASE64" ] && [ -n "$WEBAHMET_KEYSTORE_PASSWORD" ]; then
+            echo "$WEBAHMET_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/webahmet-release.jks"
+            echo "WEBAHMET_KEYSTORE_FILE=$RUNNER_TEMP/webahmet-release.jks" >> "$GITHUB_ENV"
+            echo "WEBAHMET_KEY_ALIAS=webahmet" >> "$GITHUB_ENV"
+            echo "WEBAHMET_KEYSTORE_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "WEBAHMET_KEY_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Permanent signing secrets are not configured; release publishing is skipped."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Build signed release APK
+        if: steps.signing.outputs.available == 'true'
         run: |
           VERSION_CODE="$GITHUB_RUN_NUMBER"
           VERSION_NAME="1.0.$GITHUB_RUN_NUMBER"
           gradle -p android-nfc assembleRelease -PversionCode="$VERSION_CODE" -PversionName="$VERSION_NAME"
           mkdir -p release
           cp android-nfc/app/build/outputs/apk/release/app-release.apk release/WebAhmet-NFC.apk
+
       - name: Publish update
+        if: steps.signing.outputs.available == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v1.0.$GITHUB_RUN_NUMBER"
           gh release create "$TAG" release/WebAhmet-NFC.apk --repo "$GITHUB_REPOSITORY" --title "WebAhmet NFC $TAG" --notes "WebAhmet NFC uygulama güncellemesi."
-      - name: Upload build artifact
+
+      - name: Upload signed release APK
+        if: steps.signing.outputs.available == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: WebAhmet-NFC-build
+          name: WebAhmet-NFC-RELEASE-APK
           path: release/WebAhmet-NFC.apk
           if-no-files-found: error
           retention-days: 14
