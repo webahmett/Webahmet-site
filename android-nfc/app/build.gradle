@@ -2,6 +2,9 @@ plugins {
     id 'com.android.application'
 }
 
+def appVersionCode = providers.gradleProperty("versionCode").getOrElse("1").toInteger()
+def appVersionName = providers.gradleProperty("versionName").getOrElse("1.0")
+
 android {
     namespace 'com.webahmet.digitalcard'
     compileSdk 35
@@ -11,8 +14,9 @@ android {
         applicationId 'com.webahmet.digitalcard'
         minSdk 23
         targetSdk 35
-        versionCode (project.findProperty('versionCode') ?: '1').toString().toInteger()
-        versionName (project.findProperty('versionName') ?: '1.0').toString()
+        versionCode appVersionCode
+        versionName appVersionName
+        buildConfigField "int", "APP_VERSION_CODE", "${appVersionCode}"
     }
 
     signingConfigs {
