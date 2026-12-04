@@ -276,7 +276,22 @@ section[data-category]{padding:18px!important;margin-top:18px!important;border:1
  section[data-category]{padding:11px!important;border-radius:14px!important}
 }
 
+
+/* Mağaza arka planı: yavaş hareket eden mavi/teal aurora ışıkları */
+body{isolation:isolate}
+.ambient-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-bg i{position:absolute;display:block;width:44vw;height:44vw;min-width:240px;min-height:240px;border-radius:50%;filter:blur(78px);opacity:.2;will-change:transform}
+.ambient-bg i:nth-child(1){top:-20%;left:-14%;background:radial-gradient(circle,#087bff 0%,#087bff00 70%);animation:ambientDriftA 23s ease-in-out infinite alternate}
+.ambient-bg i:nth-child(2){top:25%;right:-18%;background:radial-gradient(circle,#00d9d0 0%,#00d9d000 70%);animation:ambientDriftB 29s ease-in-out infinite alternate}
+.ambient-bg i:nth-child(3){bottom:-25%;left:22%;background:radial-gradient(circle,#604cff 0%,#604cff00 70%);animation:ambientDriftC 32s ease-in-out infinite alternate}
+@keyframes ambientDriftA{0%{transform:translate3d(0,0,0) scale(.85)}100%{transform:translate3d(18vw,15vh,0) scale(1.2)}}
+@keyframes ambientDriftB{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-17vw,-13vh,0) scale(.82)}}
+@keyframes ambientDriftC{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(12vw,-17vh,0) scale(1.18)}}
+@media(max-width:700px){.ambient-bg i{width:68vw;height:68vw;min-width:200px;min-height:200px;filter:blur(58px);opacity:.16}}
+@media(prefers-reduced-motion:reduce){.ambient-bg i{animation:none!important}}
+
 </style></head><body>
+<div class="ambient-bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><a class="logo" href="/Webahmet-site/index.html">WEB<span>AHMET.</span></a><nav class="store-nav" aria-label="Ana menü"><a href="/Webahmet-site/index.html">Ana Sayfa</a><a href="magaza.html" aria-current="page">Mağaza</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></nav><a class="account-link" href="hesabim.html">Hesabım</a></header>
 <main><div class="intro"><h1>WEB AHMET <span>MAĞAZA</span></h1><p>İhtiyacına uygun dijital paketi seç.</p></div>
 <div class="category-heading" id="categoryHeading"><h2>Kategoriler</h2><p>İstediğin hizmeti seç.</p></div>
