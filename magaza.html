@@ -290,6 +290,70 @@ body{isolation:isolate}
 @media(max-width:700px){.ambient-bg i{width:68vw;height:68vw;min-width:200px;min-height:200px;filter:blur(58px);opacity:.16}}
 @media(prefers-reduced-motion:reduce){.ambient-bg i{animation:none!important}}
 
+
+/* WEBAHMET NEON MOTION UPGRADE — storefront */
+:root{--neon-cyan:#39e7ff;--neon-blue:#398bff;--neon-violet:#8b65ff}
+body{background-size:180% 180%!important;animation:wa-store-bg 24s ease-in-out infinite alternate}
+@keyframes wa-store-bg{0%{background-position:0% 0%}100%{background-position:100% 100%}}
+header{border-bottom-color:#39dfff55!important;box-shadow:0 8px 30px #00152e88,0 1px 0 #39dfff22!important}
+.logo span{background:linear-gradient(90deg,#48eaff,#6c9dff,#b18aff,#48eaff);background-size:250% auto;-webkit-background-clip:text;background-clip:text;color:transparent!important;animation:wa-neon-text 7s linear infinite}
+@keyframes wa-neon-text{to{background-position:250% center}}
+.intro h1{letter-spacing:-1.2px;text-shadow:0 0 24px #238cff22}
+.intro h1 span{background:linear-gradient(90deg,#42eaff,#62aaff,#a78bff,#42eaff)!important;background-size:220% auto!important;-webkit-background-clip:text!important;background-clip:text!important;animation:wa-neon-text 6s linear infinite}
+.category-heading h2{letter-spacing:-.4px}
+.category-tabs button{position:relative;isolation:isolate;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s,background .28s!important}
+.category-tabs button:before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;background:linear-gradient(110deg,#2de4ff18,#397fff24,#9b70ff1c);transition:opacity .28s}
+.category-tabs button:hover,.category-tabs button:focus-visible{transform:translateY(-4px) scale(1.012)!important;border-color:#5beaff!important;box-shadow:0 10px 28px #008dff30,0 0 0 1px #43dfff35,inset 0 0 22px #248bff12!important;outline:none}
+.category-tabs button:hover:before,.category-tabs button:focus-visible:before{opacity:1}
+.category-tabs button.active{box-shadow:0 0 0 1px #4deaff55,0 8px 25px #087bff35,inset 0 0 20px #25dfff14!important}
+.category-icon{transition:transform .3s,filter .3s!important}
+.category-tabs button:hover .category-icon{transform:rotate(-7deg) scale(1.09);filter:drop-shadow(0 0 9px #42dfff77)}
+.category-arrow{transition:transform .25s,color .25s}
+.category-tabs button:hover .category-arrow{transform:translateX(4px);color:#65efff}
+.shop-tools{border-color:#3476a566!important;box-shadow:0 8px 26px #0002,inset 0 1px #ffffff0a!important;transition:border-color .25s,box-shadow .25s}
+.shop-tools:focus-within{border-color:#42dcff!important;box-shadow:0 0 0 2px #42dcff20,0 10px 30px #087bff25!important}
+.shop-search{transition:border-color .25s,box-shadow .25s,background .25s!important}
+.shop-search:focus{border-color:#42dcff!important;box-shadow:0 0 0 3px #42dcff25,0 0 22px #087bff22!important}
+.product{isolation:isolate;overflow:hidden;transform:translateZ(0);animation:wa-card-arrive .65s both}
+.product:nth-child(2){animation-delay:.05s}.product:nth-child(3){animation-delay:.1s}.product:nth-child(4){animation-delay:.15s}.product:nth-child(5){animation-delay:.2s}.product:nth-child(6){animation-delay:.25s}.product:nth-child(7){animation-delay:.3s}.product:nth-child(8){animation-delay:.35s}
+@keyframes wa-card-arrive{from{opacity:0;transform:translateY(17px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+.product:focus-visible{outline:2px solid #42dcff;outline-offset:3px}
+.product:hover{transform:translateY(-7px) scale(1.012)!important;border-color:#58eaff!important;box-shadow:0 18px 42px #007dff35,0 0 0 1px #36dfff45,inset 0 0 24px #21d4ff0b!important}
+.product .thumb{position:relative;overflow:hidden;isolation:isolate}
+.product .thumb:after{content:"";position:absolute;inset:-45% auto -45% -65%;width:42%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#ffffff26,transparent);pointer-events:none;animation:wa-thumb-shine 6.5s ease-in-out infinite}
+@keyframes wa-thumb-shine{0%,58%{left:-65%}85%,100%{left:135%}}
+.product:hover .thumb{filter:drop-shadow(0 0 13px #1daeff55) saturate(1.15)}
+.product::after{transition:background .25s,border-color .25s,color .25s,box-shadow .25s,letter-spacing .25s!important}
+.product:hover::after{background:linear-gradient(100deg,#087bdc,#078eaa)!important;border-color:#54eaff!important;color:#fff!important;box-shadow:0 0 20px #078bdb44;letter-spacing:.25px}
+.monthly,.once,.checkout,.shop-cart,.package-modal-add{position:relative;overflow:hidden;transition:transform .25s,filter .25s,box-shadow .25s!important}
+.monthly:hover,.once:hover,.checkout:hover,.shop-cart:hover,.package-modal-add:hover{filter:brightness(1.13);box-shadow:0 0 0 1px #75eaff66,0 9px 25px #087bff44!important}
+.monthly:active,.once:active,.checkout:active,.shop-cart:active,.package-modal-add:active{transform:scale(.985)}
+.shop-cart{background-size:180% 180%!important;animation:wa-button-glow 7s ease infinite}
+@keyframes wa-button-glow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+section[data-category]{transition:border-color .3s,box-shadow .3s!important}
+section[data-category]:hover{border-color:#3aaedc66!important;box-shadow:0 12px 32px #0002,0 0 25px #087bff0c!important}
+.package-modal.open .package-modal-card{animation:wa-modal-in .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes wa-modal-in{from{opacity:0;transform:translateY(18px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+.package-modal-card{border-color:#3c83b8!important;box-shadow:0 25px 90px #000b,0 0 35px #087bff22!important}
+.package-modal-icon{box-shadow:0 0 25px #087bff2c,inset 0 0 18px #42dcff16}
+.package-modal-options button{transition:transform .2s,border-color .2s,box-shadow .2s,background .2s}
+.package-modal-options button:hover{transform:translateY(-2px);border-color:#55e7ff;box-shadow:0 0 18px #087bff2c}
+.cart,.order-panel{box-shadow:0 14px 38px #0003,0 0 0 1px #2f8cc31c!important}
+#sepet .cartrow{transition:border-color .25s,transform .25s,box-shadow .25s}
+#sepet .cartrow:hover{transform:translateY(-2px);border-color:#43dfff!important;box-shadow:0 8px 22px #0003}
+.bottom{box-shadow:0 -8px 28px #0004;border-top-color:#39dfff55!important}
+.bottom a{transition:color .2s,transform .2s}
+.bottom a:hover{color:#65eaff;transform:translateY(-2px)}
+@media(max-width:650px){
+ .product:hover{transform:translateY(-3px)!important}
+ .product .thumb:after{animation-duration:8s}
+ .category-tabs button:hover{transform:translateY(-2px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body,.logo span,.intro h1 span,.shop-cart,.product,.product .thumb:after,.package-modal.open .package-modal-card{animation:none!important}
+ .category-tabs button,.product,.monthly,.once,.checkout,.shop-cart,.package-modal-add{transition:none!important}
+}
+
 </style></head><body>
 <div class="ambient-bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><a class="logo" href="/Webahmet-site/index.html">WEB<span>AHMET.</span></a><nav class="store-nav" aria-label="Ana menü"><a href="/Webahmet-site/index.html">Ana Sayfa</a><a href="magaza.html" aria-current="page">Mağaza</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></nav><a class="account-link" href="hesabim.html">Hesabım</a></header>
