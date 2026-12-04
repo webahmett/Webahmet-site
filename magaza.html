@@ -52,7 +52,7 @@ main{max-width:1180px;padding:22px 4%}
 .category-tabs button.active{background:#f1f6ff;border-color:#8bb6ff;color:#205bc4}
 .category-tabs button>span:nth-child(2){display:grid;gap:5px;flex:1}.category-tabs strong{font-size:14px}.category-tabs small{font-size:11px;color:#7a8494;font-weight:500}.category-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#e8f1ff;font-size:22px;flex:none}.category-arrow{font-size:24px;color:#347cff}
 .category-back{border:0;background:transparent;color:#205bc4;font-weight:800;padding:9px 0;margin:4px 0 14px;cursor:pointer;font-size:13px}
-#urunler{margin-top:8px}section[data-category]{margin-top:18px!important}
+#urunler{margin-top:8px;scroll-margin-top:92px}section[data-category]{margin-top:18px!important;scroll-margin-top:92px}
 @media(max-width:700px){.category-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}.category-tabs button{min-height:78px;padding:12px 14px}.category-icon{width:40px;height:40px}.category-heading{margin-top:20px}.intro{padding-bottom:8px}}
 
 /* Shared three-item navigation on every page */
@@ -465,11 +465,18 @@ function filterShop(){
  });
 }
 document.querySelectorAll('.category-tabs button').forEach(btn=>btn.addEventListener('click',()=>{
- if(btn.dataset.filter==='music'){window.toggleWebAhmetMusic?.();return;}
- activeCategory=btn.dataset.filter||'';
- document.getElementById('shopSearch').value='';
+ const category=btn.dataset.filter||'';
+ if(category==='music'){window.toggleWebAhmetMusic?.();return;}
+ activeCategory=category;
+ const search=document.getElementById('shopSearch');
+ if(search)search.value='';
  filterShop();
- document.querySelector('.intro').scrollIntoView({behavior:'smooth',block:'start'});
+ const target=category==='ek'||category==='bakim'||category==='dijital'
+  ?document.querySelector('section[data-category="'+category+'"]')
+  :document.getElementById('urunler');
+ if(target){
+  requestAnimationFrame(()=>target.scrollIntoView({behavior:'smooth',block:'start'}));
+ }
 }));
 document.getElementById('categoryBack')?.addEventListener('click',()=>{activeCategory='';document.getElementById('shopSearch').value='';filterShop();});
 document.getElementById('shopSearch')?.addEventListener('input',()=>{activeCategory='';filterShop();});
