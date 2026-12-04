@@ -464,6 +464,7 @@ main{color:#202b3d!important}
 <div class="cart" id="sepet" style="display:none"><h2>Sepetim</h2><div id="items"><div class="empty">Henüz paket seçmedin.</div></div><div class="total"><span id="sumLabel">Toplam</span><span id="sum">0 TL</span></div><button class="checkout" onclick="proceedToOrder()">Sipariş Formuna Geç →</button></div>
 <section class="order-panel" id="orderPanel" style="display:none"><h2>Sipariş bilgileri</h2><p class="note">Proje kapsamını ve iletişim bilgilerini ilet. İşin türüne göre detayları birlikte netleştirelim.</p><div id="orderSummary" class="order-summary"></div><div id="customerAuthBox" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:12px 0;padding:13px;border:1px solid var(--line);border-radius:12px;background:#0b172b"><span id="customerAuthStatus" style="color:var(--muted);font-size:12px">Siparişlerini hesabından takip etmek için Google ile giriş yapabilirsin.</span><button type="button" id="customerLoginBtn" class="checkout" style="width:auto;padding:10px 14px">Google ile giriş yap</button><a href="hesabim.html" style="color:var(--cyan);font-size:13px">Siparişlerimi takip et ↗</a></div><form id="webahmetOrderForm"><div class="order-fields"><label>Ad soyad *<input name="name" required maxlength="90" autocomplete="name" placeholder="Adın ve soyadın"></label><label>Telefon *<input name="contact" required minlength="7" maxlength="30" autocomplete="tel" placeholder="05xx xxx xx xx" title="En az 7 karakter girin."></label><label>E-posta<input name="email" type="email" maxlength="120" autocomplete="email" placeholder="ornek@mail.com"></label><label class="wide">Proje isteğin *<textarea name="request" required maxlength="4000" rows="5" placeholder="Nasıl bir sistem istiyorsun? İstediğin özellikleri ve çalışma şeklini anlat."></textarea></label>
 <label>Site türü<select name="siteType"><option value="">Henüz karar vermedim</option><option>Kurumsal / İşletme</option><option>E-ticaret / Mağaza</option><option>Kişisel / Portföy</option><option>Blog / İçerik</option><option>Randevu / Rezervasyon</option><option>Tanıtım / Landing page</option><option>NFC dijital kartvizit</option><option>NFC etiket sistemi</option><option>QR menü / katalog</option><option>Yönetici paneli</option><option>Sipariş yönetimi</option><option>Online randevu</option><option>Müşteri takip sistemi</option><option>Otomasyon</option><option>Özel web uygulaması</option><option>Diğer / Özel proje</option></select></label>
+<label class="wide">Site / proje adı<input name="siteName" id="siteNameInput" maxlength="80" autocomplete="off" placeholder="Örn. Küçükköy Gençlik Merkezi"><small style="display:block;color:var(--muted);font-size:12px;margin-top:6px">Web siten için istediğin adı yaz. Yayın adresinin son bölümü bu addan oluşturulur.</small><small id="siteSlugPreview" style="display:block;color:var(--cyan);font-size:12px;margin-top:5px">Adres önizlemesi: webahmett.github.io/site-adi/</small></label>
 <label>Tasarım tercihi<select name="designStyle"><option value="">Önerini bekliyorum</option><option>Modern ve minimal</option><option>Premium ve lüks</option><option>Genç ve dinamik</option><option>Kurumsal ve sade</option><option>Renkli ve dikkat çekici</option></select></label>
 <label>Renk tercihleri<input name="colorPreference" maxlength="160" placeholder="Örn. mavi, siyah, beyaz"></label>
 <label>Sayfa sayısı<select name="pageCount"><option value="">Henüz belli değil</option><option>Tek sayfa</option><option>2-5 sayfa</option><option>6-10 sayfa</option><option>10+ sayfa</option></select></label>
@@ -649,6 +650,15 @@ async function sendOrderNotice(data,orderId){
  if(lastError&&lastError.name==="AbortError") throw new Error("E-posta servisi zaman aşımına uğradı.");
  throw lastError||new Error("E-posta gönderilemedi.");
 }
+function makeSiteSlug(value){
+ return String(value||'').toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/ı/g,'i').replace(/ğ/g,'g').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ö/g,'o').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,50);
+}
+const siteNameInput=document.getElementById('siteNameInput');
+const siteSlugPreview=document.getElementById('siteSlugPreview');
+if(siteNameInput&&siteSlugPreview)siteNameInput.addEventListener('input',()=>{
+ const slug=makeSiteSlug(siteNameInput.value);
+ siteSlugPreview.textContent='Adres önizlemesi: webahmett.github.io/'+(slug||'site-adi')+'/';
+});
 document.getElementById('webahmetOrderForm').addEventListener('submit',async e=>{
  e.preventDefault();
  const f=e.currentTarget,n=document.getElementById('orderNotice'),btn=document.getElementById('sendOrderBtn');
@@ -657,13 +667,14 @@ document.getElementById('webahmetOrderForm').addEventListener('submit',async e=>
  btn.disabled=true;btn.textContent='Gönderiliyor...';n.classList.remove('order-success');
  try{
   const safeItems=items.slice(0,300);
-  const safeRequest=(String(d.get('request')||'').trim()+'\nSeçilen paketler: '+safeItems+'\nSite türü: '+(d.get('siteType')||'Belirtilmedi')+'\nTasarım: '+(d.get('designStyle')||'Belirtilmedi')+'\nRenkler: '+(d.get('colorPreference')||'Belirtilmedi')+'\nSayfa sayısı: '+(d.get('pageCount')||'Belirtilmedi')+'\nÖzellikler: '+(d.get('features')||'Belirtilmedi')+'\nReferans / Not: '+(d.get('reference')||'Yok')).slice(0,5000);
+  const safeRequest=(String(d.get('request')||'').trim()+'\nSeçilen paketler: '+safeItems+'\nSite / proje adı: '+(String(d.get('siteName')||'').trim()||'Belirtilmedi')+'\nSite adresi: '+(makeSiteSlug(d.get('siteName'))?'https://webahmett.github.io/'+makeSiteSlug(d.get('siteName'))+'/':'Henüz belirlenmedi')+'\nSite türü: '+(d.get('siteType')||'Belirtilmedi')+'\nTasarım: '+(d.get('designStyle')||'Belirtilmedi')+'\nRenkler: '+(d.get('colorPreference')||'Belirtilmedi')+'\nSayfa sayısı: '+(d.get('pageCount')||'Belirtilmedi')+'\nÖzellikler: '+(d.get('features')||'Belirtilmedi')+'\nReferans / Not: '+(d.get('reference')||'Yok')).slice(0,5000);
   const safePrice=cart.reduce((sum,x)=>sum+(Number(x.price)||0),0);
   const data={
    name:String(d.get('name')||'').trim().slice(0,90),
    contact:String(d.get('contact')||'').trim().slice(0,30),
    email:String(d.get('email')||currentUser?.email||'').trim().slice(0,120),
    package:safeItems,billingType:types.length===1?types[0]:'Karışık',price:safePrice,
+   siteName:String(d.get('siteName')||'').trim().slice(0,80),siteSlug:makeSiteSlug(d.get('siteName')),
    request:safeRequest,siteType:String(d.get('siteType')||'').slice(0,100),
    designStyle:String(d.get('designStyle')||'').slice(0,100),
    colorPreference:String(d.get('colorPreference')||'').trim().slice(0,160),
