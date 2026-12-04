@@ -379,6 +379,22 @@ footer{background:linear-gradient(90deg,#062f6c66,#39227d66,#006e8866);border-co
 }
 @media(prefers-reduced-motion:reduce){body,body::before,.btn{animation:none!important}}
 
+
+/* WebAhmet görsel yenileme: tutarlı renkler, hafif hareket ve erişilebilir animasyon */
+:root{--cyan:#42dcff;--blue:#287dff;--line:#245184;--panel:#0d1d36}
+html{scroll-behavior:smooth}
+.card,.home-category,.price-card,.btn{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,filter .28s ease}
+.card{background:linear-gradient(145deg,rgba(19,43,76,.96),rgba(8,21,42,.98));border-color:#245184;box-shadow:0 8px 24px #0002}
+.card:hover,.home-category:hover{box-shadow:0 14px 32px #087bff26;border-color:#42dcff;transform:translateY(-4px)}
+.home-category{background:linear-gradient(135deg,#10294a,#0b1b32);border-color:#28558a}
+.home-category-icon{background:linear-gradient(135deg,#174c83,#126b91);color:#eafaff}
+.section-head h2 span,.card h3{color:#55dfff}
+.btn{box-shadow:0 7px 22px #087bff30}
+.btn:hover{box-shadow:0 12px 28px #087bff45;transform:translateY(-3px)}
+.hero-content{animation:wa-enter .75s ease both}
+@keyframes wa-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
 </style>
 </head>
 <body>
