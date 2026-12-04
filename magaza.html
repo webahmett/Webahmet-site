@@ -354,6 +354,53 @@ section[data-category]:hover{border-color:#3aaedc66!important;box-shadow:0 12px 
  .category-tabs button,.product,.monthly,.once,.checkout,.shop-cart,.package-modal-add{transition:none!important}
 }
 
+
+/* Mağaza: açık renkli, yumuşak hareketli arka plan */
+html{background:#f4f7fc}
+body{
+ color:#202b3d!important;
+ background:linear-gradient(125deg,#f7faff 0%,#edf4ff 38%,#f8faff 72%,#eef7fb 100%)!important;
+ background-size:220% 220%!important;
+ animation:wa-shop-light-flow 24s ease-in-out infinite!important;
+ position:relative;isolation:isolate;
+}
+body::before{
+ content:"";position:fixed;inset:-18%;z-index:-1;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 18% 24%,rgba(72,151,255,.19),transparent 34%),
+ radial-gradient(ellipse at 82% 28%,rgba(0,196,210,.13),transparent 32%),
+ radial-gradient(ellipse at 52% 84%,rgba(128,111,255,.12),transparent 36%);
+ filter:blur(24px);animation:wa-shop-glow 20s ease-in-out infinite alternate;
+}
+@keyframes wa-shop-light-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes wa-shop-glow{from{transform:translate3d(-2%,1%,0) scale(.96)}to{transform:translate3d(2%,-1%,0) scale(1.05)}}
+header{background:rgba(255,255,255,.88)!important;color:#202b3d!important;border-bottom:1px solid #dfe7f2!important;box-shadow:0 5px 22px rgba(40,70,110,.07)!important}
+.logo{color:#17243b!important}.logo span{color:#347cff!important}
+.store-nav>a{color:#344258!important}.store-nav>a:hover,.store-nav>a[aria-current=page]{background:#eaf2ff!important;color:#205bc4!important}
+.store-nav .header-cart,.header-cart{background:#edf4ff!important;border-color:#cfe0ff!important;color:#205bc4!important}
+.account-link{color:#526078!important}
+main{color:#202b3d!important}
+.intro h1,.category-heading h2{color:#17243b!important}
+.intro p,.note,.category-heading p{color:#68778d!important}
+.shop-search{background:#fff!important;border-color:#dce4ef!important;color:#202b3d!important;box-shadow:0 3px 14px rgba(40,70,110,.04)}
+.category-tabs button{background:rgba(255,255,255,.9)!important;border-color:#dfe6f0!important;color:#465267!important;box-shadow:0 4px 14px rgba(40,70,110,.05)!important}
+.category-tabs button:hover,.category-tabs button.active{background:#eaf2ff!important;border-color:#a9c8ff!important;color:#205bc4!important}
+.category-tabs small{color:#74839a!important}.category-icon{background:#e8f1ff!important}.category-arrow{color:#347cff!important}
+.product{background:rgba(255,255,255,.94)!important;border-color:#e0e7f0!important;box-shadow:0 6px 22px rgba(35,60,95,.07)!important}
+.product:hover{box-shadow:0 12px 28px rgba(35,60,95,.12)!important}
+.thumb{background:linear-gradient(135deg,#edf4ff,#eaf8fb)!important}
+.info h2{color:#1d293d!important}.desc,.sub{color:#748094!important}.price{color:#2864cc!important}
+.cart,.order-panel{background:rgba(255,255,255,.96)!important;border-color:#e0e7f0!important;color:#202b3d!important;box-shadow:0 7px 24px rgba(35,60,95,.07)!important}
+.order-fields label{color:#44516a!important}.order-fields input,.order-fields textarea{background:#fff!important;border-color:#d9e1ec!important;color:#202b3d!important}
+.order-summary{background:#f5f8fc!important;border-color:#e1e7ef!important;color:#334158!important}
+.cartrow{border-color:#e3e9f1!important}.cartrow>span{color:#26344b!important}
+.total{color:#202b3d!important}.empty{color:#748094!important}
+.bottom{background:rgba(255,255,255,.96)!important;border-color:#dfe7f1!important;box-shadow:0 8px 26px rgba(35,60,95,.12)!important}
+.bottom a{color:#43536c!important}.bottom a[aria-current=page]{background:linear-gradient(135deg,#eaf2ff,#dceaff)!important;color:#205bc4!important;box-shadow:none!important}
+#sepet .cartrow{background:linear-gradient(135deg,#f7faff,#edf4ff)!important;border-color:#dce7f5!important}
+#sepet .cart-product b{color:#202b3d!important}#sepet .cart-product small{color:#74839a!important}
+@media(prefers-reduced-motion:reduce){body,body::before{animation:none!important}}
+
 </style></head><body>
 <div class="ambient-bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><a class="logo" href="/Webahmet-site/index.html">WEB<span>AHMET.</span></a><nav class="store-nav" aria-label="Ana menü"><a href="/Webahmet-site/index.html">Ana Sayfa</a><a href="magaza.html" aria-current="page">Mağaza</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></nav><a class="account-link" href="hesabim.html">Hesabım</a></header>
