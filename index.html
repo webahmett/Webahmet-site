@@ -395,9 +395,24 @@ html{scroll-behavior:smooth}
 @keyframes wa-enter{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Hareketli arka plan: yumuşak aurora ışıkları */
+body{isolation:isolate}
+.ambient-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict}
+.ambient-bg i{position:absolute;display:block;width:42vw;height:42vw;min-width:240px;min-height:240px;border-radius:50%;filter:blur(75px);opacity:.19;will-change:transform}
+.ambient-bg i:nth-child(1){top:-18%;left:-12%;background:radial-gradient(circle,#087bff 0%,#087bff00 70%);animation:ambientDriftA 22s ease-in-out infinite alternate}
+.ambient-bg i:nth-child(2){top:28%;right:-16%;background:radial-gradient(circle,#00d9d0 0%,#00d9d000 70%);animation:ambientDriftB 27s ease-in-out infinite alternate}
+.ambient-bg i:nth-child(3){bottom:-24%;left:25%;background:radial-gradient(circle,#624bff 0%,#624bff00 70%);animation:ambientDriftC 31s ease-in-out infinite alternate}
+@keyframes ambientDriftA{0%{transform:translate3d(0,0,0) scale(.85)}100%{transform:translate3d(18vw,15vh,0) scale(1.2)}}
+@keyframes ambientDriftB{0%{transform:translate3d(0,0,0) scale(1)}100%{transform:translate3d(-17vw,-13vh,0) scale(.82)}}
+@keyframes ambientDriftC{0%{transform:translate3d(0,0,0) scale(.9)}100%{transform:translate3d(12vw,-17vh,0) scale(1.18)}}
+@media(max-width:700px){.ambient-bg i{width:68vw;height:68vw;min-width:200px;min-height:200px;filter:blur(58px);opacity:.16}}
+@media(prefers-reduced-motion:reduce){.ambient-bg i{animation:none!important}}
+
 </style>
 </head>
 <body>
+<div class="ambient-bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav>
 <a class="logo" href="#anasayfa">WEB<span>AHMET.</span></a>
 <div class="navlinks" aria-label="Ana menü">
