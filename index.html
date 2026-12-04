@@ -270,7 +270,7 @@ footer{padding:18px 12px}
 }
 
 
-/* WebAhmet 2026: blue-first cinematic motion layer */
+/* WebAhmet: canlı neon aurora arka planı */
 :root{--bg:#050d1c;--panel:#0c1c35;--panel2:#10294b;--cyan:#21d4ff;--blue:#087bff;--muted:#b4c9e5;--line:#174779}
 body{background:radial-gradient(ellipse at 50% -15%,#0b3a70 0%,#07162d 38%,#040a16 78%);background-attachment:fixed}
 nav{background:rgba(4,12,26,.88);border-bottom-color:#168bff45;box-shadow:0 8px 35px #00152e66}
@@ -320,6 +320,64 @@ footer{border-color:#174779;color:#9db8da}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
  .reveal-ready .reveal{opacity:1;transform:none}
 }
+
+
+:root{--bg:#102b66;--panel:#123c7a;--panel2:#15529a;--cyan:#72f5ff;--blue:#258bff;--muted:#e0edff;--line:#4e9dff}
+html{background:#123a83}
+body{
+ background:linear-gradient(-45deg,#063d91,#164fbb,#4827a5,#087eae,#1742a0,#075f9c);
+ background-size:420% 420%;background-attachment:fixed;
+ animation:wa-aurora 22s ease infinite;
+}
+body::before{
+ content:"";position:fixed;inset:-22%;z-index:-1;pointer-events:none;
+ background:
+ radial-gradient(ellipse at 18% 25%,#00e5ff9c 0,transparent 34%),
+ radial-gradient(ellipse at 78% 22%,#a855f79c 0,transparent 36%),
+ radial-gradient(ellipse at 52% 78%,#087bffb3 0,transparent 38%),
+ radial-gradient(ellipse at 90% 85%,#00ffc366 0,transparent 30%);
+ filter:blur(24px);background-size:150% 150%;
+ animation:wa-neon-drift 17s ease-in-out infinite alternate;
+}
+@keyframes wa-aurora{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes wa-neon-drift{0%{transform:translate3d(-3%,1%,0) scale(1);filter:blur(24px) hue-rotate(0deg)}100%{transform:translate3d(3%,-2%,0) scale(1.08);filter:blur(34px) hue-rotate(35deg)}}
+nav{background:rgba(5,28,75,.76);border-bottom:1px solid #6edfff77;box-shadow:0 8px 35px #001e5c55}
+.hero{background:linear-gradient(125deg,rgba(0,91,190,.50),rgba(65,35,160,.44),rgba(0,179,210,.35));}
+.hero:before,.hero:after{border-color:#8af7ff99;box-shadow:0 0 55px #00cfff55,inset 0 0 45px #4d8dff44}
+.hero h1{background-image:linear-gradient(100deg,#fff 5%,#9dfaff 35%,#a9b7ff 62%,#fff 82%,#63eaff);text-shadow:0 0 32px #23cfff66}
+section{background:transparent}
+#hakkimda,#iletisim{background:linear-gradient(110deg,#0b5eb455,#5226a044,#087eae44)}
+#hizmetler{background:linear-gradient(120deg,#063d9144,#37218c55,#007b9c44)}
+.home-categories{background:linear-gradient(90deg,#006cc533,#5a2ab344,#00a7bd33)}
+.card,.cartbox,.contactbox,.trackbox{
+ background:linear-gradient(145deg,rgba(12,56,121,.86),rgba(23,48,119,.82),rgba(5,92,132,.82));
+ border:1px solid #71d9ff88;box-shadow:0 12px 38px #001c5c55,inset 0 1px #ffffff1c;
+ backdrop-filter:blur(13px)
+}
+.card:hover{border-color:#9affff;box-shadow:0 14px 40px #00bfff55,0 0 18px #7b61ff44}
+.home-category{background:linear-gradient(120deg,#075baacc,#4a32aacc,#087f9dcc);border-color:#7cddff99}
+.home-category-icon{background:linear-gradient(145deg,#087edb,#5541b9)}
+.home-category:hover{background:linear-gradient(120deg,#087ddc,#653dc8,#00a9bd)}
+.pricing{background:linear-gradient(120deg,#064c9c99,#40258c99,#057eaa99)}
+.price-card.featured{border-color:#8cffff;box-shadow:0 0 34px #00dfff55}
+.btn{background:linear-gradient(105deg,#0879ff,#00b8d4,#6554e8);background-size:180% 180%;animation:wa-button-flow 6s ease infinite;box-shadow:0 8px 28px #007bff66}
+@keyframes wa-button-flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.btn.secondary{background:linear-gradient(110deg,#123f88dd,#3d3195dd);border-color:#7beaff99}
+.music{background:linear-gradient(110deg,#075da9,#4033a0);border-color:#85f6ff;box-shadow:0 8px 30px #00aaff77}
+.mobile-nav{background:rgba(6,31,82,.92)!important;border-color:#69dfff!important;backdrop-filter:blur(18px)}
+.mobile-nav a[aria-current=page]{background:linear-gradient(135deg,#0879e8,#5a3ac5,#00a6c7)!important}
+.step-icon{background:linear-gradient(135deg,#075ca9,#4632a2);border-color:#64dfff}
+.step:first-child .step-icon{background:linear-gradient(135deg,#007eb6,#295de0);border-color:#a4ffff}
+footer{background:linear-gradient(90deg,#062f6c66,#39227d66,#006e8866);border-color:#70dfff88;color:#e0efff}
+.eyebrow{color:#8ffaff;text-shadow:0 0 18px #00d9ff88}
+.section-head h2 span,.card h3,.social,.logo span{color:#8ffaff}
+@media(max-width:700px){
+ body{background-size:500% 500%}
+ body::before{inset:-12%;filter:blur(18px)}
+ .hero{background:linear-gradient(145deg,#0758a9aa,#4225a6aa,#008ba9aa)}
+ .card,.cartbox,.contactbox,.trackbox{backdrop-filter:blur(9px)}
+}
+@media(prefers-reduced-motion:reduce){body,body::before,.btn{animation:none!important}}
 
 </style>
 </head>
