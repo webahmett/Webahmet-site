@@ -1,4 +1,4 @@
-(()=>{
+(()=> {
   const KEY='webahmetMusicTime';
   if(window.__webAhmetMusicStarted)return;
   window.__webAhmetMusicStarted=true;
@@ -8,87 +8,59 @@
   audio.src='./paulyudin-chill-455250.mp3';
   audio.loop=true;
   audio.preload='auto';
-  audio.autoplay=true;
   audio.playsInline=true;
   audio.setAttribute('playsinline','');
   audio.volume=0.35;
-  audio.muted=false;
-  audio.style.cssText='position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:0.01;pointer-events:none;';
+  audio.style.cssText='position:fixed;width:1px;height:1px;left:0;bottom:0;opacity:0;pointer-events:none;';
   document.body.appendChild(audio);
 
-  let userInteracted=false;
+  const control=document.createElement('button');
+  control.type='button';
+  control.id='webAhmetMusicControl';
+  control.textContent='♫ Müziği aç';
+  control.setAttribute('aria-label','Arka plan müziğini aç');
+  control.style.cssText='position:fixed;right:16px;bottom:18px;z-index:1200;border:1px solid #7cceff;background:rgba(18,48,83,.96);color:#fff;border-radius:30px;padding:11px 16px;font:700 13px Arial,sans-serif;box-shadow:0 7px 24px #173b6650;cursor:pointer;backdrop-filter:blur(12px);';
+  document.body.appendChild(control);
+
+  const placeControl=()=>{
+    if(window.matchMedia('(max-width:700px)').matches){
+      control.style.bottom='calc(76px + env(safe-area-inset-bottom))';
+      if(document.querySelector('.bottom,.mobile-nav'))control.style.bottom='calc(76px + env(safe-area-inset-bottom))';
+    }else control.style.bottom='18px';
+  };
+  placeControl();
+  window.addEventListener('resize',placeControl);
+
   let savedTime=0;
-  let retryTimer=0;
-  let restoring=false;
   try{savedTime=Number(localStorage.getItem(KEY))||0}catch(e){}
-
-  const saveTime=()=>{
-    try{
-      if(Number.isFinite(audio.currentTime)&&audio.currentTime>0)
-        localStorage.setItem(KEY,String(audio.currentTime));
-    }catch(e){}
-  };
-
-  const restoreTime=()=>{
-    if(restoring||!Number.isFinite(audio.duration)||!Number.isFinite(savedTime))return;
-    if(savedTime>0&&savedTime<audio.duration-2){
-      restoring=true;
-      try{audio.currentTime=savedTime}catch(e){}
-    }
-  };
-
-  const play=()=>{
-    if(document.hidden||!userInteracted&&audio.paused&&audio.readyState===0)return;
-    audio.muted=false;
-    try{
-      const result=audio.play();
-      if(result&&typeof result.catch==='function')result.catch(()=>{});
-    }catch(e){}
-  };
-
-  const scheduleRecovery=()=>{
-    if(!userInteracted||document.hidden||retryTimer)return;
-    retryTimer=window.setTimeout(()=>{
-      retryTimer=0;
-      if(!document.hidden&&audio.paused&&audio.readyState>=2)play();
-    },900);
-  };
-
-  audio.addEventListener('loadedmetadata',restoreTime);
-  audio.addEventListener('timeupdate',saveTime);
-  audio.addEventListener('playing',()=>{if(retryTimer){clearTimeout(retryTimer);retryTimer=0;}});
-  audio.addEventListener('canplay',()=>{if(userInteracted&&audio.paused&&!document.hidden)play();});
-  audio.addEventListener('pause',scheduleRecovery);
-  audio.addEventListener('stalled',scheduleRecovery);
-  audio.addEventListener('waiting',scheduleRecovery);
-  audio.addEventListener('ended',()=>{if(userInteracted)play();});
-  audio.addEventListener('error',()=>{
-    console.warn('WebAhmet müzik dosyası yüklenemedi:',audio.error?.code);
+  let restored=false;
+  const saveTime=()=>{try{if(Number.isFinite(audio.currentTime)&&audio.currentTime>0)localStorage.setItem(KEY,String(audio.currentTime));}catch(e){}};
+  audio.addEventListener('loadedmetadata',()=>{
+    if(!restored&&savedTime>0&&savedTime<audio.duration-2){try{audio.currentTime=savedTime}catch(e){}}
+    restored=true;
   });
 
-  const unlock=()=>{
-    if(userInteracted)return;
-    userInteracted=true;
-    play();
-    ['pointerdown','touchstart','click','keydown'].forEach(type=>document.removeEventListener(type,unlock,true));
+  const update=(playing)=>{
+    control.textContent=playing?'♫ Müziği durdur':'♫ Müziği aç';
+    control.setAttribute('aria-label',playing?'Arka plan müziğini durdur':'Arka plan müziğini aç');
+    control.style.background=playing?'rgba(18,78,103,.96)':'rgba(18,48,83,.96)';
   };
-  ['pointerdown','touchstart','click','keydown'].forEach(type=>
-    document.addEventListener(type,unlock,{capture:true,passive:true})
-  );
-
-  play();
-  document.addEventListener('visibilitychange',()=>{
-    if(document.hidden)saveTime();
-    else if(userInteracted)play();
+  const play=async()=>{
+    try{await audio.play();update(true);return true;}
+    catch(error){update(false);return false;}
+  };
+  control.addEventListener('click',async()=>{
+    if(!audio.paused){audio.pause();update(false);return;}
+    await play();
   });
-  window.addEventListener('focus',()=>{if(userInteracted)play();});
-  window.addEventListener('online',()=>{
-    if(audio.error){audio.load();}
-    if(userInteracted)play();
-  });
-  window.addEventListener('pageshow',()=>{
-    if(userInteracted)play();
-  });
+  audio.addEventListener('playing',()=>update(true));
+  audio.addEventListener('pause',()=>update(false));
+  audio.addEventListener('ended',()=>{play();});
+  audio.addEventListener('error',()=>{control.textContent='♫ Müzik yüklenemedi';control.disabled=true;control.style.opacity='.7';});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)saveTime();});
   window.addEventListener('pagehide',saveTime);
   window.addEventListener('beforeunload',saveTime);
+
+  // Tarayıcı izin verirse sesli otomatik başlatmayı dene; izin vermezse görünür düğme hazır kalır.
+  play();
 })();
