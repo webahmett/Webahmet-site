@@ -667,7 +667,7 @@ document.getElementById('webahmetOrderForm').addEventListener('submit',async e=>
  btn.disabled=true;btn.textContent='Gönderiliyor...';n.classList.remove('order-success');
  try{
   const safeItems=items.slice(0,300);
-  const safeRequest=(String(d.get('request')||'').trim()+'\nSeçilen paketler: '+safeItems+'\nSite / proje adı: '+(String(d.get('siteName')||'').trim()||'Belirtilmedi')+'\nSite adresi: '+(makeSiteSlug(d.get('siteName'))?'https://webahmett.github.io/'+makeSiteSlug(d.get('siteName'))+'/':'Henüz belirlenmedi')+'\nSite türü: '+(d.get('siteType')||'Belirtilmedi')+'\nTasarım: '+(d.get('designStyle')||'Belirtilmedi')+'\nRenkler: '+(d.get('colorPreference')||'Belirtilmedi')+'\nSayfa sayısı: '+(d.get('pageCount')||'Belirtilmedi')+'\nÖzellikler: '+(d.get('features')||'Belirtilmedi')+'\nReferans / Not: '+(d.get('reference')||'Yok')).slice(0,5000);
+  const safeRequest=('Site / proje adı: '+(String(d.get('siteName')||'').trim()||'Belirtilmedi')+'\nSite adresi: '+(makeSiteSlug(d.get('siteName'))?'https://webahmett.github.io/'+makeSiteSlug(d.get('siteName'))+'/':'Henüz belirlenmedi')+'\n'+String(d.get('request')||'').trim()+'\nSeçilen paketler: '+safeItems+'\nSite türü: '+(d.get('siteType')||'Belirtilmedi')+'\nTasarım: '+(d.get('designStyle')||'Belirtilmedi')+'\nRenkler: '+(d.get('colorPreference')||'Belirtilmedi')+'\nSayfa sayısı: '+(d.get('pageCount')||'Belirtilmedi')+'\nÖzellikler: '+(d.get('features')||'Belirtilmedi')+'\nReferans / Not: '+(d.get('reference')||'Yok')).slice(0,5000);
   const safePrice=cart.reduce((sum,x)=>sum+(Number(x.price)||0),0);
   const data={
    name:String(d.get('name')||'').trim().slice(0,90),
