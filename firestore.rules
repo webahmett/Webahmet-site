@@ -21,7 +21,7 @@ service cloud.firestore {
       && request.resource.data.keys().hasOnly([
         "name", "contact", "email", "package", "billingType",
         "price", "request", "createdAt", "customerId",
-        "siteType", "designStyle", "colorPreference",
+        "siteName", "siteSlug", "siteType", "designStyle", "colorPreference",
         "pageCount", "features", "reference", "status", "payment"
       ])
       && request.resource.data.name is string
@@ -45,6 +45,13 @@ service cloud.firestore {
       && request.resource.data.createdAt == request.time
       && (!("customerId" in request.resource.data)
         || (signedIn() && request.resource.data.customerId == request.auth.uid))
+      && (!("siteName" in request.resource.data)
+        || (request.resource.data.siteName is string && request.resource.data.siteName.size() <= 80))
+      && (!("siteSlug" in request.resource.data)
+        || (request.resource.data.siteSlug is string
+          && request.resource.data.siteSlug.size() <= 50
+          && (request.resource.data.siteSlug.size() == 0
+            || request.resource.data.siteSlug.matches("^[a-z0-9-]+$"))))
       && (!("siteType" in request.resource.data)
         || (request.resource.data.siteType is string && request.resource.data.siteType.size() <= 100))
       && (!("designStyle" in request.resource.data)
@@ -58,9 +65,9 @@ service cloud.firestore {
       && (!("reference" in request.resource.data)
         || (request.resource.data.reference is string && request.resource.data.reference.size() <= 500))
       && (!("status" in request.resource.data)
-        || (request.resource.data.status is string && request.resource.data.status.size() <= 40))
+        || request.resource.data.status == "Yeni")
       && (!("payment" in request.resource.data)
-        || (request.resource.data.payment is string && request.resource.data.payment.size() <= 40));
+        || request.resource.data.payment in ["Ödeme bekliyor", "Ödeme bekleniyor", "Ücretsiz"]);
     }
 
     match /orders/{orderId} {
