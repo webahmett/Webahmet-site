@@ -674,7 +674,6 @@ document.getElementById('webahmetOrderForm').addEventListener('submit',async e=>
    contact:String(d.get('contact')||'').trim().slice(0,30),
    email:String(d.get('email')||currentUser?.email||'').trim().slice(0,120),
    package:safeItems,billingType:types.length===1?types[0]:'Karışık',price:safePrice,
-   siteName:String(d.get('siteName')||'').trim().slice(0,80),siteSlug:makeSiteSlug(d.get('siteName')),
    request:safeRequest,siteType:String(d.get('siteType')||'').slice(0,100),
    designStyle:String(d.get('designStyle')||'').slice(0,100),
    colorPreference:String(d.get('colorPreference')||'').trim().slice(0,160),
