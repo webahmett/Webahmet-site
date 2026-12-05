@@ -27,7 +27,7 @@ Firebase projesi: webahmet-465fb
 
 ## Güvenlik
 - Firebase web config tarayıcıda kullanıldığı için gizli anahtar değildir; API anahtarına HTTP referrer kısıtlaması ekle.
-- Admin yetkisi e-posta yerine Firebase Authentication UID'siyle sınırlandırılır.
+- Yönetici yetkisi Firestore kurallarında doğrulanmış `webahmett@gmail.com` e-posta adresiyle sınırlandırılır. Yönetici hesabında Google ile giriş ve e-posta doğrulaması açık olmalıdır.
 - GitHub'daki kuralları Firebase Console'da ayrıca **Publish** etmelisin.
 - Firebase Spark planı ücretsiz kota sınırlarına tabidir.
 - Bu sistem sipariş kaydı ve takibi sağlar; ödeme tahsilatı yapmaz.
