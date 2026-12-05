@@ -11,7 +11,7 @@ Firebase projesi: webahmet-465fb
 3. Authentication → Settings → Authorized domains bölümünde **webahmett.github.io** alan adının bulunduğunu doğrula.
 4. Firestore Database oluştur.
 5. Depodaki `firestore.rules` dosyasını Firestore → Rules alanına yapıştırıp **Publish** yap.
-6. GitHub deposundaki güncel `firestore.rules` dosyasının tamamını Firebase Console → Firestore Database → Rules alanına yapıştırıp **Publish** yap.
+6. GitHub deposundaki güncel `firestore.rules` dosyasının tamamını Firebase Console → Firestore Database → Rules alanına yapıştırıp **Publish** yap. **Yeni `siteName` ve `siteSlug` alanları için bu adım zorunludur; kurallar yayımlanmadan yeni siparişler yönetim paneline kaydedilemez.**
 7. Yönetici erişimi yalnızca doğrulanmış `webahmett@gmail.com` Google hesabına verilir. Yönetici paneline bu hesapla giriş yap.
 
 ## Kullanım
@@ -19,6 +19,10 @@ Firebase projesi: webahmet-465fb
 - Mağaza formunda Google ile giriş yapan müşterinin siparişi kendi Firebase UID'sine bağlanır.
 - Müşteri `hesabim.html` sayfasında yalnızca kendi hesabına bağlı siparişleri gerçek zamanlı takip eder.
 - Misafir siparişleri hesap ekranında görünmez; yönetici panelinde görünür.
+- Yeni siparişler varsayılan olarak **Yeni / Onay bekliyor** durumunda açılır.
+- Yönetici **Siparişi Onayla** düğmesine basmadan sipariş Hazırlanıyor veya başka bir yapım aşamasına geçirilemez.
+- Proje oluşturma formunda yalnızca onaylanmış siparişler seçilebilir; onaysız sipariş için proje kaydı oluşturulamaz.
+- Sipariş listesinde müşterinin yazdığı site adı ve URL kısa adı gösterilir.
 - Sipariş aşaması ve ödeme bilgisi yalnızca yönetici tarafından değiştirilebilir.
 - Siparişler `orders`, müşteri kartları `customers`, web projeleri `projects` koleksiyonlarında tutulur.
 
