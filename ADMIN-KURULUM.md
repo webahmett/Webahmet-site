@@ -10,9 +10,8 @@ Firebase projesi: webahmet-465fb
 2. **Authentication → Get started → Sign-in method → Google → Enable** adımlarını tamamla.
 3. Authentication → Settings → Authorized domains bölümünde **webahmett.github.io** alan adının bulunduğunu doğrula.
 4. Firestore Database oluştur.
-5. Depodaki `firestore.rules` dosyasını Firestore → Rules alanına yapıştırıp **Publish** yap.
-6. GitHub deposundaki güncel `firestore.rules` dosyasının tamamını Firebase Console → Firestore Database → Rules alanına yapıştırıp **Publish** yap. **Bu adım, yeni siparişlerin veritabanı düzeyinde yalnızca “Yeni” durumuyla açılmasını güvenceye almak için zorunludur. Site adı, sipariş açıklamasında saklandığından eski kurallarla da kayıt edilebilir.**
-7. Yönetici erişimi yalnızca doğrulanmış `webahmett@gmail.com` Google hesabına verilir. Yönetici paneline bu hesapla giriş yap.
+5. GitHub deposundaki güncel `firestore.rules` dosyasının tamamını Firebase Console → Firestore Database → Rules alanına yapıştırıp **Publish** yap. Bu, yeni siparişlerin veritabanı düzeyinde yalnızca “Yeni” durumuyla açılmasını güvenceye alır.
+6. Yönetici erişimi yalnızca doğrulanmış `webahmett@gmail.com` Google hesabına verilir. Yönetici paneline bu hesapla giriş yap.
 
 ## Kullanım
 - Misafir sipariş akışı korunmuştur.
