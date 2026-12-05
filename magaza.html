@@ -702,10 +702,13 @@ document.getElementById('webahmetOrderForm').addEventListener('submit',async e=>
    console.error('Sipariş e-postası gönderilemedi:',mailErr);
    emailError=mailErr.message||'E-posta gönderilemedi';
   }
-  if(!panelSaved&&!emailSent)throw new Error('Sipariş ne yönetim paneline ne de e-postaya ulaştırılabildi. Panel: '+panelError+' / E-posta: '+emailError);
+  if(!panelSaved){
+   n.classList.remove('order-success');
+   n.textContent='Sipariş tamamlanamadı: Yönetim paneline kayıt yapılamadı ('+panelError+'). '+(emailSent?'Bildirim e-postası gönderilmiş olabilir ancak sipariş panelde kayıtlı değil. Lütfen yeni sipariş göndermeden önce WebAhmet ile iletişime geç. ':'E-posta bildirimi de gönderilemedi ('+emailError+'). Lütfen bağlantını kontrol edip tekrar dene. ')+'Sepetin korunmuştur.';
+   return;
+  }
   n.classList.add('order-success');
-  let result='Sipariş numaran: '+orderId+'. ';
-  result+=panelSaved?'Yönetim paneline kaydedildi. ':'Yönetim paneli kaydı başarısız: '+panelError+'. ';
+  let result='Sipariş numaran: '+orderId+'. Yönetim paneline kaydedildi. ';
   result+=emailSent?'Gmail bildirimi gönderildi. ':'E-posta bildirimi gönderilemedi: '+emailError+'. ';
   result+=currentUser?'Müşteri hesabınla takip edebilirsin.':'Sipariş takibi için Google ile giriş yapabilirsin.';
   n.textContent='Siparişin alındı! '+result;
