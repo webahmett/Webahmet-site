@@ -55,18 +55,40 @@ jobs:
         env:
           WEBAHMET_KEYSTORE_BASE64: ${{ secrets.WEBAHMET_KEYSTORE_BASE64 }}
           WEBAHMET_KEYSTORE_PASSWORD: ${{ secrets.WEBAHMET_KEYSTORE_PASSWORD }}
+          WEBAHMET_KEY_PASSWORD: ${{ secrets.WEBAHMET_KEY_PASSWORD }}
+          WEBAHMET_KEY_ALIAS: ${{ secrets.WEBAHMET_KEY_ALIAS }}
+        shell: bash
         run: |
-          if [ -n "$WEBAHMET_KEYSTORE_BASE64" ] && [ -n "$WEBAHMET_KEYSTORE_PASSWORD" ]; then
-            echo "$WEBAHMET_KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/webahmet-release.jks"
-            echo "WEBAHMET_KEYSTORE_FILE=$RUNNER_TEMP/webahmet-release.jks" >> "$GITHUB_ENV"
-            echo "WEBAHMET_KEY_ALIAS=webahmet" >> "$GITHUB_ENV"
-            echo "WEBAHMET_KEYSTORE_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
-            echo "WEBAHMET_KEY_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
-            echo "available=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "Permanent signing secrets are not configured; release publishing is skipped."
+          set -euo pipefail
+          if [[ -z "${WEBAHMET_KEYSTORE_BASE64:-}" && -z "${WEBAHMET_KEYSTORE_PASSWORD:-}" ]]; then
+            echo "Kalıcı imzalama sırları henüz tanımlı değil; test APK'sı üretildi, yayın APK'sı atlanıyor."
             echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
           fi
+          if [[ -z "${WEBAHMET_KEYSTORE_BASE64:-}" || -z "${WEBAHMET_KEYSTORE_PASSWORD:-}" ]]; then
+            echo "::error::WEBAHMET_KEYSTORE_BASE64 ve WEBAHMET_KEYSTORE_PASSWORD birlikte tanımlanmalıdır."
+            exit 1
+          fi
+
+          KEYSTORE="$RUNNER_TEMP/webahmet-release.jks"
+          KEY_ALIAS="${WEBAHMET_KEY_ALIAS:-webahmet}"
+          KEY_PASSWORD="${WEBAHMET_KEY_PASSWORD:-$WEBAHMET_KEYSTORE_PASSWORD}"
+          printf '%s' "$WEBAHMET_KEYSTORE_BASE64" | tr -d '\r\n ' | base64 --decode > "$KEYSTORE"
+          if [[ ! -s "$KEYSTORE" ]]; then
+            echo "::error::Keystore dosyası boş. WEBAHMET_KEYSTORE_BASE64 sırrını yeniden kontrol et."
+            exit 1
+          fi
+          if ! keytool -list -keystore "$KEYSTORE" -storepass "$WEBAHMET_KEYSTORE_PASSWORD" -alias "$KEY_ALIAS" >/dev/null 2>&1; then
+            echo "::error::Keystore açılamadı veya alias bulunamadı. Base64, keystore parolası ve alias değerlerini kontrol et."
+            exit 1
+          fi
+
+          echo "::add-mask::$KEY_PASSWORD"
+          echo "WEBAHMET_KEYSTORE_FILE=$KEYSTORE" >> "$GITHUB_ENV"
+          echo "WEBAHMET_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+          echo "WEBAHMET_KEYSTORE_PASSWORD=$WEBAHMET_KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+          echo "WEBAHMET_KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+          echo "available=true" >> "$GITHUB_OUTPUT"
 
       - name: Build signed release APK
         if: steps.signing.outputs.available == 'true'
