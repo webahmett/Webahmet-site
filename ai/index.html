@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071426"><meta name="description" content="NOVA - WEBAHMET kişisel sesli asistan">
+<link rel="manifest" href="./manifest.json"><title>NOVA · WEBAHMET AI</title>
+<style>
+:root{color-scheme:dark;--bg:#071426;--panel:#102640;--line:#204568;--blue:#087cff;--cyan:#37ddeb;--muted:#9bb7d1;--white:#eaf4ff}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% -15%,#164b7a 0,transparent 48%),radial-gradient(ellipse at 100% 80%,#063a65 0,transparent 40%),linear-gradient(145deg,#071426,#0a1d33 60%,#071426);font-family:Inter,system-ui,Arial;color:var(--white)}
+button,input{font:inherit}.shell{width:min(900px,100%);margin:auto;padding:22px 18px 32px;min-height:100dvh;display:flex;flex-direction:column}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:12px;font-weight:850;letter-spacing:.4px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#1685ff,#39dcff);display:grid;place-items:center;box-shadow:0 0 30px #1685ff55;font-size:20px}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:1.5px;margin-top:3px}.status{font-size:12px;color:#9db2c7;border:1px solid var(--line);padding:8px 11px;border-radius:99px}.status:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#647b91;margin-right:7px}.status.on:before{background:#35e5a0;box-shadow:0 0 10px #35e5a0}
+.hero{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px 0 20px}.orb{width:180px;height:180px;border-radius:50%;display:grid;place-items:center;position:relative;margin-bottom:28px;background:radial-gradient(circle at 50% 50%,#1b8dff33 0 30%,#12385c66 55%,#0b1b2c 72%);border:1px solid #2e9dff55;box-shadow:0 0 70px #087bff22,inset 0 0 40px #178dff20}.orb:before,.orb:after{content:"";position:absolute;inset:-12px;border:1px solid #2588ff55;border-radius:50%;animation:pulse 3s ease-out infinite}.orb:after{inset:-25px;animation-delay:1.5s}.orb.listening{box-shadow:0 0 90px #1b9cff55,inset 0 0 45px #168cff44}.orb.listening:before,.orb.listening:after{border-color:#41dcff;animation-duration:1.3s}.orb span{font-size:54px;color:#7ce9ff;text-shadow:0 0 24px #36bfff;position:relative;z-index:1;animation:coreGlow 2.8s ease-in-out infinite}.hero h1{font-size:clamp(27px,6vw,42px);margin:0 0 10px;letter-spacing:-1.4px}.hero p{margin:0;color:var(--muted);max-width:500px;line-height:1.6;font-size:14px}.hint{margin-top:19px;color:#b4d5ef;font-size:13px;background:#10253a;border:1px solid #1b4162;border-radius:12px;padding:10px 14px}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:24px 0}.btn{border:1px solid var(--line);background:#102238;color:var(--white);padding:12px 18px;border-radius:13px;cursor:pointer;transition:.2s}.btn:hover{border-color:#3b9dff;transform:translateY(-1px)}.btn.primary{background:linear-gradient(110deg,#1678ed,#14a9d8);border:0;box-shadow:0 8px 26px #087bff33;font-weight:750}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.chat{width:100%;max-width:700px;margin:0 auto;background:#0a1928cc;border:1px solid var(--line);border-radius:18px;padding:14px;backdrop-filter:blur(16px)}.messages{max-height:210px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:2px 2px 12px}.msg{max-width:88%;padding:11px 13px;border-radius:13px;font-size:13px;line-height:1.5;white-space:pre-wrap}.msg.ai{align-self:flex-start;background:#102b43;color:#d9f1ff;border:1px solid #1b4566}.msg.user{align-self:flex-end;background:#1266bb;color:white}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}.tools select{flex:1;min-width:150px;border:1px solid var(--line);background:#071321;color:white;border-radius:11px;padding:10px}.tools button{border:1px solid var(--line);background:#102238;color:#dff5ff;border-radius:11px;padding:10px 12px;cursor:pointer}.compose{display:flex;gap:8px}.compose input{min-width:0;flex:1;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:12px;outline:none}.compose input:focus{border-color:#2588ff}.send{border:0;background:#167de9;color:white;border-radius:12px;padding:0 16px;font-weight:700}
+.foot{text-align:center;color:#6e879e;font-size:11px;line-height:1.6;padding:18px 0 0}@media(max-width:520px){.dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:94px;padding:12px}}.privacy{font-size:11px;color:#829bb1;text-align:center;margin-top:12px}
+@keyframes pulse{0%{transform:scale(.94);opacity:.8}100%{transform:scale(1.22);opacity:0}}@keyframes coreGlow{0%,100%{transform:scale(.96);filter:drop-shadow(0 0 8px #37ddeb)}50%{transform:scale(1.08);filter:drop-shadow(0 0 22px #087cff)}}.dashboard{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;margin:0 auto 18px}.tile{position:relative;overflow:hidden;background:linear-gradient(145deg,#102b46dd,#0a1b2ddd);border:1px solid #235078;border-radius:16px;padding:14px;min-height:104px;box-shadow:inset 0 1px #ffffff08;transition:transform .25s,border-color .25s}.tile:hover{transform:translateY(-3px);border-color:#37ddeb}.tile:after{content:"";position:absolute;width:70px;height:70px;border-radius:50%;right:-28px;bottom:-35px;background:#087cff22;filter:blur(4px)}.tile-icon{font-size:20px;color:#37ddeb}.tile b{display:block;font-size:11px;letter-spacing:1px;margin:9px 0 4px}.tile small{color:#9bb7d1;font-size:11px}.section-label{color:#82a9ca;font-size:10px;letter-spacing:2px;font-weight:800;margin:0 0 10px 2px}.tile-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:#f2b84b;margin-right:6px;box-shadow:0 0 9px #f2b84b}
+@media(max-width:520px){.shell{padding:16px 14px 24px}.orb{width:150px;height:150px}.status{font-size:10px}.hero{padding-top:24px}.btn{padding:11px 14px}}
+
+/* NOVA animated holographic environment */
+body{isolation:isolate;overflow-x:hidden;background:#050f20}
+body:before{content:"";position:fixed;inset:-35%;z-index:-3;pointer-events:none;background:conic-gradient(from 0deg at 50% 50%,transparent 0 18%,#087cff22 24%,transparent 31% 48%,#37ddeb20 55%,transparent 62% 78%,#246bff22 85%,transparent 92%);filter:blur(55px);animation:nebulaSpin 34s linear infinite}
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:radial-gradient(2px 2px at 12% 18%,#b7f6ffbb 45%,transparent 70%),radial-gradient(1px 1px at 78% 23%,#65baffcc 45%,transparent 70%),radial-gradient(2px 2px at 88% 76%,#8cecffaa 45%,transparent 70%),radial-gradient(1px 1px at 31% 82%,#ffffff99 45%,transparent 70%),radial-gradient(1px 1px at 57% 55%,#65baffaa 45%,transparent 70%);background-size:330px 290px,410px 360px,370px 330px,290px 310px,450px 390px;animation:starDrift 48s linear infinite;opacity:.75}
+.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ambient .beam{position:absolute;width:55vw;height:55vw;min-width:260px;min-height:260px;border-radius:50%;filter:blur(70px);opacity:.2;mix-blend-mode:screen}
+.ambient .beam.one{left:-18%;top:5%;background:radial-gradient(circle,#087cff 0,transparent 68%);animation:floatOne 17s ease-in-out infinite alternate}
+.ambient .beam.two{right:-20%;top:35%;background:radial-gradient(circle,#16d9ed 0,transparent 68%);animation:floatTwo 21s ease-in-out infinite alternate}
+.ambient .beam.three{left:28%;bottom:-42%;background:radial-gradient(circle,#315bff 0,transparent 68%);animation:floatThree 19s ease-in-out infinite alternate}
+.ambient .gridline{position:absolute;inset:35% -30% -35%;opacity:.13;background-image:linear-gradient(#3b9dff44 1px,transparent 1px),linear-gradient(90deg,#3b9dff44 1px,transparent 1px);background-size:48px 48px;transform:perspective(420px) rotateX(62deg);transform-origin:top center;mask-image:linear-gradient(to bottom,transparent,#000 20%,#000 72%,transparent);animation:gridFlow 14s linear infinite}
+.shell{position:relative}
+.top,.hero,.dashboard,.chat,.foot{position:relative}
+.logo{animation:logoPulse 4s ease-in-out infinite}
+.tile{backdrop-filter:blur(14px)}
+.tile:nth-child(1){animation:tileFloat 6s ease-in-out infinite}
+.tile:nth-child(2){animation:tileFloat 6s ease-in-out -1.5s infinite}
+.tile:nth-child(3){animation:tileFloat 6s ease-in-out -3s infinite}
+.tile:nth-child(4){animation:tileFloat 6s ease-in-out -4.5s infinite}
+.orb{box-shadow:0 0 45px #087bff33,0 0 110px #087bff20,inset 0 0 40px #178dff30}
+.orb:before{box-shadow:0 0 22px #168cff55}
+.orb:after{border-style:dashed;opacity:.65;animation:orbitDash 22s linear infinite}
+.orb span{animation:coreGlow 2.8s ease-in-out infinite,iconTurn 18s linear infinite}
+@keyframes nebulaSpin{to{transform:rotate(360deg) scale(1.08)}}
+@keyframes starDrift{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(-18px,24px,0)}100%{transform:translate3d(12px,-18px,0)}}
+@keyframes floatOne{to{transform:translate(22vw,15vh) scale(1.25)}}
+@keyframes floatTwo{to{transform:translate(-18vw,-12vh) scale(1.18)}}
+@keyframes floatThree{to{transform:translate(8vw,-18vh) scale(1.3)}}
+@keyframes gridFlow{to{background-position:0 48px,48px 0}}
+@keyframes logoPulse{0%,100%{box-shadow:0 0 20px #1685ff55}50%{box-shadow:0 0 38px #37ddeb99,0 0 65px #087cff44}}
+@keyframes tileFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes orbitDash{to{transform:rotate(360deg)}}
+@keyframes iconTurn{to{rotate:360deg}}
+@media(max-width:520px){.ambient .beam{filter:blur(48px);opacity:.16}.ambient .gridline{background-size:36px 36px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}.ambient .beam{opacity:.08}}
+
+
+
+/* Categorized holographic command center */
+.module-hub{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin:clamp(26px,7vh,70px) auto 22px}
+.module-card{position:relative;isolation:isolate;overflow:hidden;min-height:154px;border:1px solid #236092;border-radius:22px;padding:20px;text-align:left;color:#eaf8ff;background:linear-gradient(145deg,#102e4ddd,#071a2ddd);box-shadow:inset 0 1px #ffffff12,0 12px 38px #00132966;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;cursor:pointer;transition:transform .55s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+.module-card:before{content:"";position:absolute;inset:-80% 25% 20% -30%;z-index:-1;background:radial-gradient(circle,#168cff55,transparent 65%);animation:moduleAura 7s ease-in-out infinite alternate}
+.module-card:hover{transform:translateY(-5px) scale(1.015);border-color:#4ce9ff;box-shadow:0 0 28px #087cff44,inset 0 1px #ffffff22}
+.module-symbol{font-size:34px;color:#69eaff;text-shadow:0 0 18px #168cff;line-height:1}.module-name{font-size:14px;font-weight:850;letter-spacing:1.3px}.module-card small{font-size:11px;color:#9abbd8}
+.module-glow{position:absolute;width:100px;height:100px;right:-30px;bottom:-48px;border:1px solid #37ddeb66;border-radius:50%;box-shadow:0 0 30px #168cff33}
+.module-page{display:none;width:100%;margin:22px auto 30px;opacity:0;transform:translateY(18px) scale(.98)}
+.module-page.visible{display:block;animation:pageEnter .55s cubic-bezier(.2,.8,.2,1) forwards}
+.page-heading{display:flex;align-items:center;gap:14px;margin:20px 0 22px}.page-heading h2{font-size:clamp(22px,5vw,30px);letter-spacing:2px;margin:4px 0 0}.eyebrow{font-size:9px;letter-spacing:2px;color:#6fbee9}
+.back-module{border:1px solid #27557a;border-radius:12px;background:#0b2137;color:#ccefff;padding:10px 12px;font-size:11px;cursor:pointer;white-space:nowrap}.live-dot{margin-left:auto;font-size:9px;letter-spacing:1px;color:#7ee8bd}
+.house-layout{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,.8fr);gap:14px;align-items:stretch}
+.floor-map{min-height:410px;position:relative;overflow:hidden;border:1px solid #23618c;border-radius:22px;padding:38px 16px 16px;background:linear-gradient(145deg,#0b2741dd,#061426ee);box-shadow:inset 0 0 45px #087cff18,0 18px 50px #00101f88;display:grid;grid-template-columns:1.2fr .8fr;grid-template-rows:1fr .9fr;gap:8px}
+.map-topline{position:absolute;top:14px;left:17px;right:17px;display:flex;justify-content:space-between;font-size:8px;letter-spacing:2px;color:#6fbde7}
+.room{position:relative;border:1px solid #3a83aa88;border-radius:13px;background:linear-gradient(145deg,#123b5866,#0a213766);min-height:135px;padding:12px;box-shadow:inset 0 0 24px #168cff0c}.room b{font-size:9px;letter-spacing:1.3px;color:#83c9ed}
+.living{grid-column:1;grid-row:1}.bedroom{grid-column:2;grid-row:1}.utility{grid-column:2;grid-row:2}.home-pin{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);z-index:5;border-color:#8af5ff;background:radial-gradient(circle,#155b86,#08223dee);box-shadow:0 0 28px #37ddeb88}
+.device-pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:54px;border:1px solid #38cfff88;border-radius:12px;padding:8px 6px;background:#08223bdd;color:#8ceaff;font-size:21px;box-shadow:0 0 18px #087cff33;cursor:pointer;animation:pinPulse 3s ease-in-out infinite}
+.device-pin small{font-size:7px;letter-spacing:1px;color:#d7f7ff}.tv-pin{left:14px;bottom:17px}.phone-pin{left:18px;top:58px}.pc-pin{right:16px;bottom:17px}.washer-pin{right:17px;bottom:17px}
+.map-scan{position:absolute;inset:38px 0 0;pointer-events:none;background:linear-gradient(115deg,transparent 35%,#37ddeb0b 48%,#37ddeb22 50%,transparent 54%);transform:translateX(-100%);animation:mapSweep 7s linear infinite}
+.device-panel{border:1px solid #245477;border-radius:20px;background:#091c30d9;padding:14px;display:flex;flex-direction:column;gap:8px}.panel-title{font-size:9px;letter-spacing:1.8px;color:#75c8ee;margin:2px 0 5px}
+.device-row{display:grid;grid-template-columns:28px 1fr;grid-template-rows:auto auto;gap:2px 8px;align-items:center;text-align:left;border:1px solid #1d4667;border-radius:12px;padding:10px;background:#0c2740;color:#e7f7ff;cursor:pointer}
+.device-row>span{grid-row:1/3;color:#55dcff;font-size:20px}.device-row b{font-size:11px}.device-row small{font-size:9px;color:#91b3ce}.device-row:focus,.device-row:hover{border-color:#37ddeb}
+.device-info{margin-top:auto;border:1px dashed #28648a;border-radius:12px;padding:12px;color:#9cc9e3;font-size:10px;line-height:1.5}
+.module-note{font-size:10px;line-height:1.6;color:#7e9db8;margin:12px 4px}
+.feature-panel{min-height:260px;border:1px solid #23577d;border-radius:22px;background:radial-gradient(circle at 50% 0,#1262a544,transparent 60%),#091b2e;padding:30px 22px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.feature-icon{font-size:48px;color:#65e6ff;text-shadow:0 0 25px #168cff}.feature-panel h3{font-size:18px;margin:14px 0 6px}.feature-panel p{font-size:12px;line-height:1.7;color:#a4c3dc;max-width:440px}.coming-tag{margin-top:12px;border:1px solid #32759a;border-radius:99px;padding:8px 12px;font-size:9px;letter-spacing:1.5px;color:#7be7ff}
+.assistant-view{display:none}.assistant-view.active{display:flex;animation:pageEnter .55s forwards}
+body.show-assistant .module-hub{display:none}body.show-assistant .assistant-view{display:flex}body.show-assistant .chat{display:block}body.show-assistant .module-page{display:none!important}body.show-assistant .dashboard{display:none!important}
+body.show-house .module-hub,body.show-pc .module-hub,body.show-health .module-hub,body.show-finance .module-hub{display:none}
+body.show-house #housePage,body.show-pc #pcPage,body.show-health #healthPage,body.show-finance #financePage{display:block}
+body.show-house #housePage.visible,body.show-pc #pcPage.visible,body.show-health #healthPage.visible,body.show-finance #financePage.visible{animation:pageEnter .55s forwards}
+body.show-house .hero,body.show-pc .hero,body.show-health .hero,body.show-finance .hero,body.show-house .chat,body.show-pc .chat,body.show-health .chat,body.show-finance .chat{display:none}
+body.show-house .dashboard,body.show-pc .dashboard,body.show-health .dashboard,body.show-finance .dashboard{display:none!important}
+body:not(.show-assistant) .chat{display:none}
+body.module-launching .module-card.selected{transform:scale(1.16);opacity:0;filter:blur(5px)}
+body.module-launching .module-hub{perspective:800px}
+@keyframes moduleAura{to{transform:translate(25%,18%) scale(1.4);opacity:.45}}@keyframes pageEnter{to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pinPulse{0%,100%{box-shadow:0 0 12px #087cff33}50%{box-shadow:0 0 24px #37ddeb77}}@keyframes mapSweep{0%{transform:translateX(-100%)}55%,100%{transform:translateX(100%)}}
+@media(max-width:620px){.module-hub{gap:10px;margin:22px auto}.module-card{min-height:132px;padding:15px;border-radius:17px}.module-symbol{font-size:29px}.house-layout{grid-template-columns:1fr}.floor-map{min-height:360px}.device-panel{display:grid;grid-template-columns:1fr 1fr}.panel-title,.device-info{grid-column:1/-1}.device-row{padding:9px 7px}}
+@media(prefers-reduced-motion:reduce){.module-card,.module-page,.map-scan,.device-pin{animation:none!important;transition:none!important}}
+
+/* Minimal cockpit + cinematic activation */
+.top .brand small,.hero h1,.hero p,.hint,.dashboard,.section-label,.privacy,.foot{display:none!important}
+.status{font-size:0;width:12px;height:12px;padding:0;border:0;background:#173e60;box-shadow:0 0 12px #168cff55}
+.status:before{margin:0;width:7px;height:7px}
+.hero{padding:24px 0 16px;flex:0 0 auto}
+.orb{width:clamp(150px,42vw,210px);height:clamp(150px,42vw,210px);margin-bottom:12px}
+.chat{margin-top:10px}
+.messages:empty{display:none}
+.ambient .gridline{opacity:.08}
+.pair-tools{display:flex;gap:8px;width:min(420px,100%);margin:0 auto 10px}
+.pair-tools input{min-width:0;flex:1;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px}
+.boot-screen{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:radial-gradient(circle,#0b3760ee 0,#06162bf5 52%,#020812 100%);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility .45s}
+.boot-screen.active{opacity:1;visibility:visible}
+.boot-core{position:relative;width:min(76vw,310px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center}
+.boot-core:before,.boot-core:after{content:"";position:absolute;inset:0;border:1px solid #38dfff99;border-radius:50%;box-shadow:0 0 28px #087cff66,inset 0 0 25px #087cff33}
+.boot-core:before{animation:bootSpin 3s linear infinite;border-style:dashed}
+.boot-core:after{inset:13%;border-color:#168cffbb;animation:bootSpin 2s linear infinite reverse}
+.boot-ring{position:absolute;inset:-12%;border:1px solid #37ddeb88;border-radius:50%;animation:bootExpand 1.8s ease-out both}
+.boot-ring:nth-child(2){inset:-25%;animation-delay:.12s}
+.boot-ring:nth-child(3){inset:-38%;animation-delay:.24s}
+.boot-scan{position:absolute;inset:4%;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 72%,#37ddeb99 84%,transparent 91%);mask:radial-gradient(circle,transparent 57%,#000 59% 61%,transparent 63%);animation:bootSpin 1.5s linear infinite}
+.boot-word{font-size:clamp(30px,8vw,48px);font-weight:900;letter-spacing:.28em;padding-left:.28em;color:#eafaff;text-shadow:0 0 12px #37ddeb,0 0 36px #087cff;animation:bootText 1.7s ease both}
+.boot-caption{position:absolute;bottom:-22%;width:100%;text-align:center;font-size:10px;letter-spacing:.42em;color:#7beaff;text-shadow:0 0 12px #087cff}
+@keyframes bootSpin{to{transform:rotate(360deg)}}
+@keyframes bootExpand{0%{transform:scale(.35);opacity:0}35%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+@keyframes bootText{0%{opacity:0;transform:scale(.7);filter:blur(8px)}35%{opacity:1;transform:scale(1.04);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@media(max-width:520px){.hero{padding-top:14px}.chat{padding:11px}.tools{gap:6px}.tools select{min-width:110px}}
+
+
+/* EVİM launch: focus the house emblem before entering */
+.module-card.selected{z-index:8;transform:scale(1.52);opacity:1;filter:drop-shadow(0 0 34px #168cffaa);border-color:#70efff;background:radial-gradient(circle,#15588a,#071a2d 72%)}
+.module-card.selected .module-symbol{transform:scale(1.65);color:#e7fcff;text-shadow:0 0 28px #37ddeb,0 0 58px #087cff;transition:transform .42s cubic-bezier(.15,.8,.2,1)}
+.module-card.selected .module-name{transform:scale(1.18);transform-origin:left center;transition:transform .42s}
+
+
+/* Central NOVA core with orbital category stations */
+.module-hub.orbit-hub{position:relative;display:block;width:min(100%,560px);height:min(67vh,540px);min-height:440px;margin:clamp(12px,4vh,36px) auto 18px;isolation:isolate}
+.orbit-hub:before{content:"";position:absolute;left:50%;top:50%;width:min(78vw,410px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #1e6a9b66;border-radius:50%;box-shadow:0 0 45px #087cff14,inset 0 0 35px #087cff0d;animation:orbitBreath 5s ease-in-out infinite}
+.orbit-hub:after{content:"";position:absolute;left:50%;top:50%;width:min(62vw,320px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px dashed #39dfff55;border-radius:50%;animation:orbitRotate 32s linear infinite;pointer-events:none}
+.orbit-track{position:absolute;left:50%;top:50%;border:1px solid #168cff33;border-radius:50%;pointer-events:none;transform:translate(-50%,-50%) rotate(-18deg);width:min(94vw,500px);height:min(53vw,285px)}
+.orbit-track.orbit-two{width:min(72vw,390px);height:min(90vw,440px);transform:translate(-50%,-50%) rotate(24deg);border-style:dotted;opacity:.55}
+.orbit-card{position:absolute;width:clamp(112px,27vw,150px);min-height:116px;padding:13px 10px;align-items:center;text-align:center;justify-content:center;border-radius:50%;aspect-ratio:1;gap:5px;z-index:2;transform:translate(-50%,-50%);animation:stationFloat 5s ease-in-out infinite}
+.orbit-house{left:22%;top:19%}.orbit-finance{left:78%;top:19%;animation-delay:-.8s}.orbit-pc{left:22%;top:79%;animation-delay:-1.7s}.orbit-health{left:78%;top:79%;animation-delay:-3.2s}
+.orbit-card .module-symbol{font-size:29px}.orbit-card .module-name{font-size:10px;letter-spacing:.8px}.orbit-card small{font-size:9px}
+.module-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(142px,39vw,194px);aspect-ratio:1;border-radius:50%;border:1px solid #51dfffaa;background:radial-gradient(circle at 50% 40%,#1a8fff66,#0b3152ee 58%,#06182a 78%);box-shadow:0 0 35px #087cff66,0 0 90px #087cff33,inset 0 0 32px #37ddeb33;color:#eafaff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;z-index:3;cursor:pointer;overflow:visible;transition:transform .4s,box-shadow .4s}
+.module-core:before,.module-core:after,.core-rings{content:"";position:absolute;inset:-12px;border:1px solid #37ddeb88;border-radius:50%;animation:coreOrbit 8s linear infinite}
+.module-core:after{inset:-24px;border-style:dashed;border-color:#168cff99;animation-duration:16s;animation-direction:reverse}
+.core-rings{inset:-36px;border-color:#168cff55;border-style:dotted;animation-duration:25s}
+.module-core:hover{transform:translate(-50%,-50%) scale(1.06);box-shadow:0 0 55px #37ddeb88,0 0 120px #087cff55,inset 0 0 42px #37ddeb44}
+.core-star{font-size:44px;color:#9af4ff;text-shadow:0 0 14px #37ddeb,0 0 35px #087cff;animation:coreGlow 2.5s ease-in-out infinite}
+.module-core b{font-size:13px;letter-spacing:2px}.module-core small{font-size:9px;letter-spacing:4px;color:#8bdff6}
+.orbit-caption{position:absolute;left:50%;top:calc(50% + clamp(108px,27vw,135px));transform:translateX(-50%);white-space:nowrap;font-size:8px;letter-spacing:3px;color:#6499bd;text-shadow:0 0 10px #087cff66}
+.module-card.selected{z-index:9;left:50%;top:50%;transform:translate(-50%,-50%) scale(2.45);opacity:1;filter:drop-shadow(0 0 34px #168cffaa);border-color:#70efff;background:radial-gradient(circle,#15588a,#071a2d 72%);transition:left .58s cubic-bezier(.15,.8,.2,1),top .58s cubic-bezier(.15,.8,.2,1),transform .58s cubic-bezier(.15,.8,.2,1),opacity .45s}
+.module-card.selected .module-symbol{transform:scale(1.25);color:#e7fcff;text-shadow:0 0 28px #37ddeb,0 0 58px #087cff}
+.module-card.selected .module-name{transform:scale(1.1)}
+body.module-launching .orbit-card:not(.selected){opacity:.25;filter:blur(2px);transition:opacity .45s,filter .45s}
+body.module-launching .module-core{opacity:1;transform:translate(-50%,-50%) scale(1.1)}
+@keyframes orbitBreath{50%{box-shadow:0 0 70px #087cff2a,inset 0 0 55px #087cff1c;opacity:.7}}
+@keyframes orbitRotate{to{rotate:360deg}}
+@keyframes coreOrbit{to{rotate:360deg}}
+@keyframes stationFloat{0%,100%{margin-top:0}50%{margin-top:-8px}}
+@media(max-width:390px){.module-hub.orbit-hub{min-height:410px;height:60vh}.orbit-card{width:108px;min-height:108px}.orbit-house{left:22%;top:19%}.orbit-finance{left:78%;top:19%}.orbit-pc{left:22%;top:79%}.orbit-health{left:78%;top:79%}.module-core{width:140px}.orbit-caption{top:calc(50% + 105px)}}
+@media(prefers-reduced-motion:reduce){.orbit-hub:before,.orbit-hub:after,.orbit-track,.orbit-card,.module-core:before,.module-core:after,.core-rings{animation:none!important}}
+
+
+/* NOVA HEALTH body-map interface */
+.health-page{padding:18px 18px 34px;max-width:1100px;margin:0 auto;color:#eaf8ff}
+.health-topline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:8px 0 14px;font-size:10px;letter-spacing:1.5px;color:#9bdcff}
+.health-live-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#43e5ff;box-shadow:0 0 12px #43e5ff;margin-right:7px}
+.health-topline small{color:#658cac;letter-spacing:.3px}
+.health-connection{font-size:9px;color:#7ba6c5;letter-spacing:1px}
+.health-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(260px,.9fr);gap:14px}
+.body-card,.health-focus,.health-metric,.health-summary{background:linear-gradient(145deg,#071a30eF,#061225f5);border:1px solid #1a4d78;border-radius:18px;box-shadow:inset 0 0 30px #087cff0b,0 12px 35px #0003}
+.body-card{overflow:hidden;position:relative}
+.body-card-head{display:flex;justify-content:space-between;align-items:center;padding:16px 17px 0;font-size:10px;letter-spacing:1.6px;color:#b8eaff}
+.body-card-head span{font-size:10px;letter-spacing:0;color:#668dad}
+.body-stage{height:470px;max-height:68vh;min-height:390px;position:relative;overflow:hidden;display:flex;justify-content:center;align-items:center;background:radial-gradient(ellipse at 50% 47%,#0d3760a6 0%,#07172c33 49%,transparent 72%)}
+.body-aura{position:absolute;width:230px;height:380px;border:1px solid #1d83d744;border-radius:50%;box-shadow:0 0 45px #087cff18,inset 0 0 40px #087cff16;animation:healthAura 5s ease-in-out infinite}
+.body-aura:before,.body-aura:after{content:"";position:absolute;inset:18px -22px;border:1px dashed #3aa8e544;border-radius:50%;transform:rotate(22deg)}
+.body-aura:after{transform:rotate(-22deg);inset:35px -38px}
+.human-outline{height:96%;max-height:450px;width:auto;position:relative;z-index:1;filter:drop-shadow(0 0 12px #168dff55)}
+.health-point{position:absolute;z-index:4;display:flex;align-items:center;gap:6px;background:#071d34eF;border:1px solid #35bfff88;border-radius:30px;padding:6px 9px;color:#bcefff;font-size:9px;letter-spacing:1px;box-shadow:0 0 18px #078dff25;cursor:pointer;transition:.25s}
+.health-point i{width:8px;height:8px;border-radius:50%;background:#55e8ff;box-shadow:0 0 12px #55e8ff;animation:healthPulse 1.7s infinite}
+.health-point:focus-visible,.health-point:hover,.health-point.active{outline:none;background:#0d4b77;border-color:#8af5ff;box-shadow:0 0 24px #12bfff88;transform:scale(1.08)}
+.point-head{left:calc(50% + 48px);top:9%}.point-chest{left:calc(50% + 40px);top:34%}.point-arm{left:calc(50% - 133px);top:47%}.point-wrist{left:calc(50% + 70px);top:66%}.point-finger{left:calc(50% - 126px);top:77%}
+.body-scan-line{position:absolute;z-index:2;left:18%;right:18%;height:1px;top:22%;background:linear-gradient(90deg,transparent,#4beaff,#168dff,transparent);box-shadow:0 0 12px #31dfff;opacity:.35;animation:bodyScan 5s linear infinite;pointer-events:none}
+.body-card-foot{padding:11px 16px 14px;border-top:1px solid #17446a;color:#6e9ab9;font-size:10px;text-align:center}
+.health-side{display:flex;flex-direction:column;gap:11px}
+.health-focus{padding:17px;min-height:168px;position:relative;overflow:hidden}
+.health-focus:after{content:"";position:absolute;width:150px;height:150px;border-radius:50%;right:-70px;top:-75px;background:#087cff1c;filter:blur(10px)}
+.focus-kicker{font-size:9px;letter-spacing:2px;color:#6da9cf}
+.focus-icon{font-size:24px;color:#5ceaff;margin-top:12px;text-shadow:0 0 18px #26cfff}
+.health-focus h3{font-size:18px;margin:4px 0 5px;color:#e6f8ff}
+.health-focus p{font-size:11px;line-height:1.6;color:#8eb2cd;margin:0 0 12px;max-width:330px}
+.health-wait{font-size:9px;letter-spacing:1.4px;color:#6fe7ff;border:1px solid #2587b766;padding:6px 9px;border-radius:20px;display:inline-block}
+.health-metrics{display:grid;gap:7px}
+.health-metric{padding:10px 12px;display:flex;align-items:center;gap:10px;min-height:57px;border-radius:13px}
+.health-metric>span{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#0b3152;color:#55dcff;font-size:17px}
+.health-metric>div{display:flex;flex-direction:column;gap:3px;flex:1}
+.health-metric b{font-size:11px;color:#d9f2ff}.health-metric small{font-size:9px;color:#7098b6;font-weight:400}
+.health-metric strong{font-size:15px;color:#8deaff;font-weight:500}.health-metric strong small{font-size:9px}
+.health-bottom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:13px}
+.health-summary{padding:13px;display:flex;align-items:center;gap:10px;min-width:0}
+.health-summary>span{font-size:20px;color:#52dfff}.health-summary div{display:flex;flex-direction:column;gap:4px;flex:1;min-width:0}
+.health-summary b{font-size:10px;letter-spacing:1px}.health-summary small{font-size:9px;color:#779ab6;line-height:1.4}
+.health-summary strong{font-size:16px;color:#8ceaff}
+.health-disclaimer{font-size:9px;line-height:1.5;color:#6688a5;text-align:center;margin:13px auto 0;max-width:750px}
+@keyframes healthPulse{50%{box-shadow:0 0 2px #55e8ff,0 0 18px #55e8ff;opacity:.65}}
+@keyframes healthAura{50%{transform:scale(1.035);opacity:.65}}
+@keyframes bodyScan{0%{top:15%;opacity:0}20%{opacity:.5}85%{opacity:.4}100%{top:83%;opacity:0}}
+@media(max-width:720px){.health-page{padding:12px 10px 28px}.health-layout{grid-template-columns:1fr}.body-stage{height:430px;max-height:62vh}.health-bottom-grid{grid-template-columns:1fr}.health-topline{align-items:flex-start;flex-direction:column}.health-side{display:grid;grid-template-columns:1fr}.health-metrics{grid-template-columns:1fr 1fr}.health-metric{padding:9px 8px;gap:7px}.health-metric strong{font-size:13px}.point-arm{left:calc(50% - 132px)}}
+@media(max-width:390px){.body-stage{height:390px;min-height:370px}.human-outline{height:94%}.health-metrics{grid-template-columns:1fr}.point-arm{left:calc(50% - 125px)}.point-finger{left:calc(50% - 116px)}.health-point{font-size:8px;padding:5px 7px}}
+
+
+/* NOVA mobile performance pass: keep the interface responsive on modest phones */
+@media (max-width: 900px) {
+  body:before { animation:none!important; filter:blur(22px)!important; transform:none!important; }
+  body:after { animation:none!important; opacity:.28!important; }
+  .ambient .beam { animation:none!important; filter:none!important; opacity:.07!important; mix-blend-mode:normal!important; }
+  .ambient .gridline { animation:none!important; opacity:.06!important; }
+  .tile,.module-card,.device-pin,.body-aura,.health-point i,.body-scan-line,
+  .orb,.orb span,.logo,.module-card:before,.map-scan { animation:none!important; }
+  .tile,.module-card { backdrop-filter:none!important; }
+  .tile:after,.module-card:before { filter:none!important; }
+}
+@media (max-width: 520px) {
+  body:before { inset:0!important; background:radial-gradient(ellipse at 50% 0%,#123b60 0,transparent 62%)!important; }
+  body:after { display:none!important; }
+  .ambient .beam,.ambient .gridline { display:none!important; }
+  .health-page,.module-page { contain:content; }
+}
+
+
+/* Anatomically balanced NOVA body illustration */
+.body-stage{height:500px;min-height:460px;max-height:72vh;display:flex;align-items:center;justify-content:center}
+.human-outline{display:block;height:96%;width:auto;max-height:480px;max-width:76%;object-fit:contain;flex:none;filter:drop-shadow(0 0 10px #168dff40)}
+.body-aura{width:205px;height:410px;max-height:88%;box-shadow:0 0 24px #087cff12,inset 0 0 22px #087cff0d}
+.point-head{left:calc(50% + 22px);top:9%}
+.point-chest{left:calc(50% + 43px);top:34%}
+.point-arm{left:calc(50% - 127px);top:34%}
+.point-wrist{left:calc(50% + 75px);top:53%}
+.point-finger{left:calc(50% - 120px);top:64%}
+@media(max-width:720px){.body-stage{height:460px;min-height:440px;max-height:none}.human-outline{height:94%;max-width:78%}.body-aura{height:390px;width:185px}.point-head{left:calc(50% + 16px)}.point-chest{left:calc(50% + 37px)}.point-arm{left:calc(50% - 119px)}.point-wrist{left:calc(50% + 66px)}.point-finger{left:calc(50% - 113px)}}
+@media(max-width:390px){.body-stage{height:430px;min-height:420px}.human-outline{height:92%;max-width:80%}.health-point{font-size:8px;padding:5px 7px}.point-arm{left:calc(50% - 112px)}.point-finger{left:calc(50% - 107px)}}
+
+
+/* NOVA FAST MODE: prioritize first paint and touch response on phones */
+@media (max-width: 900px) {
+  html { scroll-behavior:auto!important; }
+  body {
+    background:linear-gradient(160deg,#071426 0%,#081a30 55%,#061326 100%)!important;
+    isolation:auto!important;
+  }
+  body:before,body:after,.ambient {display:none!important;content:none!important}
+  .shell,.health-page,.module-page {filter:none!important;backdrop-filter:none!important}
+  .tile,.module-card,.module-core,.body-card,.health-focus,.health-metric,.health-summary,.chat {
+    backdrop-filter:none!important;filter:none!important;
+    animation:none!important;transition:none!important;
+    box-shadow:0 3px 14px #0003!important;
+  }
+  .tile:after,.module-card:before,.module-card:after,.body-aura,.body-scan-line,
+  .health-point i,.module-core:before,.module-core:after,.core-rings,
+  .orbit-hub:before,.orbit-hub:after,.orbit-track {animation:none!important;filter:none!important}
+  .orbit-card {animation:none!important}
+  .human-outline {filter:none!important}
+  .health-focus:after {display:none!important}
+  .module-card:hover,.tile:hover,.health-point:hover {transform:none!important}
+}
+@media (max-width: 520px) {
+  .shell {padding:12px 12px 20px!important}
+  .module-hub.orbit-hub {margin-top:10px!important}
+  .body-stage {background:#081a2c!important}
+  .body-card,.health-focus,.health-metric,.health-summary {box-shadow:none!important}
+  .boot-screen {transition:none!important}
+}
+
+
+/* Reliable section navigation: explicit page visibility states */
+#moduleHub{display:grid}
+.module-page{display:none!important}
+.module-page.visible{display:block!important;opacity:1;transform:none}
+body.show-house #moduleHub,body.show-pc #moduleHub,body.show-health #moduleHub,body.show-assistant #moduleHub{display:none!important}
+body.show-house #housePage,body.show-pc #pcPage,body.show-health #healthPage{display:block!important;opacity:1;transform:none}
+body.show-house #pcPage,body.show-house #healthPage,body.show-pc #housePage,body.show-pc #healthPage,body.show-health #housePage,body.show-health #pcPage{display:none!important}
+body.show-assistant #assistantPage{display:flex!important}
+body.show-house #assistantPage,body.show-pc #assistantPage,body.show-health #assistantPage{display:none!important}
+body:not(.show-house):not(.show-pc):not(.show-health):not(.show-assistant) #moduleHub{display:grid!important}
+
+/* NOVA v16: low-cost rendering profile to prevent stutter */
+html { scroll-behavior:auto!important; }
+body {
+  background:radial-gradient(ellipse at 50% 0%,#123b60 0,transparent 58%),linear-gradient(145deg,#071426,#0a1d33 60%,#071426)!important;
+  text-rendering:optimizeSpeed;
+}
+body:before,body:after,.ambient,.ambient .beam,.ambient .gridline,
+.map-scan,.body-aura,.body-scan-line { display:none!important; }
+*,*::before,*::after {
+  animation:none!important;
+  scroll-behavior:auto!important;
+}
+.tile,.module-card,.device-pin,.body-card,.health-focus,.health-metric,
+.health-summary,.chat,.floor-map,.device-panel,.feature-panel,.boot-screen {
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+  filter:none!important;
+  box-shadow:0 2px 12px #0003!important;
+}
+.tile,.module-card,.device-pin,.health-point,.btn,.back-module {
+  transition:background-color .12s ease,border-color .12s ease,color .12s ease!important;
+}
+.module-page.visible,.assistant-view.active { animation:none!important;opacity:1!important;transform:none!important; }
+.module-card:before,.module-card:after,.tile:after { display:none!important; }
+@media(max-width:900px) {
+  .shell,.module-page,.health-page { contain:layout style; }
+  .messages { overscroll-behavior:contain; }
+  .floor-map { box-shadow:none!important; }
+}
+@media(max-width:620px) {
+  .module-card { min-height:120px; }
+  .floor-map { min-height:340px; }
+  .body-stage { max-height:none; }
+}
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important;transition:none!important; }
+}
+
+
+.finance-launch{width:100%;max-width:440px;margin:0 auto 18px;padding:15px 18px;border:1px solid #2878a9;border-radius:16px;background:linear-gradient(110deg,#0d3151,#0a2340);color:#eaf8ff;display:flex;align-items:center;gap:12px;text-align:left;cursor:pointer}
+.finance-launch span{width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#087cff33;color:#70eaff;font-size:25px;font-weight:900}
+.finance-launch b{font-size:13px;letter-spacing:1px}.finance-launch small{margin-left:auto;color:#9bb7d1;font-size:11px}
+.finance-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.finance-stats article,.finance-form,.finance-list-panel,.finance-report{border:1px solid #245477;border-radius:16px;background:#091c30;padding:14px}
+.finance-stats small{display:block;color:#91b6d2;font-size:9px;letter-spacing:1px}.finance-stats strong{display:block;margin-top:8px;font-size:clamp(18px,4vw,25px);font-variant-numeric:tabular-nums}
+.finance-stats article:nth-child(1) strong{color:#55e5a7}.finance-stats article:nth-child(2) strong{color:#ff8f9b}
+.finance-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}
+.finance-form{display:flex;flex-direction:column;gap:10px}.finance-form h3,.finance-list-panel h3,.finance-report h3{margin:0 0 4px;font-size:14px}
+.finance-form input:not([type=radio]){width:100%;min-width:0;padding:11px;border:1px solid #28516f;border-radius:10px;background:#061525;color:#effaff}
+.finance-types{display:flex;gap:18px;color:#b9d9ec;font-size:12px}.finance-form p{font-size:10px;line-height:1.5;color:#88a8c1;margin:0}
+.finance-list-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.finance-records{display:flex;flex-direction:column;gap:7px;max-height:310px;overflow:auto}
+.finance-record{display:flex;align-items:center;gap:8px;padding:9px;border:1px solid #1d4667;border-radius:11px;font-size:11px}
+.finance-record .record-meta{min-width:0;flex:1}.finance-record small{display:block;color:#88a8c1;margin-top:3px}.finance-record strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.finance-record button{border:0;background:transparent;color:#ff9ba5;padding:5px;cursor:pointer}
+.finance-report{margin-top:12px}.report-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1b3b57;font-size:11px}.report-row:last-child{border:0}
+@media(max-width:650px){.finance-layout{grid-template-columns:1fr}.finance-list-panel{min-height:120px}.finance-launch small{font-size:10px}}
+
+/* NOVA v15: low-overhead rendering on desktop and mobile */
+html { scroll-behavior:auto; }
+body { text-rendering:optimizeSpeed; }
+.ambient,.ambient *,.map-scan,.body-scan-line,.body-aura,
+.tile,.orbit-card,.module-card,.device-pin,.health-point i,
+.orb,.orb span,.logo,.core-rings,.orbit-track,
+.module-card:before,.module-card:after,.tile:after {
+  animation:none!important;
+}
+.tile,.module-card,.device-pin,.body-card,.health-focus,
+.health-metric,.health-summary,.chat,.shell,.module-page {
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.tile,.module-card,.device-pin,.body-card,.health-focus,
+.health-metric,.health-summary,.chat {
+  box-shadow:0 2px 10px #0002!important;
+}
+.tile:hover,.module-card:hover,.orbit-card:hover,.device-pin:hover,
+.health-point:hover,.health-point.active {
+  transition:none!important;
+}
+* { -webkit-tap-highlight-color:transparent; }
+@media (max-width:900px) {
+  .shell,.module-page,.health-page { contain:layout style; }
+  .messages { overscroll-behavior:contain; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { animation:none!important;transition:none!important;scroll-behavior:auto!important; }
+}
+
+/* NOVA v24: streamlined rendering for smooth touch response */
+html{scroll-behavior:auto!important}
+body{background:linear-gradient(155deg,#071426 0%,#0a1d33 58%,#061326 100%)!important}
+body:before,body:after,.ambient,.ambient *,.boot-screen,.body-aura,.body-scan-line,.map-scan{display:none!important;animation:none!important;filter:none!important}
+*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.tile,.module-card,.module-core,.device-pin,.body-card,.health-focus,.health-metric,.health-summary,.chat,.floor-map,.device-panel,.feature-panel{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;filter:none!important;box-shadow:none!important}
+.human-outline{filter:none!important}
+@media(max-width:900px){.shell,.module-page,.health-page{contain:layout paint!important}.body-stage{contain:layout paint!important}.messages{overscroll-behavior:contain}}
+
+/* NOVA HOME RESTORE — holographic command screen */
+body{background:#050f20!important;overflow-x:hidden}
+body:before,body:after{display:block!important}
+.ambient{display:block!important;position:fixed!important;inset:0!important;z-index:-1!important;pointer-events:none!important;overflow:hidden!important}
+.ambient .beam{display:block!important;filter:blur(58px)!important;opacity:.17!important}
+.ambient .gridline{display:block!important;opacity:.12!important}
+#moduleHub.orbit-hub{display:block!important;position:relative!important;width:min(100%,560px)!important;height:min(67vh,540px)!important;min-height:440px!important;margin:clamp(12px,4vh,36px) auto 18px!important}
+body:not(.show-house):not(.show-pc):not(.show-health):not(.show-finance):not(.show-assistant) #moduleHub{display:block!important}
+.orbit-hub:before{animation:orbitBreath 5s ease-in-out infinite!important}
+.orbit-hub:after{animation:orbitRotate 32s linear infinite!important}
+.orbit-track{animation:orbitRotate 38s linear infinite!important}
+.orbit-track.orbit-two{animation-direction:reverse!important}
+.orbit-card{animation:stationFloat 5s ease-in-out infinite!important;backdrop-filter:blur(12px)!important;box-shadow:inset 0 1px #ffffff12,0 12px 38px #00132966,0 0 24px #087cff22!important}
+.orbit-finance{animation-delay:-.8s!important}.orbit-pc{animation-delay:-1.7s!important}.orbit-health{animation-delay:-3.2s!important}
+.module-card:before{display:block!important;animation:moduleAura 7s ease-in-out infinite alternate!important}
+.module-core{box-shadow:0 0 35px #087cff66,0 0 90px #087cff33,inset 0 0 32px #37ddeb33!important}
+.module-core:before,.module-core:after,.core-rings{animation:coreOrbit 8s linear infinite!important}
+.module-core:after{animation-duration:16s!important;animation-direction:reverse!important}
+.core-rings{animation-duration:25s!important}
+.orbit-card:hover,.module-core:hover{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease!important}
+body:before{animation:nebulaSpin 34s linear infinite!important}
+body:after{animation:starDrift 48s linear infinite!important}
+.logo{animation:logoPulse 4s ease-in-out infinite!important}
+.boot-screen{display:grid!important;opacity:0;visibility:hidden;pointer-events:none;background:radial-gradient(circle at center,#0b3154 0%,#050f20 68%)!important;transition:opacity .45s ease,visibility .45s ease!important}
+.boot-screen.active{opacity:1;visibility:visible!important}
+.boot-ring,.boot-scan{animation:coreOrbit 3s linear infinite!important}
+.boot-word{animation:coreGlow 1.8s ease-in-out infinite!important}
+@media(max-width:520px){#moduleHub.orbit-hub{height:490px!important;min-height:440px!important;margin-top:12px!important}.orbit-card{width:clamp(108px,29vw,132px)!important;min-height:108px!important}.orbit-house{left:23%!important;top:19%!important}.orbit-finance{left:77%!important;top:19%!important}.orbit-pc{left:23%!important;top:80%!important}.orbit-health{left:77%!important;top:80%!important}.orbit-caption{top:calc(50% + 118px)!important}}
+@media(prefers-reduced-motion:reduce){.ambient,.ambient *,.orbit-card,.module-core,.orbit-track,.logo,.boot-ring,.boot-word{animation:none!important}}
+
+
+/* NOVA DIGITAL HOME · isometric smart-home map */
+.house-page{max-width:1120px;margin:16px auto 34px;padding:0 2px}
+.house-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:13px 15px;border:1px solid #214f75;border-radius:15px;background:linear-gradient(110deg,#0b2944,#091a2d)}
+.house-toolbar>div{display:flex;flex-direction:column;gap:4px}.house-toolbar b{font-size:12px;letter-spacing:1.5px}.house-toolbar small{font-size:10px;color:#86a9c5}
+.house-connection{font-size:8px;letter-spacing:1px;color:#9bb7d1;display:flex;align-items:center;gap:7px}.house-connection i{width:7px;height:7px;border-radius:50%;background:#f0b65b;box-shadow:0 0 9px #f0b65b}
+.house-layout{grid-template-columns:minmax(0,1.55fr) minmax(230px,.75fr);gap:13px}
+.house-map-column{min-width:0}
+.floor-map{min-height:480px;padding:48px 22px 24px;gap:13px;grid-template-columns:1.12fr .88fr;grid-template-rows:1fr .88fr;perspective:1100px;isolation:isolate;background:radial-gradient(ellipse at 50% 45%,#123c5d 0%,#091e33 62%,#061323 100%);border:1px solid #28628b;box-shadow:inset 0 0 45px #087cff14,0 18px 45px #0005}
+.floor-map:before{content:"";position:absolute;inset:48px 20px 18px;z-index:-1;opacity:.23;background-image:linear-gradient(#3d91c455 1px,transparent 1px),linear-gradient(90deg,#3d91c455 1px,transparent 1px);background-size:25px 25px;transform:rotateX(48deg) scale(1.08);transform-origin:center}
+.room{position:relative;min-height:160px;padding:14px;border-radius:9px 9px 5px 5px;border:1px solid #4a9cc5;background:linear-gradient(145deg,#174a6aee,#0a2944f2 72%);box-shadow:0 9px 0 #06182a,0 13px 18px #0006,inset 0 1px #b7f3ff22;transform:rotateX(5deg) skewY(-2deg);overflow:visible}
+.room:after{content:"";position:absolute;left:8px;right:-8px;bottom:-9px;height:8px;background:linear-gradient(90deg,#0a2943,#164b6b);transform:skewX(-42deg);transform-origin:top;opacity:.95;border-bottom:1px solid #3a88b5}
+.room:before{content:"";position:absolute;top:-7px;left:8px;right:-8px;height:7px;background:#397fa6;transform:skewX(42deg);transform-origin:bottom;opacity:.75}
+.room b{display:block;font-size:10px;letter-spacing:1.7px;color:#d8f5ff}.room>small{display:block;margin-top:4px;font-size:7px;letter-spacing:1.2px;color:#77aaca}
+.room-number{position:absolute;right:12px;top:11px;font-size:9px;color:#6ba8ca;letter-spacing:1px}
+.living{grid-column:1;grid-row:1}.bedroom{grid-column:2;grid-row:1}.hall{grid-column:1;grid-row:2}.utility{grid-column:2;grid-row:2}
+.device-pin{z-index:4;touch-action:none;user-select:none;-webkit-user-select:none;min-width:66px;min-height:54px;padding:7px 6px;border-radius:11px;background:linear-gradient(145deg,#0c3556,#061a2d);border:1px solid #46c9ed;color:#a4f4ff;font-size:20px;box-shadow:0 4px 0 #04111e,0 0 16px #087cff44;transform:translateZ(16px);animation:none}
+.device-pin small{font-size:7px;letter-spacing:.7px;white-space:nowrap;color:#e1faff}
+.device-pin:hover,.device-pin.active{border-color:#c0faff;background:#0b527a;box-shadow:0 0 22px #37ddeb88,0 4px 0 #04111e}
+.tv-pin{left:14px;bottom:15px}.phone-pin{left:14px;top:58px}.pc-pin{right:14px;bottom:15px}.washer-pin{right:14px;bottom:15px}.home-pin{left:50%;top:57%;transform:translate(-50%,-50%) translateZ(16px)}
+.map-topline{font-size:8px;letter-spacing:1.6px;color:#86c9e8}
+.map-compass{position:absolute;right:17px;top:13px;font-size:8px;color:#7db4d3}.map-compass span{display:block;font-size:18px;color:#54ddf5;text-align:center}
+.map-legend{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap;padding:10px 3px;color:#8baac3;font-size:9px}
+.map-legend span{display:flex;align-items:center;gap:6px}.legend-device,.legend-wait{width:7px;height:7px;border-radius:50%;background:#43d8f0;box-shadow:0 0 8px #43d8f0}.legend-wait{background:#f0b65b;box-shadow:0 0 8px #f0b65b}
+.device-panel{padding:14px;border-radius:18px;background:linear-gradient(155deg,#0b2138,#071526);border:1px solid #245477}
+.device-panel .panel-title{display:flex;justify-content:space-between;align-items:center;font-size:9px;letter-spacing:1.7px;color:#9bdfff}.device-panel .panel-title span{padding:4px 7px;border-radius:8px;background:#123b5c;color:#7eeaff}
+.device-row{grid-template-columns:30px 1fr;grid-template-rows:auto auto;gap:4px 8px;padding:11px 9px;background:#0b2943;border-color:#1d4b6d;border-radius:12px}
+.device-row>span{grid-row:1/3}.device-row b{font-size:10px}.device-row small{font-size:8px;line-height:1.4;color:#91b2ca}
+.device-row.active{border-color:#4ce6ff;background:#104366}
+.device-info{margin-top:auto;display:flex;flex-direction:column;gap:7px;min-height:100px;background:#071a2b;border:1px dashed #2b6487;color:#91c1dc;font-size:10px;line-height:1.5}
+.device-info b{font-size:9px;letter-spacing:1.2px;color:#78eaff}
+.smartthings-note{display:flex;align-items:flex-start;gap:12px;margin-top:12px;padding:13px 15px;border:1px solid #214f75;border-radius:14px;background:#091d30}
+.smartthings-note>span{font-size:22px;color:#55dff5}.smartthings-note div{display:flex;flex-direction:column;gap:5px}.smartthings-note b{font-size:11px;color:#dff8ff}.smartthings-note small{font-size:10px;line-height:1.5;color:#87a9c4}
+@media(max-width:720px){.house-page{padding:0}.house-toolbar{align-items:flex-start;flex-direction:column}.house-layout{grid-template-columns:1fr}.floor-map{min-height:420px;padding:44px 14px 20px;gap:10px}.room{min-height:145px;padding:11px}.device-pin{min-width:58px;min-height:48px;font-size:18px}.device-pin small{font-size:6px}.device-panel{display:flex}.device-row{min-height:54px}.map-legend{font-size:8px}}
+@media(max-width:390px){.floor-map{min-height:390px;padding:42px 10px 18px;gap:8px}.room{min-height:132px;padding:9px}.room b{font-size:8px}.room>small{font-size:6px}.device-pin{min-width:52px;min-height:44px;padding:5px 3px}.tv-pin,.washer-pin,.pc-pin{bottom:11px}.phone-pin{top:49px}.home-pin{top:58%}}
+
+
+/* NOVA SmartThings-inspired spatial home map */
+.floor-map{
+ --map-scale:1;
+ min-height:490px;
+ padding:54px 24px 24px;
+ perspective:1100px;
+ isolation:isolate;
+ background:
+  radial-gradient(ellipse at 50% 48%,#0c4770aa 0,transparent 66%),
+  linear-gradient(145deg,#0b2741f2,#061426f5);
+}
+.floor-map:before{
+ content:"";position:absolute;inset:48px 18px 20px;z-index:-1;pointer-events:none;
+ background-image:linear-gradient(#38bdf822 1px,transparent 1px),linear-gradient(90deg,#38bdf822 1px,transparent 1px);
+ background-size:28px 28px;transform:perspective(700px) rotateX(48deg) scale(1.12);
+ transform-origin:center 60%;opacity:.5;mask-image:radial-gradient(ellipse,#000 30%,transparent 78%);
+}
+.floor-map:after{
+ content:"";position:absolute;left:50%;top:51%;width:72%;height:65%;z-index:-1;
+ transform:translate(-50%,-50%) rotateX(58deg) rotateZ(-8deg);
+ border:1px solid #36d9ff44;background:linear-gradient(135deg,#0b477255,#07182b88);
+ box-shadow:0 22px 55px #0008,0 0 40px #087cff22;
+}
+.floor-map .room{
+ min-height:165px;overflow:hidden;border:1px solid #62c8ef99;border-radius:5px;
+ background:
+  linear-gradient(135deg,#1a5273aa,#0b2945ee),
+  repeating-linear-gradient(0deg,transparent 0 18px,#79cfff0a 19px 20px);
+ box-shadow:inset 0 0 0 5px #061b2b88,inset 0 0 35px #38bdf822,0 10px 20px #0006;
+ transform:perspective(700px) rotateX(5deg) skewY(-1deg) scale(var(--map-scale));
+ transform-origin:center center;transition:transform .25s,border-color .25s,filter .25s;
+}
+.floor-map .room:before{
+ content:"";position:absolute;inset:28px 12px 12px;pointer-events:none;opacity:.8;
+ background:
+  linear-gradient(90deg,#061a2dcc 0 22%,transparent 22% 100%) 0 0/100% 100%,
+  repeating-linear-gradient(90deg,transparent 0 28px,#b8ecff0b 29px 30px);
+ border:1px solid #9beaff16;
+}
+.floor-map .room:after{
+ content:"";position:absolute;right:18%;top:40%;width:34%;height:25%;
+ border:1px solid #9aeaff55;border-radius:7px;
+ background:linear-gradient(145deg,#4a91ad66,#0b2b48);
+ box-shadow:0 8px 0 #04152599,0 0 18px #168cff22;
+ pointer-events:none;
+}
+.floor-map .living:after{right:17%;top:42%;width:39%;height:24%;border-radius:10px 10px 5px 5px;background:linear-gradient(180deg,#4c91b1aa 0 28%,#173c5b 29%);box-shadow:0 9px 0 #061525,0 0 0 5px #102f48}
+.floor-map .bedroom:after{right:13%;top:42%;width:43%;height:29%;background:linear-gradient(145deg,#8ab5c355,#183d5b);box-shadow:inset 0 0 0 5px #b8eaff22,0 8px 0 #061525}
+.floor-map .hall:after{right:30%;top:40%;width:26%;height:22%;border-radius:50%;background:radial-gradient(circle,#4be4ff55 0 18%,#0a3554 20% 65%,#061a2c 68%);box-shadow:0 0 22px #37ddeb44}
+.floor-map .utility:after{right:17%;top:39%;width:27%;height:30%;border-radius:6px;background:linear-gradient(145deg,#a9e9f355,#163a55);box-shadow:inset 0 0 0 5px #b6f3ff22,0 8px 0 #061525}
+.floor-map .room b{position:relative;z-index:2;font-size:10px;text-shadow:0 0 12px #37ddeb66}
+.floor-map .room-number{position:absolute;right:12px;top:10px;color:#8beaff77;font-size:9px;letter-spacing:2px}
+.floor-map .room>small{position:relative;z-index:2;display:block;color:#9ccde5;font-size:7px;letter-spacing:1.5px;margin-top:5px}
+.floor-map .device-pin{z-index:4;min-width:64px;padding:8px 7px;border-radius:10px;background:linear-gradient(145deg,#0a3c60f2,#06182bf5);backdrop-filter:blur(8px);border-color:#53dfff99}
+.floor-map .device-pin.active{border-color:#a5f6ff;background:#12638a;box-shadow:0 0 0 3px #37ddeb22,0 0 30px #37ddeb99}
+.floor-map .device-pin small{font-size:7px;white-space:nowrap}
+.floor-map .home-pin{left:50%;top:54%}
+.map-controls{position:absolute;z-index:8;left:16px;right:16px;bottom:12px;display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+.map-controls>span{font-size:8px;letter-spacing:1.7px;color:#6eb8dd;background:#06182dcc;border:1px solid #255579;border-radius:8px;padding:7px 9px}
+.map-controls>div{display:flex;gap:5px;pointer-events:auto}
+.map-controls button{width:32px;height:30px;border:1px solid #347ca5;border-radius:9px;background:#09243b;color:#9beeff;font-size:17px;cursor:pointer;box-shadow:0 0 14px #087cff22}
+.map-controls button:hover{background:#10517a;border-color:#65eaff}
+.map-legend{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 4px;color:#83aac5;font-size:9px}
+.legend-device,.legend-wait{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px;background:#42dfff;box-shadow:0 0 9px #42dfff}
+.legend-wait{background:#f3ba58;box-shadow:0 0 9px #f3ba58}
+.device-row.active{border-color:#51e5ff;background:linear-gradient(110deg,#12496b,#0b2942);box-shadow:inset 3px 0 #37ddeb,0 0 18px #087cff22}
+.house-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 2px 14px;padding:12px 14px;border:1px solid #24577a;border-radius:14px;background:#071b2dcc}
+.house-toolbar>div b{display:block;font-size:11px;letter-spacing:2px}.house-toolbar>div small{display:block;color:#8caec7;font-size:9px;margin-top:4px}
+.house-connection{font-size:8px;letter-spacing:1px;color:#e7bd70;text-align:right}
+.house-connection i{display:inline-block;width:6px;height:6px;border-radius:50%;background:#e7bd70;margin-right:6px;box-shadow:0 0 8px #e7bd70}
+.device-panel{background:linear-gradient(155deg,#0b2238f2,#071523f2);box-shadow:inset 0 0 35px #087cff0c}
+.device-info{background:#0b2a43;color:#c2e6f8}
+@media(max-width:620px){
+ .floor-map{min-height:430px;padding:52px 12px 48px;gap:7px}
+ .floor-map .room{min-height:145px;padding:10px}
+ .floor-map .device-pin{min-width:54px;padding:7px 4px;font-size:18px}
+ .floor-map .device-pin small{font-size:6px}
+ .map-controls{left:10px;right:10px;bottom:9px}
+ .map-controls>span{font-size:7px;padding:6px}
+ .map-controls button{width:29px;height:28px}
+ .house-toolbar{align-items:flex-start;flex-direction:column}
+ .house-connection{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){.floor-map .room{transition:none}}
+
+
+/* NOVA movable smart-home devices and quick add */
+.house-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 2px 13px;padding:10px 12px;border:1px solid #24577a;border-radius:14px;background:#071b2dcc}
+.house-add-label{font-size:10px;color:#9bcde8;letter-spacing:1px}.house-actions select{flex:1;min-width:150px;max-width:250px;padding:10px;border:1px solid #285b7d;border-radius:10px;background:#081d31;color:#eaf8ff;font-size:11px}.house-actions button{border:1px solid #248ac0;border-radius:10px;padding:10px 14px;background:linear-gradient(110deg,#087cff,#0a9bc5);color:white;font-size:11px;font-weight:750;cursor:pointer}.device-pin{touch-action:none;user-select:none}.device-pin.dragging{pointer-events:none;z-index:30}.device-pin.added-pin{font-size:19px}.device-pin.added-pin>span{line-height:1}.device-pin[style*="translate(-50%"]{z-index:7}.room{touch-action:pan-y}
+@media(max-width:620px){.house-actions{gap:7px}.house-actions select{max-width:none;flex:1 1 52%}.house-actions button{flex:1 1 100%}.device-pin{touch-action:none}}
+
+.device-delete{align-self:flex-start;margin-top:8px;border:1px solid #a94b61;border-radius:10px;background:#3a1725;color:#ffdce5;padding:9px 12px;font-size:10px;font-weight:750;cursor:pointer}.device-delete:hover{background:#572033;border-color:#ff7896}
+
+/* NOVA holographic anatomy: soft 3D body motion with orbital rings */
+.body-stage{perspective:1100px;transform-style:preserve-3d;isolation:isolate}
+.body-stage:before,.body-stage:after{content:"";position:absolute;z-index:2;left:50%;top:50%;width:265px;height:405px;border:1px solid #48dfff88;border-radius:50%;pointer-events:none;transform-style:preserve-3d;box-shadow:0 0 18px #168dff22,inset 0 0 18px #168dff16}
+.body-stage:before{transform:translate(-50%,-50%) rotateY(68deg) rotateZ(-18deg);animation:novaBodyOrbitA 8s linear infinite}
+.body-stage:after{width:300px;height:350px;border-color:#168dff66;transform:translate(-50%,-50%) rotateY(-68deg) rotateZ(24deg);animation:novaBodyOrbitB 11s linear infinite}
+.body-stage .human-outline{transform-origin:50% 50%;animation:novaBodyTurn 6s linear infinite;backface-visibility:visible;transform-style:preserve-3d;filter:drop-shadow(0 0 15px #168dff88) drop-shadow(0 0 34px #37ddeb30)}
+.body-stage .body-aura{animation:novaAuraBreath 4s ease-in-out infinite}
+@keyframes novaBodyTurn{0%{transform:rotateY(0deg) translateZ(0) scale(1)}25%{transform:rotateY(90deg) translateZ(8px) scale(.88)}50%{transform:rotateY(180deg) translateZ(0) scale(1)}75%{transform:rotateY(270deg) translateZ(8px) scale(.88)}100%{transform:rotateY(360deg) translateZ(0) scale(1)}}
+@keyframes novaBodyOrbitA{from{transform:translate(-50%,-50%) rotateY(0deg) rotateZ(-18deg)}to{transform:translate(-50%,-50%) rotateY(360deg) rotateZ(-18deg)}}
+@keyframes novaBodyOrbitB{from{transform:translate(-50%,-50%) rotateY(360deg) rotateZ(24deg)}to{transform:translate(-50%,-50%) rotateY(0deg) rotateZ(24deg)}}
+@keyframes novaAuraBreath{0%,100%{opacity:.5;scale:.96}50%{opacity:1;scale:1.04}}
+@media(max-width:620px){.body-stage:before{width:215px;height:340px}.body-stage:after{width:245px;height:300px}.body-stage .human-outline{max-width:72%}}
+@media(prefers-reduced-motion:reduce){.body-stage:before,.body-stage:after,.body-stage .human-outline,.body-stage .body-aura{animation:none!important}}
+.tile.connected{border-color:#38d9a9!important;box-shadow:0 0 22px #38d9a933!important}.tile.connected .tile-dot{background:#38d9a9!important;box-shadow:0 0 10px #38d9a9!important}</style></head>
+<body><div class="boot-screen" id="bootScreen" aria-hidden="true"><div class="boot-core"><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-ring"></i><i class="boot-scan"></i><div class="boot-word">NOVA</div><div class="boot-caption">SİSTEM AKTİF</div></div></div><div class="ambient" aria-hidden="true"><span class="beam one"></span><span class="beam two"></span><span class="beam three"></span><span class="gridline"></span></div><main class="shell">
+<header class="top"><div class="brand"><div class="logo">N</div><div>NOVA<small>PERSONAL COMMAND SYSTEM</small></div></div><div id="status" class="status">Mikrofon kapalı</div></header>
+<nav class="module-hub orbit-hub" id="moduleHub" aria-label="NOVA kategorileri">
+ <div class="orbit-track orbit-one"></div><div class="orbit-track orbit-two"></div>
+ <button class="module-card orbit-card orbit-house" data-open="house" type="button"><span class="module-symbol">⌂</span><span class="module-name">EVİM</span><small>Akıllı ev</small><i class="module-glow"></i></button>
+ <button class="module-card orbit-card orbit-finance" data-open="finance" type="button"><span class="module-symbol">₺</span><span class="module-name">MUHASEBE</span><small>Gelir · Gider</small><i class="module-glow"></i></button>
+ <button class="module-card orbit-card orbit-pc" data-open="pc" type="button"><span class="module-symbol">▣</span><span class="module-name">PC KONTROLÜ</span><small>Uzaktan erişim</small><i class="module-glow"></i></button>
+ <button class="module-card orbit-card orbit-health" data-open="health" type="button"><span class="module-symbol">♡</span><span class="module-name">HEALTH</span><small>Sağlık takibi</small><i class="module-glow"></i></button>
+ <button class="module-core" data-open="assistant" type="button"><span class="core-rings"></span><span class="core-star">✳</span><b>ASİSTAN</b><small>NOVA</small></button>
+ <div class="orbit-caption">KOMUTA MERKEZİ</div>
+</nav>
+<section class="module-page house-page" id="housePage" aria-label="NOVA dijital ev">
+ <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / AKILLI YAŞAM</span><h2>DİJİTAL EV</h2></div><span class="live-dot">● 3D EV GÖRÜNÜMÜ</span></div>
+ <div class="house-toolbar"><div><b>EVİM</b><small>Odaları ve cihazları sürükleyerek düzenle</small></div><span class="house-connection"><i></i> SMARTTHINGS BAĞLANTISI BEKLİYOR</span></div>
+ <div class="house-actions"><label class="house-add-label" for="newDeviceType">Yeni cihaz</label><select id="newDeviceType" aria-label="Eklenecek akıllı ev cihazı"><option value="ampul">Akıllı ampul</option><option value="priz">Akıllı priz</option><option value="kamera">Akıllı kamera</option><option value="sensor">Hareket sensörü</option><option value="robot">Robot süpürge</option><option value="klima">Akıllı klima</option><option value="kilit">Akıllı kapı kilidi</option></select><button id="addHomeDevice" type="button">＋ Cihaz ekle</button></div>
+ <div class="house-layout">
+  <div class="house-map-column"><div class="floor-map" aria-label="Evin 3 boyutlu oda planı">
+   <div class="map-topline"><span>NOVA HOME · KAT PLANI</span><span>İZOMETRİK GÖRÜNÜM</span></div>
+   <div class="map-controls" aria-label="Harita kontrolleri"><span>CANLI EV PLANI</span><div><button type="button" id="mapZoomOut" aria-label="Uzaklaştır">−</button><button type="button" id="mapZoomReset" aria-label="Haritayı sıfırla">⌂</button><button type="button" id="mapZoomIn" aria-label="Yakınlaştır">+</button></div></div>
+   <div class="room living"><span class="room-number">01</span><b>SALON</b><small>OTURMA ALANI</small><button class="device-pin tv-pin" data-device="Televizyon" type="button" aria-label="Televizyonu seç">▣<small>PHILIPS TV</small></button></div>
+   <div class="room bedroom"><span class="room-number">02</span><b>ODAN</b><small>KİŞİSEL ALAN</small><button class="device-pin phone-pin" data-device="Telefon" type="button" aria-label="Telefonu seç">▯<small>TELEFON</small></button><button class="device-pin pc-pin" data-device="Bilgisayar" type="button" aria-label="Bilgisayarı seç">▣<small>PC</small></button></div>
+   <div class="room hall"><span class="room-number">03</span><b>GİRİŞ / HOL</b><small>MERKEZ</small><button class="device-pin home-pin" data-device="Google Home" type="button" aria-label="Google Home'u seç">◉<small>GOOGLE HOME</small></button></div>
+   <div class="room utility"><span class="room-number">04</span><b>MUTFAK</b><small>EV ALETLERİ</small><button class="device-pin washer-pin" data-device="Çamaşır makinesi" type="button" aria-label="Çamaşır makinesini seç">▤<small>ÇAMAŞIR MAKİNESİ</small></button></div>
+   <div class="map-scan"></div><div class="map-compass">N <span>✦</span></div>
+  </div><div class="map-legend"><span><i class="legend-device"></i> Tanımlı cihaz</span><span><i class="legend-wait"></i> Bağlantı bekliyor</span><span>4 ODA · 5 CİHAZ</span></div></div>
+  <aside class="device-panel"><div class="panel-title">EV CİHAZLARI <span id="deviceCount">05</span></div><div id="deviceList">
+   <button class="device-row" data-device="Televizyon" type="button"><span>▣</span><b>Philips televizyon</b><small>Salon · Android TV · Bağlantı bekliyor</small></button>
+   <button class="device-row" data-device="Çamaşır makinesi" type="button"><span>▤</span><b>Çamaşır makinesi</b><small>Mutfak · SmartThings bağlantısı bekleniyor</small></button>
+   <button class="device-row" data-device="Google Home" type="button"><span>◉</span><b>Google Home</b><small>Hol · Bağlantı bekliyor</small></button>
+   <button class="device-row" data-device="Telefon" type="button"><span>▯</span><b>Telefon</b><small>Odan · NOVA mobil bağlantısı</small></button>
+   <button class="device-row" data-device="Bilgisayar" type="button"><span>▣</span><b>Bilgisayar</b><small>Odan · Şimdilik devre dışı</small></button></div>
+   <div class="device-info" id="deviceInfo"><b>CİHAZ SEÇİLMEDİ</b><span>Haritadaki bir cihaza dokun. Gerçek cihaz durumu, SmartThings veya ilgili bağlantı kurulduğunda gösterilecek.</span></div>
+  </aside>
+ </div>
+ <div class="smartthings-note"><span>✧</span><div><b>SmartThings bağlantısı</b><small>Bu dijital ev şu an görsel ve etkileşimli bir ev planıdır. Henüz SmartThings hesabına bağlı değil; cihazları kontrol ediyormuş gibi göstermiyoruz.</small></div></div>
+</section>
+<section class="module-page placeholder-page" id="pcPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / UZAKTAN ERİŞİM</span><h2>PC KONTROLÜ</h2></div></div><div class="feature-panel"><span class="feature-icon">▣</span><h3>Bilgisayar bağlantısı</h3><p>Uzaktan ekran görüntüsü ve kontrol modülü için PC ajanı ve güvenli eşleştirme kurulacak.</p><span class="coming-tag">KURULUM BEKLİYOR</span></div></section>
+<section class="module-page health-page" id="healthPage">
+ <div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / KİŞİSEL TAKİP</span><h2>NOVA HEALTH</h2></div></div>
+ <div class="health-topline"><div><span class="health-live-dot"></span> VÜCUT HARİTASI <small>· Kişisel takip merkezi</small></div><span class="health-connection">● CİHAZ BAĞLANTISI BEKLİYOR</span></div>
+ <div class="health-layout">
+  <div class="body-card">
+   <div class="body-card-head"><b>İNSAN VÜCUDU</b><span>Ölçüm bölgesini seç</span></div>
+   <div class="body-stage">
+    <div class="body-aura"></div>
+    <svg class="human-outline nova-armor" viewBox="0 0 300 570" role="img" aria-label="Mavi ışıklı, fütüristik zırhlı hologram insan modeli">
+ <defs>
+  <linearGradient id="armorShell" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d9fbff"/><stop offset=".2" stop-color="#438bb7"/><stop offset=".52" stop-color="#102c49"/><stop offset=".78" stop-color="#287bb0"/><stop offset="1" stop-color="#b8f8ff"/></linearGradient>
+  <linearGradient id="armorDark" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1c5278"/><stop offset="1" stop-color="#061326"/></linearGradient>
+  <linearGradient id="armorGlass" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#20a9ff"/><stop offset=".5" stop-color="#d9ffff"/><stop offset="1" stop-color="#20a9ff"/></linearGradient>
+  <radialGradient id="arcCore"><stop stop-color="#fff"/><stop offset=".22" stop-color="#baffff"/><stop offset=".55" stop-color="#39dfff"/><stop offset="1" stop-color="#0875ff" stop-opacity=".15"/></radialGradient>
+  <filter id="armorGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="5"/></filter>
+ </defs>
+ <g opacity=".25" fill="#18aaff" filter="url(#armorGlow)"><path d="M150 18 190 85 252 120 270 220 225 290 213 520 150 555 87 520 75 290 30 220 48 120 110 85Z"/></g>
+ <!-- helmet -->
+ <path d="M112 27 Q150 4 188 27 L199 55 188 88 169 105 131 105 112 88 101 55Z" fill="url(#armorShell)" stroke="#a9f7ff" stroke-width="2.5"/>
+ <path d="M108 52 Q150 35 192 52 L185 70 163 79 137 79 115 70Z" fill="#06182d" stroke="#4cdfff" stroke-width="2"/>
+ <path d="M116 57 142 54 137 65 117 66ZM184 57 158 54 163 65 183 66Z" fill="url(#armorGlass)" />
+ <path d="M135 83 150 91 165 83 160 101 150 106 140 101Z" fill="#123958" stroke="#4adfff"/>
+ <path d="M125 91 115 110 150 119 185 110 175 91 164 103 150 108 136 103Z" fill="url(#armorDark)" stroke="#56dfff"/>
+ <!-- neck and torso -->
+ <path d="M132 104 132 120 168 120 168 104" fill="#0a2037" stroke="#5feaff" stroke-width="2"/>
+ <path d="M104 119 130 112 150 124 170 112 196 119 222 146 207 225 193 257 107 257 93 225 78 146Z" fill="url(#armorShell)" stroke="#a5f6ff" stroke-width="2.5"/>
+ <path d="M104 127 126 123 143 139 130 178 101 190 88 153Z M196 127 174 123 157 139 170 178 199 190 212 153Z" fill="url(#armorDark)" stroke="#4cb9ec"/>
+ <path d="M132 126 150 139 168 126 178 174 165 198 150 207 135 198 122 174Z" fill="#0a1d32" stroke="#61dfff" stroke-width="2"/>
+ <path d="M150 143 169 158 164 183 150 197 136 183 131 158Z" fill="url(#arcCore)" stroke="#d4ffff" stroke-width="2"/>
+ <circle cx="150" cy="170" r="8" fill="#fff" opacity=".95"/><circle cx="150" cy="170" r="18" fill="none" stroke="#55eaff" stroke-width="2" stroke-dasharray="5 4"/>
+ <path d="M111 195 139 207 150 225 161 207 189 195 181 242 150 253 119 242Z" fill="url(#armorDark)" stroke="#55cfff" stroke-width="2"/>
+ <path d="M119 224 150 237 181 224 176 253 150 264 124 253Z" fill="#153b5a" stroke="#8beeff"/>
+ <!-- shoulders and arms -->
+ <path d="M78 133 105 119 119 145 108 187 91 205 67 191 59 165Z M222 133 195 119 181 145 192 187 209 205 233 191 241 165Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2.5"/>
+ <path d="M65 174 91 185 84 220 67 270 45 266 51 213Z M235 174 209 185 216 220 233 270 255 266 249 213Z" fill="url(#armorDark)" stroke="#51c9f2" stroke-width="2"/>
+ <path d="M47 268 68 271 77 302 68 330 43 327 34 300Z M253 268 232 271 223 302 232 330 257 327 266 300Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2"/>
+ <path d="M43 331 68 334 72 386 60 408 39 402 32 365Z M257 331 232 334 228 386 240 408 261 402 268 365Z" fill="url(#armorDark)" stroke="#51c9f2" stroke-width="2"/>
+ <path d="M39 406 61 411 66 444 56 458 34 449 29 427Z M261 406 239 411 234 444 244 458 266 449 271 427Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2"/>
+ <!-- palms -->
+ <path d="M34 451 56 460 59 492 48 510 27 498 22 475Z M266 451 244 460 241 492 252 510 273 498 278 475Z" fill="url(#armorDark)" stroke="#5adfff" stroke-width="2"/>
+ <circle cx="40" cy="482" r="7" fill="url(#arcCore)"/><circle cx="260" cy="482" r="7" fill="url(#arcCore)"/>
+ <!-- waist and legs -->
+ <path d="M119 250 181 250 193 281 180 312 150 321 120 312 107 281Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2.5"/>
+ <path d="M124 264 150 274 176 264 171 298 150 309 129 298Z" fill="url(#armorDark)" stroke="#55dfff"/>
+ <path d="M112 311 150 321 188 311 195 354 179 380 150 388 121 380 105 354Z" fill="url(#armorDark)" stroke="#55cfff" stroke-width="2"/>
+ <path d="M112 319 143 329 139 369 119 378 106 354Z M188 319 157 329 161 369 181 378 194 354Z" fill="url(#armorShell)" stroke="#75e7ff"/>
+ <path d="M121 381 150 390 179 381 184 423 171 445 150 451 129 445 116 423Z" fill="url(#armorShell)" stroke="#9cf4ff" stroke-width="2"/>
+ <path d="M129 395 150 403 171 395 166 435 150 442 134 435Z" fill="url(#armorDark)" stroke="#55dfff"/>
+ <path d="M119 444 150 451 181 444 188 489 177 520 150 528 123 520 112 489Z" fill="url(#armorDark)" stroke="#69dcff" stroke-width="2.5"/>
+ <path d="M124 458 145 463 141 506 128 514 118 489Z M176 458 155 463 159 506 172 514 182 489Z" fill="url(#armorShell)" stroke="#75e7ff"/>
+ <path d="M123 519 150 528 177 519 184 543 171 557 129 557 116 543Z" fill="#07182b" stroke="#61dfff" stroke-width="2"/>
+ <path d="M129 548 171 548" stroke="#b7faff" stroke-width="3" stroke-linecap="round"/>
+ <!-- panel seams -->
+ <g fill="none" stroke="#8deaff" stroke-width="1.3" opacity=".75"><path d="M83 151 99 163 91 183 M217 151 201 163 209 183 M109 205 126 217 119 239 M191 205 174 217 181 239 M117 345 132 355 126 373 M183 345 168 355 174 373 M126 470 141 478 M174 470 159 478"/></g>
+ <g fill="#b8faff"><circle cx="91" cy="145" r="2"/><circle cx="209" cy="145" r="2"/><circle cx="110" cy="280" r="2"/><circle cx="190" cy="280" r="2"/></g>
+</svg>
+    <button class="health-point point-head" data-health="temp" aria-label="Vücut sıcaklığı"><i></i><span>ISI</span></button>
+    <button class="health-point point-chest" data-health="heart" aria-label="Kalp ritmi"><i></i><span>KALP</span></button>
+    <button class="health-point point-arm" data-health="glucose" aria-label="Kan şekeri sensörü"><i></i><span>GLİKOZ</span></button>
+    <button class="health-point point-wrist" data-health="pulse" aria-label="Bilekten nabız"><i></i><span>NABIZ</span></button>
+    <button class="health-point point-finger" data-health="oxygen" aria-label="Kandaki oksijen"><i></i><span>SpO₂</span></button>
+    <div class="body-scan-line"></div>
+   </div>
+   <div class="body-card-foot">Mavi işaretler ölçüm bölgelerini gösterir. Veriler bağlı cihazlardan alınır.</div>
+  </div>
+  <div class="health-side">
+   <div class="health-focus" id="healthFocus"><span class="focus-kicker">SEÇİLİ ÖLÇÜM</span><div class="focus-icon">✧</div><h3 id="healthFocusTitle">Vücut verileri</h3><p id="healthFocusText">İnsan vücudundaki bir noktaya dokunarak ölçüm bilgisini görüntüle.</p><span class="health-wait" id="healthFocusStatus">VERİ BEKLENİYOR</span></div>
+   <div class="health-metrics">
+    <div class="health-metric"><span>♡</span><div><b>Nabız</b><small>Bilek sensörü</small></div><strong>-- <small>BPM</small></strong></div>
+    <div class="health-metric"><span>⌁</span><div><b>Kalp ritmi</b><small>Uyumlu saat</small></div><strong>--</strong></div>
+    <div class="health-metric"><span>◉</span><div><b>Kan oksijeni</b><small>SpO₂ sensörü</small></div><strong>-- <small>%</small></strong></div>
+    <div class="health-metric"><span>◌</span><div><b>Vücut sıcaklığı</b><small>Destekli sensör</small></div><strong>-- <small>°C</small></strong></div>
+    <div class="health-metric"><span>◈</span><div><b>Kan şekeri</b><small>CGM sensörü gerekir</small></div><strong>-- <small>mg/dL</small></strong></div>
+   </div>
+  </div>
+ </div>
+ <div class="health-bottom-grid">
+  <div class="health-summary"><span>☾</span><div><b>UYKU</b><small>Uyku takibi bağlantısı bekleniyor</small></div><strong>--</strong></div>
+  <div class="health-summary"><span>⌁</span><div><b>AKTİVİTE</b><small>Adım ve hareket verileri bekleniyor</small></div><strong>--</strong></div>
+  <div class="health-summary"><span>✧</span><div><b>ENERJİ</b><small>Günlük eğilim özeti bekleniyor</small></div><strong>--</strong></div>
+ </div>
+ <p class="health-disclaimer">Bu ekran takip arayüzüdür; tıbbi tanı koymaz. Ölçüm değerleri yalnızca uyumlu cihazlardan bağlantı ve izin verildiğinde gösterilir.</p>
+</section>
+
+<section class="module-page" id="financePage" aria-label="NOVA muhasebe">
+ <div class="page-heading"><button class="back-module" type="button">← Kategoriler</button><div><span class="eyebrow">NOVA / KİŞİSEL FİNANS</span><h2>MUHASEBE</h2></div></div>
+ <div class="finance-stats">
+  <article><small>TOPLAM GELİR</small><strong id="finIncome">₺0,00</strong></article>
+  <article><small>TOPLAM GİDER</small><strong id="finExpense">₺0,00</strong></article>
+  <article><small>KALAN BAKİYE</small><strong id="finBalance">₺0,00</strong></article>
+  <article><small>BU AY HARCAMA</small><strong id="finMonth">₺0,00</strong></article>
+ </div>
+ <div class="finance-layout">
+  <form id="financeForm" class="finance-form">
+   <h3>Yeni kayıt</h3>
+   <div class="finance-types"><label><input type="radio" name="finType" value="income" checked> Gelir</label><label><input type="radio" name="finType" value="expense"> Gider</label></div>
+   <input id="finAmount" type="number" min="0.01" step="0.01" placeholder="Tutar (₺)" required>
+   <input id="finCategory" maxlength="40" placeholder="Kategori (ör. Maaş, yemek)" required>
+   <input id="finNote" maxlength="100" placeholder="Açıklama (isteğe bağlı)">
+   <input id="finDate" type="date" required>
+   <button class="btn primary" type="submit">Kaydı ekle</button>
+   <p>Veriler bu tarayıcıda saklanır. Başka cihazlarla otomatik eşitlenmez.</p>
+  </form>
+  <div class="finance-list-panel"><div class="finance-list-head"><h3>Hareketler</h3><button id="finExport" class="back-module" type="button">CSV indir</button></div><div id="finRecords" class="finance-records"><p>Henüz kayıt yok.</p></div></div>
+ </div>
+ <div class="finance-report"><h3>Harcama özeti</h3><div id="finReport">Henüz gider kaydı bulunmuyor.</div></div>
+ <p class="module-note">NOVA kayıtlarını senin girdiğin tutarlardan hesaplar; banka hesabına erişmez ve otomatik ödeme yapmaz. Önemli mali kayıtların ayrıca yedeğini al.</p>
+</section>
+
+<section class="hero assistant-view" id="assistantPage"><div class="page-heading"><button class="back-module">← Kategoriler</button><div><span class="eyebrow">NOVA / KOMUTA MERKEZİ</span><h2>ASİSTAN</h2></div></div><div id="orb" class="orb"><span>✳</span></div><h1 id="headline">Sistemlerin hazır, efendim.</h1><p id="subline">Sesini duyduğumda yanıt vermeye hazırım. Başlamak için mikrofon izni ver.</p><div class="hint">Uyandırma kelimesi: <b>“NOVA”</b></div>
+<details style="width:min(420px,100%);margin:0 auto 10px;text-align:left"><summary style="cursor:pointer;color:#7da9cc;font-size:11px;list-style:none;text-align:center">＋ Bulut bağlantısı</summary><div class="pair-tools" style="flex-direction:column"><input id="apiBase" type="url" placeholder="Cloudflare Worker adresi (https://...workers.dev)" autocomplete="url" style="width:100%;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px"><input id="pair" type="password" placeholder="NOVA erişim kodu" autocomplete="off" style="width:100%;border:1px solid var(--line);background:#071321;color:white;border-radius:12px;padding:11px"><button id="pairBtn" class="btn" style="width:100%">Buluta bağlan</button><small style="color:#8baac3;line-height:1.5">Worker adresini ve kendi erişim kodunu gir. Bilgiler yalnızca bu tarayıcı sekmesinde saklanır.</small></div></details><div class="actions"><button id="listen" class="btn primary">🎙 Dinlemeyi başlat</button><button id="stop" class="btn" disabled>Dinlemeyi durdur</button></div>
+</section>
+<div class="section-label">SİSTEM DURUMU · CANLI PANEL</div><section class="dashboard" aria-label="NOVA sistem modülleri"><article class="tile"><div class="tile-icon">⌘</div><b>BİLGİSAYAR</b><small><i class="tile-dot"></i>Bağlantı bekleniyor</small></article><article class="tile"><div class="tile-icon">▣</div><b>AKILLI EV</b><small><i class="tile-dot"></i>Entegrasyon bekleniyor</small></article><article class="tile"><div class="tile-icon">♡</div><b>NOVA HEALTH</b><small><i class="tile-dot"></i>Saat bağlantısı bekleniyor</small></article><article class="tile" id="aiStatusTile"><div class="tile-icon">✧</div><b>BULUT YAPAY ZEKÂ</b><small><i class="tile-dot"></i><span id="aiStatusText">Gemini bağlantısı bekleniyor</span></small></article></section>
+<section class="chat"><div class="tools"><select id="provider" aria-label="Yapay zekâ seç"><option value="gemini" selected>Google Gemini · NOVA yapay zekâ</option></select><select id="voiceChoice" aria-label="Türkçe ses seç"><option value="">Cihazın varsayılan Türkçe sesi</option></select><button id="searchBtn" type="button">⌕ Web ara</button><button id="draftBtn" type="button">✎ Mesaj taslağı</button></div><div id="messages" class="messages"><div class="msg ai">Ben buradayım. “NOVA” diye seslenerek beni uyandırabilirsin. Gemini bağlantısı etkinleştirildiğinde sorularını bulut tabanlı yapay zekâya iletebilirim.</div></div><form id="form" class="compose"><input id="text" autocomplete="off" placeholder="Mesajını yaz veya seslen…"><button class="send" type="submit">Gönder</button></form></section>
+<div class="privacy">Mikrofon yalnızca sen Dinlemeyi başlat dediğinde açılır. Dinlemeyi istediğin an durdurabilirsin.<br>Arka planda sürekli dinleme, tarayıcı ve telefon işletim sistemi tarafından kısıtlanabilir.</div>
+<footer class="foot">NOVA · ÜCRETSİZ SÜRÜM · PC + MOBİL</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), statusEl=$('status'), orb=$('orb'), headline=$('headline'), subline=$('subline'), messages=$('messages');
+const moduleCards=[...document.querySelectorAll('.orbit-card')];
+const moduleStates=['show-house','show-pc','show-health','show-finance','show-assistant'];
+function openModule(name,card){
+ const allowed=['house','pc','health','finance','assistant'];
+ if(!allowed.includes(name))return;
+ document.body.classList.remove(...moduleStates,'module-launching');
+ document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
+ moduleCards.forEach(x=>x.classList.remove('selected'));
+ const page={house:'housePage',pc:'pcPage',health:'healthPage',finance:'financePage'}[name];
+ if(page){
+  document.body.classList.add('show-'+name);
+  const target=$(page);
+  if(target)target.classList.add('visible');
+  if(name==='health')speakHealthOverview();
+   else if(name==='finance')speakFinanceOverview();
+   else if(name==='house')speak('Evim bölümü açıldı. Şu anda ev cihazlarının canlı bağlantı durumu alınmıyor. Cihazları bağladığında erişilebilir durumları ve uyarıları burada sesli özetleyeceğim.');
+   else if(name==='pc')speak('Bilgisayar kontrolü açıldı. Bilgisayar ajanı henüz bağlı değil. Bu nedenle bilgisayarının açık veya kapalı olduğunu doğrulayamıyorum.');
+ }else{
+  document.body.classList.add('show-assistant');
+ }
+}
+document.querySelectorAll('[data-open]').forEach(card=>card.addEventListener('click',()=>openModule(card.dataset.open,card.classList.contains('orbit-card')?card:null)));
+document.querySelectorAll('.back-module').forEach(btn=>btn.addEventListener('click',()=>{
+ document.body.classList.remove(...moduleStates,'module-launching');
+ document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
+ moduleCards.forEach(x=>x.classList.remove('selected'));
+}));
+const houseDeviceDetails={
+ 'Televizyon':{room:'Salon',detail:'Philips Android TV · SmartThings / TV bağlantısı henüz kurulmadı.'},
+ 'Çamaşır makinesi':{room:'Mutfak',detail:'SmartThings bağlantısı bekleniyor. Program ve çalışma durumu henüz okunmuyor.'},
+ 'Google Home':{room:'Giriş / Hol',detail:'Google Home bağlantısı ayrıca kurulmalı. Şu an komut gönderilmiyor.'},
+ 'Telefon':{room:'Odan',detail:'NOVA bu telefonda açık. Android izinleri ve sağlık bağlantısı ayrıca kurulacak.'},
+ 'Bilgisayar':{room:'Odan',detail:'Bilgisayar erişimi şimdilik ertelendi; uzaktan kontrol aktif değil.'}
+};
+const extraDeviceTypes={
+ ampul:{label:'Akıllı ampul',icon:'💡',detail:'Aydınlatma cihazı · Uyumlu ampul ve SmartThings bağlantısı gerekir.'},
+ priz:{label:'Akıllı priz',icon:'🔌',detail:'Akıllı priz · Uyumlu priz ve SmartThings bağlantısı gerekir.'},
+ kamera:{label:'Akıllı kamera',icon:'📷',detail:'Güvenlik kamerası · Üretici hesabı ve uyumlu bağlantı gerekir.'},
+ sensor:{label:'Hareket sensörü',icon:'📡',detail:'Hareket sensörü · Uyumlu sensör ve merkez bağlantısı gerekir.'},
+ robot:{label:'Robot süpürge',icon:'🤖',detail:'Robot süpürge · Uyumlu model ve üretici entegrasyonu gerekir.'},
+ klima:{label:'Akıllı klima',icon:'❄️',detail:'Klima · Uyumlu model ve üretici entegrasyonu gerekir.'},
+ kilit:{label:'Akıllı kapı kilidi',icon:'🔐',detail:'Akıllı kilit · Uyumlu kilit ve güvenli üretici entegrasyonu gerekir.'}
+};
+const HOUSE_KEY='nova_house_layout_v1';
+const HOUSE_BACKUP_KEY='nova_house_layout_backup_v1';
+function readHouseSave(key){try{const value=JSON.parse(localStorage.getItem(key)||'null');return value&&typeof value==='object'?value:null}catch{return null}}
+const primaryHouseSave=readHouseSave(HOUSE_KEY),backupHouseSave=readHouseSave(HOUSE_BACKUP_KEY);
+let addedHouseDevices=Array.isArray(primaryHouseSave?.devices)?primaryHouseSave.devices:[];
+if(!addedHouseDevices.length&&Array.isArray(backupHouseSave?.devices)&&backupHouseSave.devices.length)addedHouseDevices=backupHouseSave.devices;
+function houseRoomName(room){return ({living:'Salon',bedroom:'Oda',hall:'Giriş / Hol',utility:'Mutfak'})[room?.classList.contains('living')?'living':room?.classList.contains('bedroom')?'bedroom':room?.classList.contains('hall')?'hall':'utility']||'Ev'}
+function saveHouseLayout(){
+ const positions=[...document.querySelectorAll('#housePage .device-pin')].map(pin=>({name:pin.dataset.device,room:pin.parentElement.classList.contains('living')?'living':pin.parentElement.classList.contains('bedroom')?'bedroom':pin.parentElement.classList.contains('hall')?'hall':'utility',left:pin.style.left,top:pin.style.top,bottom:pin.style.bottom,right:pin.style.right,transform:pin.style.transform}));
+ const snapshot=JSON.stringify({devices:addedHouseDevices,positions});
+ try{localStorage.setItem(HOUSE_KEY,snapshot);localStorage.setItem(HOUSE_BACKUP_KEY,snapshot)}catch(error){console.warn('NOVA ev planı yedeklenemedi',error)}
+}
+function renderAddedDevice(d){
+ const room=$('housePage').querySelector('.'+d.room)||$('housePage').querySelector('.hall');
+ const pin=document.createElement('button');pin.type='button';pin.className='device-pin added-pin';pin.dataset.device=d.name;pin.setAttribute('aria-label',d.name+' cihazını seç');pin.innerHTML='<span>'+d.icon+'</span><small></small>';pin.querySelector('small').textContent=d.name.toLocaleUpperCase('tr-TR');room.append(pin);
+ const row=document.createElement('button');row.type='button';row.className='device-row';row.dataset.device=d.name;row.innerHTML='<span></span><b></b><small></small>';row.children[0].textContent=d.icon;row.children[1].textContent=d.name;row.children[2].textContent=houseRoomName(room)+' · Bağlantı bekliyor';$('deviceList').append(row);
+}
+addedHouseDevices.forEach(renderAddedDevice);
+function restoreHousePositions(){
+ let saved;try{saved=JSON.parse(localStorage.getItem(HOUSE_KEY)||'{}')}catch{return}
+ (saved.positions||[]).forEach(p=>{const pin=[...document.querySelectorAll('#housePage .device-pin')].find(x=>x.dataset.device===p.name);const room=$('housePage').querySelector('.'+p.room);if(!pin||!room)return;room.append(pin);for(const k of ['left','top','bottom','right','transform'])pin.style[k]=p[k]||''});
+}
+restoreHousePositions();
+function updateDeviceCount(){const count=document.querySelectorAll('#housePage .device-pin').length;$('deviceCount').textContent=String(count).padStart(2,'0');const legend=document.querySelector('.map-legend');if(legend)legend.lastElementChild.textContent='4 ODA · '+count+' CİHAZ'}
+updateDeviceCount();
+$('addHomeDevice')?.addEventListener('click',()=>{
+ const type=extraDeviceTypes[$('newDeviceType').value];if(!type)return;
+ const room=$('housePage').querySelector('.hall');
+ const name=type.label+' '+(addedHouseDevices.filter(x=>x.type===$('newDeviceType').value).length+1);
+ const d={type:$('newDeviceType').value,name,icon:type.icon,detail:type.detail,room:'hall'};
+ addedHouseDevices.push(d);renderAddedDevice(d);updateDeviceCount();saveHouseLayout();
+ const box=$('deviceInfo');if(box){box.replaceChildren();const b=document.createElement('b');b.textContent=name.toLocaleUpperCase('tr-TR');const s=document.createElement('span');s.textContent='Ev planına eklendi. Haritada cihazı parmağınla sürükleyerek istediğin odaya taşıyabilirsin. Gerçek kontrol için uyumlu cihaz bağlantısı gerekir.';box.append(b,s)}
+});
+$('housePage')?.addEventListener('click',e=>{
+ const el=e.target.closest('[data-device]');if(!el)return;
+ if(el.classList.contains('device-pin')&&el.dataset.dragged==='1'){el.dataset.dragged='0';return}
+ const name=el.dataset.device,extra=addedHouseDevices.find(x=>x.name===name),info=houseDeviceDetails[name]||{room:houseRoomName(el.closest('.room')),detail:extra?.detail||'Cihaz bağlantısı bekleniyor.'};
+ document.querySelectorAll('#housePage [data-device]').forEach(item=>item.classList.toggle('active',item.dataset.device===name));
+ const box=$('deviceInfo');if(box){box.replaceChildren();const title=document.createElement('b');title.textContent=name.toLocaleUpperCase('tr-TR')+' · '+info.room.toLocaleUpperCase('tr-TR');const detail=document.createElement('span');detail.textContent=(info.detail||extra?.detail||'Cihaz bağlantısı bekleniyor.')+' Gerçek durum ve kontroller bağlantı tamamlanınca açılacak.';box.append(title,detail);if(extra){const del=document.createElement('button');del.type='button';del.className='device-delete';del.textContent='Cihazı sil';del.addEventListener('click',ev=>{ev.stopPropagation();if(!confirm('“'+name+'” cihazını ev planından silmek istiyor musun?'))return;addedHouseDevices=addedHouseDevices.filter(d=>!(d.name===name&&d.type===extra.type));document.querySelectorAll('#housePage [data-device]').forEach(node=>{if(node.dataset.device===name)node.remove()});saveHouseLayout();updateDeviceCount();box.replaceChildren();const msg=document.createElement('span');msg.textContent=name+' ev planından silindi.';box.append(msg)});box.append(del);}}
+});
+let activeDrag=null;
+const houseRoot=$('housePage');
+houseRoot?.addEventListener('pointerdown',e=>{
+ const pin=e.target.closest('.device-pin');if(!pin||!houseRoot.contains(pin))return;
+ if(e.pointerType==='mouse'&&e.button!==0)return;
+ e.preventDefault();
+ activeDrag={pin,id:e.pointerId,moved:false,startX:e.clientX,startY:e.clientY,originRoom:pin.closest('.room')};
+ try{pin.setPointerCapture(e.pointerId)}catch{}
+});
+houseRoot?.addEventListener('pointermove',e=>{
+ if(!activeDrag||activeDrag.id!==e.pointerId)return;
+ const dx=e.clientX-activeDrag.startX,dy=e.clientY-activeDrag.startY;
+ if(Math.hypot(dx,dy)>7)activeDrag.moved=true;
+ if(!activeDrag.moved)return;
+ e.preventDefault();
+ const pin=activeDrag.pin,under=document.elementFromPoint(e.clientX,e.clientY);
+ const room=under?.closest('.room')||activeDrag.originRoom;
+ if(room&&room!==pin.parentElement)room.append(pin);
+ const r=pin.parentElement.getBoundingClientRect();
+ const x=Math.max(34,Math.min(r.width-34,e.clientX-r.left));
+ const y=Math.max(34,Math.min(r.height-34,e.clientY-r.top));
+ pin.style.position='absolute';pin.style.left=x+'px';pin.style.top=y+'px';
+ pin.style.right='auto';pin.style.bottom='auto';pin.style.transform='translate(-50%,-50%)';
+ pin.classList.add('dragging');
+});
+function finishHouseDrag(e){
+ if(!activeDrag||activeDrag.id!==e.pointerId)return;
+ const {pin,moved}=activeDrag;activeDrag=null;
+ pin.classList.remove('dragging');
+ if(moved){pin.dataset.dragged='1';saveHouseLayout()}
+ else{pin.style.position='';pin.style.left='';pin.style.top='';pin.style.right='';pin.style.bottom='';pin.style.transform=''}
+}
+houseRoot?.addEventListener('pointerup',finishHouseDrag);
+houseRoot?.addEventListener('pointercancel',e=>{if(activeDrag?.id===e.pointerId){activeDrag.pin.classList.remove('dragging');activeDrag=null}});
+
+
+
+/* Interactive map zoom and synchronized device selection */
+(()=>{
+ let scale=1;
+ const map=$('housePage')?.querySelector('.floor-map');
+ const apply=()=>{if(map)map.style.setProperty('--map-scale',String(scale));};
+ $('mapZoomIn')?.addEventListener('click',()=>{scale=Math.min(1.16,+(scale+.04).toFixed(2));apply()});
+ $('mapZoomOut')?.addEventListener('click',()=>{scale=Math.max(.88,+(scale-.04).toFixed(2));apply()});
+ $('mapZoomReset')?.addEventListener('click',()=>{scale=1;apply()});
+})();
+
+let recognition=null, listening=false, wakeArmed=false, processing=false;
+let bootPlayed=false;function playBoot(){if(bootPlayed)return;bootPlayed=true;const el=$('bootScreen');if(!el)return;el.classList.add('active');setTimeout(()=>el.classList.remove('active'),1900)}document.addEventListener('pointerdown',playBoot,{once:true,capture:true});
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+function addMessage(text,who='ai'){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;messages.appendChild(el);messages.scrollTop=messages.scrollHeight}
+function pickNovaVoice(){const voices=window.speechSynthesis.getVoices();const tr=voices.filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('tr'));const selected=$('voiceChoice')?.value;if(selected&&selected!=='auto'){const chosen=tr.find(v=>v.voiceURI===selected);if(chosen)return chosen;}const maleHints=/male|man|erkek|david|mark|daniel|alex|murat|cem|tolga|ahmet|okan/i;return tr.find(v=>maleHints.test(v.name))||tr.find(v=>/natural|enhanced|premium/i.test(v.name))||tr[0]||null;}
+let novaVoiceWarningShown=false;
+async function speak(text){if(!('speechSynthesis'in window))return;let voices=window.speechSynthesis.getVoices();if(!voices.length){await new Promise(resolve=>{let done=false;const finish=()=>{if(done)return;done=true;clearTimeout(timer);window.speechSynthesis.removeEventListener?.('voiceschanged',finish);resolve()};const timer=setTimeout(finish,1800);window.speechSynthesis.addEventListener?.('voiceschanged',finish,{once:true});});voices=window.speechSynthesis.getVoices();}const voice=pickNovaVoice();if(!voice){if(!novaVoiceWarningShown){novaVoiceWarningShown=true;addMessage('Telefonunda kullanılabilir Türkçe ses paketi bulunamadı. Bu yüzden yabancı dilde konuşmaması için seslendirmeyi durdurdum. Android Ayarlar > Metin okuma (TTS) bölümünden Türkçe ses verisini yükle.','ai');}return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';u.voice=voice;u.rate=.88;u.pitch=.68;u.volume=1;u.onend=()=>{if(listening&&recognition){try{recognition.start()}catch(e){}}};window.speechSynthesis.speak(u)}
+async function api(path,body){
+ const base=(sessionStorage.getItem('nova_api_base')||NOVA_WORKER_URL).trim().replace(/\/$/,'');
+ if(!base)throw new Error('Önce Asistan bölümündeki Bilgisayar bağlantısı alanına Cloudflare Worker adresini ve NOVA erişim kodunu gir.');
+ const token=sessionStorage.getItem('wa_token')||'';
+ if(!token)throw new Error('NOVA erişim kodu girilmemiş. Bulut bağlantısını ayarla.');
+ let res;
+ try{res=await fetch(base+path,{method:'POST',headers:{'Content-Type':'application/json','X-WEBAHMET-TOKEN':token},body:JSON.stringify(body)})}
+ catch{throw new Error('Bulut sunucusuna ulaşılamadı. Worker adresini ve Cloudflare dağıtım durumunu kontrol et.')}
+ const type=res.headers.get('content-type')||'';
+ if(!type.toLowerCase().includes('application/json'))throw new Error('Bulut sunucusu geçersiz yanıt verdi. Worker adresini kontrol et.');
+ let data;try{data=await res.json()}catch{throw new Error('Bulut sunucusundan geçersiz JSON yanıtı geldi.')}
+ if(!res.ok)throw new Error(data.error||'İstek başarısız.');
+ return data;
+}
+function normalizeCommand(value){return value.toLocaleLowerCase('tr-TR').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+function novaLocalCommand(text){
+ const q=normalizeCommand(text);
+ if(/\b(firlatma baslat|firlatmayi baslat|firlatma protokolunu baslat)\b/.test(q))return 'Fırlatma simülasyonu başlatılıyor... Şaka modu aktif. Efendim, hedef yalnızca uzaktaki hayalî bir tost makinesi. Gerçek bir fırlatma veya cihaz işlemi yapılmadı.';
+ if(/\b(cihaz imha baslat|cihaz imha|cihazi imha et)\b/.test(q))return 'Cihaz imha simülasyonu başlatıldı... Şaka yapıyorum efendim. Hiçbir cihaza erişmiyorum ve hiçbir cihaza zarar verilmiyor.';
+ if(/\b(ev imha|evi imha et|ev imha baslat)\b/.test(q))return 'Ev imha protokolü iptal edildi. Efendim, önce evin Wi-Fi çekmeyen köşelerini kurtarmamız gerekiyor. Şaka modu dışında hiçbir işlem yapılmadı.';
+ return null;
+}
+
+/* Local-first NOVA bookkeeping */
+const FIN_KEY='nova_finance_v1';
+let financeRows=[];try{financeRows=JSON.parse(localStorage.getItem(FIN_KEY)||'[]');if(!Array.isArray(financeRows))financeRows=[]}catch{financeRows=[]}
+const money=n=>new Intl.NumberFormat('tr-TR',{style:'currency',currency:'TRY'}).format(n||0);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+if($('finDate'))$('finDate').value=today();
+function saveFinance(){localStorage.setItem(FIN_KEY,JSON.stringify(financeRows));renderFinance()}
+function renderFinance(){
+ const sum=(type,rows=financeRows)=>rows.filter(x=>x.type===type).reduce((a,x)=>a+x.amount,0);
+ const month=today().slice(0,7), monthly=financeRows.filter(x=>x.type==='expense'&&x.date.startsWith(month));
+ $('finIncome').textContent=money(sum('income'));$('finExpense').textContent=money(sum('expense'));$('finBalance').textContent=money(sum('income')-sum('expense'));$('finMonth').textContent=money(sum('expense',monthly));
+ const host=$('finRecords');host.replaceChildren();
+ [...financeRows].sort((a,b)=>b.date.localeCompare(a.date)||b.id-a.id).forEach(x=>{
+  const row=document.createElement('div');row.className='finance-record';
+  const meta=document.createElement('div');meta.className='record-meta';const title=document.createElement('b');title.textContent=x.category;const sub=document.createElement('small');sub.textContent=x.date+' · '+(x.note||(x.type==='income'?'Gelir':'Gider'));meta.append(title,sub);
+  const amount=document.createElement('strong');amount.textContent=(x.type==='income'?'+':'−')+money(x.amount);amount.style.color=x.type==='income'?'#55e5a7':'#ff9ba5';
+  const del=document.createElement('button');del.type='button';del.textContent='Sil';del.setAttribute('aria-label','Kaydı sil');del.addEventListener('click',()=>{if(confirm('Bu kaydı silmek istiyor musun?')){financeRows=financeRows.filter(y=>y.id!==x.id);saveFinance()}});
+  row.append(meta,amount,del);host.append(row);
+ });
+ if(!financeRows.length)host.textContent='Henüz kayıt yok.';
+ const groups={};monthly.forEach(x=>groups[x.category]=(groups[x.category]||0)+x.amount);
+ const report=$('finReport');report.replaceChildren();const entries=Object.entries(groups).sort((a,b)=>b[1]-a[1]);
+ if(!entries.length)report.textContent='Bu ay henüz gider kaydı bulunmuyor.';
+ else entries.forEach(([name,value])=>{const line=document.createElement('div');line.className='report-row';const a=document.createElement('span');a.textContent=name;const b=document.createElement('b');b.textContent=money(value);line.append(a,b);report.append(line)});
+}
+$('financeForm').addEventListener('submit',e=>{e.preventDefault();const amount=Number($('finAmount').value),category=$('finCategory').value.trim(),date=$('finDate').value;if(!(amount>0)||!category||!date)return;financeRows.push({id:Date.now()+Math.random(),type:document.querySelector('input[name="finType"]:checked').value,amount,category,date,note:$('finNote').value.trim()});saveFinance();$('finAmount').value='';$('finCategory').value='';$('finNote').value='';});
+$('finExport').addEventListener('click',()=>{const rows=[['Tür','Tutar','Kategori','Tarih','Açıklama'],...financeRows.map(x=>[x.type==='income'?'Gelir':'Gider',x.amount,x.category,x.date,x.note])];const csv='\uFEFF'+rows.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='nova-muhasebe.csv';a.click();URL.revokeObjectURL(url)});
+function financeVoice(text){
+ const q=normalizeCommand(text),m=q.match(/(?:gelir|gider|harcama|kazanc).{0,30}?(\d+(?:[.,]\d{1,2})?)/)||q.match(/(\d+(?:[.,]\d{1,2})?).{0,25}?(?:tl|lira)/);
+ if(/(?:ne kadar|ozet|rapor|toplam|harcadim|harcama).*(?:harca|gider|gelir|para|bu ay)?/.test(q)||/bu ay/.test(q)&&/ne kadar|ozet|rapor/.test(q)){
+  const inc=financeRows.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0),out=financeRows.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0),mon=financeRows.filter(x=>x.type==='expense'&&x.date.startsWith(today().slice(0,7))).reduce((a,x)=>a+x.amount,0);
+  return 'Muhasebe özetin: toplam gelir '+money(inc)+', toplam gider '+money(out)+', kalan bakiye '+money(inc-out)+', bu ayki gider '+money(mon)+'. Kayıtların bu cihazda saklanıyor.';
+ }
+ if(m){const amount=Number(m[1].replace(',','.'));if(amount>0&&amount<100000000){const type=/gelir|kazanc|aldim|kazandim/.test(q)&&!/gider|harcama|harcadim|odeme/.test(q)?'income':'expense';let category='Diğer';for(const c of ['yemek','ulasim','market','fatura','egitim','eglence','giyim','saglik','maas','siparis'])if(q.includes(c)){category=c;break;}financeRows.push({id:Date.now()+Math.random(),type,amount,category,date:today(),note:'Sesli kayıt'});saveFinance();return money(amount)+' tutarında '+(type==='income'?'gelir':'gider')+' kaydettim. Kategori: '+category+'. Kayıt yalnızca bu cihazda saklandı.';}}
+ return null;
+}
+renderFinance();
+
+function getNovaChatHistory(){try{const v=JSON.parse(sessionStorage.getItem('nova_chat_history')||'[]');return Array.isArray(v)?v.filter(x=>x&&['user','assistant'].includes(x.role)&&typeof x.text==='string').slice(-10):[]}catch{return []}}
+function saveNovaChatHistory(v){try{sessionStorage.setItem('nova_chat_history',JSON.stringify(v.slice(-10)))}catch{}}
+async function respond(text){
+ if(processing)return;
+ processing=true;addMessage(text,'user');
+ try{
+  const financeReply=financeVoice(text);if(financeReply){addMessage(financeReply,'ai');speak(financeReply);return;}
+  const localReply=novaLocalCommand(text);
+  if(localReply){addMessage(localReply,'ai');speak(localReply);return;}
+  const jokeRequest=/\b(saka yap|bir saka anlat|beni guldur|espri yap)\b/.test(normalizeCommand(text));
+  const personality='ZORUNLU DİL KURALI: Yanıtının tamamını yalnızca Türkçe yaz. Türkçe karakterleri doğru kullan. NOVA kişiliği: Profesyonel, sakin, zeki ve doğal ol. Önceki konuşma bağlamını dikkate al. Gerçek cihazları kontrol ettiğini yalnızca entegrasyon doğrulanırsa söyle. Sağlık verisi uydurma.\n';
+  const history=getNovaChatHistory();
+  const message=personality+(jokeRequest?'Kullanıcı açıkça şaka istedi. Kısa ve uygun bir Türkçe espri yap. ':'')+'Kullanıcının mesajı: '+text;
+  const data=await api('/api/ask',{message,history,provider:$('provider').value});
+  addMessage(data.reply,'ai');
+  saveNovaChatHistory([...history,{role:'user',text},{role:'assistant',text:data.reply}]);
+  speak(data.reply)
+ }catch(err){const answer=err.message;addMessage(answer,'ai');speak(answer)}
+ finally{processing=false}
+}
+async function searchWeb(){const q=$('text').value.trim();if(!q){addMessage('Önce aramak istediğin konuyu yaz.');return}processing=true;addMessage('Web araması: '+q,'user');try{const data=await api('/api/search',{message:q});if(!data.results.length){addMessage('Sonuç bulunamadı.','ai')}else{data.results.forEach((x,i)=>addMessage((i+1)+'. '+x.title+'\n'+x.description+'\n'+x.url,'ai'))}}catch(e){addMessage(e.message+' İstersen aramayı yeni sekmede açabilirsin: https://www.google.com/search?q='+encodeURIComponent(q),'ai')}finally{processing=false}}
+function loadVoices(){const select=$('voiceChoice');if(!select)return;const current=select.value;const list=speechSynthesis.getVoices().filter(v=>v.lang&&v.lang.toLowerCase().replace('_','-').startsWith('tr'));select.innerHTML='<option value="auto">NOVA · Otomatik tok ses</option>';list.forEach(v=>{const o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+(v.default?' · Varsayılan':'');select.appendChild(o)});if([...select.options].some(o=>o.value===current))select.value=current;else select.value='auto';}if('speechSynthesis'in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}$('searchBtn').addEventListener('click',searchWeb);$('draftBtn').addEventListener('click',()=>{const q=$('text').value.trim();if(q)respond('Şu istek için gönderilmeye hazır bir mesaj taslağı yaz. Mesajı gönderme, yalnızca taslak oluştur: '+q);else addMessage('Mesajın kime ve hangi konuda olacağını yaz, senin için taslak hazırlayayım.','ai')});
+function setListening(on){listening=on;statusEl.textContent=on?'Dinliyorum':'Mikrofon kapalı';statusEl.classList.toggle('on',on);orb.classList.toggle('listening',on);headline.textContent=on?'Sizi dinliyorum, efendim.':'Sistemleriniz hazır, efendim.';subline.textContent=on?'“NOVA” diye seslenin, ardından komutunuzu iletin.':'Komutunuz için mikrofonu etkinleştirin.';$('listen').disabled=on;$('stop').disabled=!on}
+function start(){if(!SpeechRecognition){addMessage('Bu tarayıcı canlı ses tanımayı desteklemiyor. Android için Chrome, bilgisayar için Chrome veya Edge deneyebilirsin.');return}if(listening)return;recognition=new SpeechRecognition();recognition.lang='tr-TR';recognition.continuous=true;recognition.interimResults=false;recognition.onstart=()=>setListening(true);recognition.onresult=e=>{const result=e.results[e.results.length-1];if(!result.isFinal)return;const heard=result[0].transcript.trim();if(!wakeArmed){if(heard.toLocaleLowerCase('tr-TR').includes('nova')){wakeArmed=true;addMessage('Buradayım. Seni dinliyorum.');speak('Buradayım, söyle.');}return;}wakeArmed=false;respond(heard)};recognition.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){setListening(false);addMessage('Mikrofon izni verilmedi. Tarayıcı ayarlarından mikrofon iznini açmalısın.')}};recognition.onend=()=>{if(listening&&!processing&&!speechSynthesis.speaking){try{recognition.start()}catch(e){}}};try{recognition.start()}catch(e){setListening(false);addMessage('Mikrofon başlatılamadı. Sayfayı yenileyip yeniden dene.')}} 
+function stop(){setListening(false);wakeArmed=false;if(recognition){recognition.onend=null;recognition.stop();recognition=null}if('speechSynthesis'in window)window.speechSynthesis.cancel()}
+const NOVA_WORKER_URL='https://nova-cloud-api.webahmett.workers.dev';
+if($('apiBase'))$('apiBase').value=sessionStorage.getItem('nova_api_base')||NOVA_WORKER_URL;
+$('pairBtn').addEventListener('click',async()=>{const v=$('pair').value.trim(),base=$('apiBase').value.trim().replace(/\/$/,'');if(!v||!base){addMessage('Worker adresini ve NOVA erişim kodunu birlikte gir.','ai');return;}if(!/^https:\/\/[a-z0-9-]+\.workers\.dev$/i.test(base)){addMessage('Worker adresi https://....workers.dev biçiminde olmalı.','ai');return;}const btn=$('pairBtn');btn.disabled=true;btn.textContent='Bağlantı test ediliyor…';try{const healthRes=await fetch(base+'/api/health',{method:'GET',cache:'no-store'});if(!healthRes.ok)throw new Error('Cloudflare Worker sağlık kontrolü başarısız ('+healthRes.status+').');const health=await healthRes.json();if(!health.ok)throw new Error('NOVA bulut servisi hazır yanıtı vermedi.');if(!health.providers?.gemini)throw new Error('Worker çalışıyor ancak GEMINI_API_KEY henüz eklenmemiş. Cloudflare Worker Secret ayarını tamamla.');const testRes=await fetch(base+'/api/ask',{method:'POST',headers:{'Content-Type':'application/json','X-WEBAHMET-TOKEN':v},body:JSON.stringify({message:'Yalnızca "NOVA bağlantısı hazır." yaz.'})});const data=await testRes.json().catch(()=>({}));if(!testRes.ok)throw new Error(data.error||'Erişim kodu doğrulanamadı ('+testRes.status+').');if(!data.reply)throw new Error('Gemini test yanıtı alınamadı.');sessionStorage.setItem('wa_token',v);sessionStorage.setItem('nova_api_base',base);$('pair').value='';if($('aiStatusText'))$('aiStatusText').textContent='Gemini bağlantısı aktif';if($('aiStatusTile'))$('aiStatusTile').classList.add('connected');addMessage('Bulut bağlantısı doğrulandı. Gemini yanıt verdi: '+data.reply,'ai');}catch(err){if($('aiStatusText'))$('aiStatusText').textContent='Bağlantı kurulamadı · ayarları kontrol et';if($('aiStatusTile'))$('aiStatusTile').classList.remove('connected');addMessage('Bağlantı kurulamadı: '+(err.message||'Bilinmeyen hata')+' Erişim kodu kaydedilmedi.','ai');}finally{btn.disabled=false;btn.textContent='Buluta bağlan';}});$('listen').addEventListener('click',start);$('stop').addEventListener('click',stop);$('form').addEventListener('submit',e=>{e.preventDefault();const v=$('text').value.trim();if(v){$('text').value='';respond(v)}});
+function speakFinanceOverview(){
+ const inc=financeRows.filter(x=>x.type==='income').reduce((a,x)=>a+x.amount,0);
+ const out=financeRows.filter(x=>x.type==='expense').reduce((a,x)=>a+x.amount,0);
+ const month=financeRows.filter(x=>x.type==='expense'&&x.date.startsWith(today().slice(0,7))).reduce((a,x)=>a+x.amount,0);
+ const categories={};financeRows.filter(x=>x.type==='expense'&&x.date.startsWith(today().slice(0,7))).forEach(x=>categories[x.category]=(categories[x.category]||0)+x.amount);
+ const top=Object.entries(categories).sort((a,b)=>b[1]-a[1])[0];
+ speak('Muhasebe özeti. Toplam gelir '+money(inc)+'. Toplam gider '+money(out)+'. Kalan bakiye '+money(inc-out)+'. Bu ayki harcama '+money(month)+'. '+(top?'Bu ay en çok harcama yaptığın kategori '+top[0]+', '+money(top[1])+'.':'Bu ay henüz gider kaydı yok.')+' Kayıtlar bu tarayıcıda saklanıyor.');
+}
+function speakHealthOverview(){
+ if(!('speechSynthesis'in window))return;
+ const metricRows=[...document.querySelectorAll('#healthPage .health-metric')];
+ const summaryRows=[...document.querySelectorAll('#healthPage .health-summary')];
+ const readRow=row=>{
+  const label=row.querySelector('b')?.textContent?.trim()||'Ölçüm';
+  const value=row.querySelector('strong')?.textContent?.replace(/\s+/g,' ').trim()||'--';
+  return {label,value};
+ };
+ const readings=[...metricRows,...summaryRows].map(readRow);
+ const available=readings.filter(x=>x.value&&!/^[-–—]+(?:\s|$)/.test(x.value)&&!x.value.includes('bekliyor'));
+ if(!available.length){
+  speak('NOVA sağlık özeti. Şu anda sağlık cihazından canlı veri gelmiyor. Nabız, kalp ritmi, kandaki oksijen, vücut sıcaklığı, kan şekeri, uyku ve aktivite ölçümleri henüz bağlı değil. Bu nedenle sağlık durumun hakkında değerlendirme yapamam. Uyumlu cihaz bağlantısı kurulduğunda gerçek ölçümleri sesli olarak özetleyeceğim.');
+  return;
+ }
+ const alerts=[];
+ const pulse=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('nabız'));
+ const oxygen=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('oksijen'));
+ const temp=readings.find(x=>x.label.toLocaleLowerCase('tr-TR').includes('sıcaklık'));
+ const numberOf=x=>{const m=x?.value.match(/-?\d+(?:[.,]\d+)?/);return m?Number(m[0].replace(',','.')):null};
+ const bpm=numberOf(pulse),spo=numberOf(oxygen),celsius=numberOf(temp);
+ if(bpm!==null&&bpm>=120)alerts.push('Nabız ölçümün dakikada '+bpm+'. Bu değer dinlenme hâlindeyken yüksek olabilir. Birkaç dakika sakin şekilde dinlenip tekrar ölç. Yüksek kalırsa bir yetişkine haber verip sağlık uzmanından destek al.');
+ if(spo!==null&&spo<92)alerts.push('Kandaki oksijen ölçümün yüzde '+spo+'. Bu düşük bir değer olabilir. Ölçümü doğru şekilde tekrar kontrol et ve hemen bir yetişkine haber vererek tıbbi yardım al.');
+ if(celsius!==null&&celsius>=38)alerts.push('Vücut sıcaklığı ölçümün '+celsius+' derece. Bu ateşle uyumlu olabilir. Bir yetişkine haber ver ve sağlık uzmanından öneri al.');
+ const lines=readings.map(x=>x.label+': '+x.value+'.');
+ const intro=alerts.length?'Öncelikli uyarılar var. ':'Öncelikli uyarı eşiğine giren bir değer algılamadım. ';
+ const caution=' Bu otomatik bilgilendirme tanı değildir; ölçüm hatalı olabilir ve tek başına sağlık durumunu belirlemez.';
+ speak('NOVA sağlık özeti. '+intro+alerts.join(' ')+(alerts.length?' ':'')+'Mevcut ölçümler: '+lines.join(' ')+caution);
+}
+const healthDetails={
+ pulse:{title:'Nabız · Bilek',text:'Kalp atış hızın, uyumlu saat veya bileklik sensöründen alınır. NOVA cihaz bağlantısı kurulunca ölçüm geçmişini gösterebilir.'},
+ heart:{title:'Kalp ritmi · Göğüs',text:'Kalp ritmi ve varsa EKG kayıtları yalnızca bu özelliği destekleyen uyumlu cihazlardan alınır. Bu ekran EKG ölçümü yapmaz.'},
+ oxygen:{title:'Kan oksijeni · Parmak',text:'SpO₂ değeri uyumlu optik sensörden alınır. Telefon ekranına dokunmak oksijen seviyesini ölçmez.'},
+ temp:{title:'Vücut sıcaklığı · Alın',text:'Sıcaklık verisi ölçüm yapabilen uyumlu bir sensör gerektirir. Her akıllı saat bu ölçümü desteklemez.'},
+ glucose:{title:'Kan şekeri · Üst kol sensörü',text:'Sürekli glikoz ölçümü için uyumlu CGM sensörü ve üreticisinin veri paylaşım bağlantısı gerekir. NOVA tek başına kan şekeri ölçemez.'}
+};
+document.querySelectorAll('.health-point').forEach(point=>point.addEventListener('click',()=>{
+ const detail=healthDetails[point.dataset.health];if(!detail)return;
+ document.querySelectorAll('.health-point').forEach(p=>p.classList.remove('active'));
+ point.classList.add('active');
+ $('healthFocusTitle').textContent=detail.title;
+ $('healthFocusText').textContent=detail.text;
+ $('healthFocusStatus').textContent='CİHAZ BAĞLANTISI BEKLİYOR';
+}));
+
+
+/* Direct health-screen entry for easy testing */
+if(new URLSearchParams(location.search).get('screen')==='health'){
+  document.body.classList.remove('show-house','show-pc','show-assistant');
+  document.body.classList.add('show-health');
+  document.querySelectorAll('.module-page').forEach(x=>x.classList.remove('visible'));
+  $('healthPage')?.classList.add('visible');
+}
+
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+window.addEventListener('load',()=>{setTimeout(playBoot,250)});
+</script><style id="nova-body-spin-fix">
+/* FINAL OVERRIDE: keep the anatomy visible and make its full spin perceptible */
+#healthPage .body-stage{perspective:900px!important;overflow:hidden!important}
+#healthPage .body-stage svg.human-outline{display:block!important;visibility:visible!important;opacity:1!important;height:min(94%,460px)!important;width:auto!important;max-width:76%!important;position:relative!important;z-index:3!important;transform-origin:50% 50%!important;animation:novaBodySpinVisible 5s linear infinite!important;filter:drop-shadow(0 0 16px #168dffcc) drop-shadow(0 0 36px #37ddeb66)!important}
+#healthPage .body-stage:before,#healthPage .body-stage:after{z-index:1!important;animation:novaBodyOrbitA 8s linear infinite!important;opacity:.9!important}
+#healthPage .body-stage .body-aura{z-index:0!important}
+@keyframes novaBodySpinVisible{0%{transform:rotateY(0deg) scaleX(1)}24%{transform:rotateY(86deg) scaleX(.55)}50%{transform:rotateY(180deg) scaleX(-1)}74%{transform:rotateY(266deg) scaleX(-.55)}100%{transform:rotateY(360deg) scaleX(1)}}
+@media(prefers-reduced-motion:reduce){#healthPage .body-stage svg.human-outline{animation:novaBodySpinVisible 5s linear infinite!important}}
+</style>
+</body></html>
