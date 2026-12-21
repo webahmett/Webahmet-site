@@ -401,6 +401,33 @@ main{color:#202b3d!important}
 #sepet .cart-product b{color:#202b3d!important}#sepet .cart-product small{color:#74839a!important}
 @media(prefers-reduced-motion:reduce){body,body::before{animation:none!important}}
 
+
+/* WebAhmet premium storefront motion */
+@keyframes waFadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes waGlow{0%,100%{box-shadow:0 5px 18px #0004,0 0 0 #287fe000}50%{box-shadow:0 8px 25px #0005,0 0 22px #287fe044}}
+@keyframes waFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.intro{animation:waFadeUp .65s cubic-bezier(.2,.7,.2,1) both}
+.category-heading{animation:waFadeUp .55s .08s both}
+.category-tabs button{animation:waFadeUp .5s both;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,border-color .25s,box-shadow .25s}
+.category-tabs button:nth-child(2){animation-delay:.05s}.category-tabs button:nth-child(3){animation-delay:.1s}.category-tabs button:nth-child(4){animation-delay:.15s}
+.category-tabs button:hover{transform:translateY(-4px) scale(1.015);box-shadow:0 10px 24px #287fe033}
+.product{animation:waFadeUp .55s cubic-bezier(.2,.7,.2,1) both;transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .25s,box-shadow .28s}
+.product:nth-child(4n+2){animation-delay:.06s}.product:nth-child(4n+3){animation-delay:.12s}.product:nth-child(4n+4){animation-delay:.18s}
+.product:hover,.product:focus-within{transform:translateY(-7px) scale(1.012);border-color:#559eff;box-shadow:0 16px 34px #0008,0 0 20px #347cff22}
+.thumb{transition:background .35s,transform .35s}.product:hover .thumb{background:radial-gradient(circle at 50% 35%,#2864a5,#10213c 72%)}
+.actions button,.shop-cart,.checkout,.package-modal-add{transition:transform .18s,filter .2s,box-shadow .2s}
+.actions button:hover,.shop-cart:hover,.checkout:hover,.package-modal-add:hover{filter:brightness(1.12);box-shadow:0 7px 20px #168be855}
+.actions button:active,.shop-cart:active,.checkout:active,.package-modal-add:active{transform:scale(.97)}
+.header-cart{transition:transform .2s,box-shadow .2s}.header-cart:hover{transform:translateY(-2px);box-shadow:0 6px 18px #347cff33}
+.package-modal.open .package-modal-card{animation:waFadeUp .28s cubic-bezier(.2,.8,.2,1) both}
+.package-modal-backdrop{animation:waBackdrop .22s ease both}
+@keyframes waBackdrop{from{opacity:0}to{opacity:1}}
+#sepet{animation:waFadeUp .45s ease both}
+.cart-count{transition:transform .2s}.cart-count.bump{animation:waCartBump .38s ease}
+@keyframes waCartBump{0%,100%{transform:scale(1)}45%{transform:scale(1.4)}}
+@media(max-width:650px){.product:hover,.product:focus-within{transform:translateY(-3px)}.category-tabs button:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+
 </style></head><body>
 <div class="ambient-bg" aria-hidden="true"><i></i><i></i><i></i></div>
 <header><a class="logo" href="/Webahmet-site/index.html">WEB<span>AHMET.</span></a><nav class="store-nav" aria-label="Ana menü"><a href="/Webahmet-site/index.html">Ana Sayfa</a><a href="magaza.html" aria-current="page">Mağaza</a><a class="header-cart" href="#sepet" onclick="checkout();return false;">🛒 Sepet <span class="cart-count" id="cartCount">0</span></a></nav><a class="account-link" href="hesabim.html">Hesabım</a></header>
