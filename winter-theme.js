@@ -11,13 +11,13 @@
  header:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,transparent,var(--wa-xmas-gold),#c52f43,var(--wa-xmas-gold),transparent);opacity:.9;pointer-events:none}
  .wa-holiday-lights{position:absolute;z-index:12;top:0;left:0;right:0;height:5px;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 17px,#e9bd62 18px 20px,transparent 21px 36px);opacity:.8}
  .wa-snow-layer{position:fixed;inset:0;z-index:25;pointer-events:none;overflow:hidden;contain:strict}
- .wa-snow-layer:before,.wa-snow-layer:after{content:"";position:absolute;top:-120%;left:0;width:100%;height:220%;background-repeat:repeat;background-size:260px 260px;opacity:.48}
+ .wa-snow-layer:before,.wa-snow-layer:after{content:"";position:absolute;top:-110%;left:0;width:100%;height:220%;background-repeat:repeat;background-size:260px 260px;opacity:.24}
  .wa-snow-layer:before{background-image:radial-gradient(2px 2px at 30px 40px,#fff 98%,transparent),radial-gradient(2px 2px at 150px 120px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 210px 210px,#fff 98%,transparent);animation:waSnowFall 24s linear infinite}
- .wa-snow-layer:after{background-image:radial-gradient(1.5px 1.5px at 80px 90px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 190px 30px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 230px 170px,#fff 98%,transparent);background-size:330px 330px;opacity:.28;animation:waSnowFall 36s linear infinite;animation-delay:-12s}
+ .wa-snow-layer:after{background-image:radial-gradient(1.5px 1.5px at 80px 90px,#fff 98%,transparent),radial-gradient(2.5px 2.5px at 190px 30px,#fff 98%,transparent),radial-gradient(1.5px 1.5px at 230px 170px,#fff 98%,transparent);background-size:330px 330px;opacity:.16;animation:waSnowFall 36s linear infinite;animation-delay:-12s}
  .wa-xmas-accent{border-color:#d9b45d!important}
  .product:hover,.category-tabs button:hover,.shop-cart:hover,.checkout:hover{border-color:var(--wa-xmas-gold)}
  .wa-holiday-bar .wa-holiday-star{color:#ffe6ad}
- @keyframes waSnowFall{from{transform:translate3d(0,-10%,0)}to{transform:translate3d(22px,55%,0)}}
+ @keyframes waSnowFall{from{transform:translate3d(0,-12%,0)}to{transform:translate3d(28px,62%,0)}}
  @keyframes waTwinkle{0%,100%{opacity:.65;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
  @media(prefers-reduced-motion:reduce){.wa-snow-layer:before,.wa-snow-layer:after,.wa-holiday-bar .wa-spark{animation:none!important}}
  @media(max-width:600px){.wa-holiday-bar{font-size:10px;min-height:31px;padding:6px 8px;letter-spacing:.2px}}
